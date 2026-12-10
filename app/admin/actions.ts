@@ -82,10 +82,15 @@ export async function moveProject(form: FormData) {
 /* ---- درخواست‌ها ---- */
 export async function saveLead(_previous: FormState, form: FormData): Promise<FormState> {
   await requireAdmin();
-  const status = (['new', 'called', 'won', 'lost'] as const).find(item => item === form.get('status')) ?? 'new';
-  await db.updateLead(id(form), status, text(form, 'note', 1000));
+  const status = (Object.keys(db.leadStatuses) as db.LeadStatus[]).find(item => item === form.get('status')) ?? 'new';
+  if (!(await db.followLead(id(form), status, text(form, 'note', 1000)))) return { error: 'بنویسید چه شد یا وضعیت را عوض کنید.' };
   revalidatePath('/admin', 'layout');
   return { ok: 'ذخیره شد' };
+}
+export async function removeLeadLog(form: FormData) {
+  await requireAdmin();
+  await db.deleteLeadLog(id(form));
+  revalidatePath('/admin', 'layout');
 }
 export async function removeLead(form: FormData) {
   await requireAdmin();

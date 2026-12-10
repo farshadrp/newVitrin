@@ -10,7 +10,7 @@ import { Trades } from '@/components/home/trades';
 import { LeadForm } from '@/components/lead-form';
 import { HandWriting } from '@/components/motion';
 import { EmptyVitrine, WorkCard } from '@/components/work-card';
-import { reasons, selling, steps, talks } from '@/content/site';
+import { consultation, reasons, selling, steps, talks } from '@/content/site';
 import { getFaq, getProjects, getSettings } from '@/lib/db';
 import { media } from '@/lib/media';
 
@@ -62,7 +62,7 @@ export default async function Home() {
             {talks.map(talk => (
               <div key={talk.you}>
                 <dt><small>شما می‌گید</small>{talk.you}</dt>
-                <dd><small>من می‌فهمم</small>{talk.me}</dd>
+                <dd><small>ما می‌سازیم</small>{talk.us}</dd>
               </div>
             ))}
           </dl>
@@ -85,10 +85,12 @@ export default async function Home() {
         </ol>
       </section>
 
-      <section id="faq" className="shell section faq-layout" aria-labelledby="faq-title">
-        <h2 id="faq-title">سؤال‌های پرتکرار</h2>
-        <div className="faq">
-          {faq.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}
+      <section id="faq" className="shell faq-section" aria-labelledby="faq-title">
+        <div className="faq-box">
+          <h2 id="faq-title">سؤال‌های پرتکرار</h2>
+          <div className="faq">
+            {faq.map(item => <details key={item.q} name="faq"><summary>{item.q}</summary><p>{item.a}</p></details>)}
+          </div>
         </div>
       </section>
 
@@ -96,9 +98,12 @@ export default async function Home() {
         <div className="shell closing-layout">
           <div>
             <h2 id="closing-title" className="hand hand-xl" data-write><Hand>ویترین بعدی مال شماست</Hand></h2>
-            <p>از فروشگاهتان بگویید. راهی را که به درد شما می‌خورد پیشنهاد می‌دهیم.</p>
+            <p>{consultation.text}</p>
+            <p className="closing-help">{consultation.help}</p>
           </div>
-          <LeadForm phone={settings.phone} whatsapp={settings.whatsapp} askShop />
+          <LeadForm phone={settings.phone} whatsapp={settings.whatsapp} askShop>
+            <p className="form-intro">{consultation.short}</p>
+          </LeadForm>
         </div>
       </section>
       <HandWriting />

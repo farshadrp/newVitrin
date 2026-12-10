@@ -2,12 +2,12 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { AdminNav } from '@/components/admin/nav';
 import { requireAdmin } from '@/lib/auth';
-import { getLeads } from '@/lib/db';
+import { countNewLeads } from '@/lib/db';
 import { logout } from '../actions';
 
 export default async function PanelLayout({ children }: { children: ReactNode }) {
   await requireAdmin();
-  const fresh = (await getLeads()).filter(lead => lead.status === 'new').length;
+  const fresh = await countNewLeads();
   return (
     <div className="panel">
       <aside className="panel-side">

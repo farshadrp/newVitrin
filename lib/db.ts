@@ -10,11 +10,13 @@ import { seedProjects, type Project } from '@/content/work';
 export const dataDir = process.env.DATA_DIR || join(/* turbopackIgnore: true */ process.cwd(), 'data');
 export const uploadsDir = join(dataDir, 'uploads');
 
-const store = globalThis as unknown as { newvitrinDb?: DatabaseSync };
+/** با عوض شدن جدول‌ها این عدد را بالا ببرید تا dev server بدون راه‌اندازی دوباره، دیتابیس را از نو باز کند. */
+const schema = 2;
+const store = globalThis as unknown as { newvitrin?: { schema: number; database: DatabaseSync } };
 
 async function db() {
   await connection(); // در زمان build به دیتابیس دست نمی‌زنیم
-  if (store.newvitrinDb) return store.newvitrinDb;
+  if (store.newvitrin?.schema === schema) return store.newvitrin.database;
   mkdirSync(uploadsDir, { recursive: true });
   const database = new DatabaseSync(join(dataDir, 'newvitrin.db'));
   database.exec(`
@@ -30,13 +32,23 @@ async function db() {
       message TEXT NOT NULL DEFAULT '', estimate TEXT NOT NULL DEFAULT '',
       status TEXT NOT NULL DEFAULT 'new', note TEXT NOT NULL DEFAULT ''
     );
+    CREATE TABLE IF NOT EXISTS lead_log (
+      id INTEGER PRIMARY KEY, lead INTEGER NOT NULL REFERENCES lead (id) ON DELETE CASCADE,
+      created TEXT NOT NULL, status TEXT NOT NULL, text TEXT NOT NULL DEFAULT ''
+    );
+    CREATE INDEX IF NOT EXISTS lead_log_lead ON lead_log (lead);
+    -- یادداشت‌های قدیمی (ستون note) به سابقه پیگیری منتقل می‌شوند
+    BEGIN;
+    INSERT INTO lead_log (lead, created, status, text) SELECT id, created, status, note FROM lead WHERE note <> '';
+    UPDATE lead SET note = '' WHERE note <> '';
+    COMMIT;
   `);
   if (!database.prepare("SELECT 1 FROM doc WHERE key = 'seeded'").get()) {
     const insert = database.prepare('INSERT OR IGNORE INTO project (slug, sort, published, data) VALUES (?, ?, ?, ?)');
     seedProjects.forEach(({ slug, published, ...data }, index) => insert.run(slug, index, Number(published), JSON.stringify(data)));
     database.exec("INSERT OR REPLACE INTO doc VALUES ('seeded', '1')");
   }
-  store.newvitrinDb = database;
+  store.newvitrin = { schema, database };
   return database;
 }
 
@@ -95,18 +107,40 @@ export async function moveProject(id: number, step: -1 | 1) {
 }
 
 /* ---- درخواست‌ها ---- */
-export type LeadStatus = 'new' | 'called' | 'won' | 'lost';
-export type Lead = { id: number; created: string; name: string; mobile: string; message: string; estimate: string; status: LeadStatus; note: string };
+export const leadStatuses = {
+  new: 'تازه', called: 'تماس گرفتم', noanswer: 'جواب نداد', follow: 'باید پیگیری کنم', won: 'سفارش داد', lost: 'منصرف شد',
+} as const;
+export type LeadStatus = keyof typeof leadStatuses;
+export type LeadLog = { id: number; lead: number; created: string; status: LeadStatus; text: string };
+export type Lead = { id: number; created: string; name: string; mobile: string; message: string; estimate: string; status: LeadStatus; log: LeadLog[] };
 export async function addLead(lead: Pick<Lead, 'name' | 'mobile' | 'message' | 'estimate'>) {
   (await db()).prepare('INSERT INTO lead (created, name, mobile, message, estimate) VALUES (?, ?, ?, ?, ?)')
     .run(new Date().toISOString(), lead.name, lead.mobile, lead.message, lead.estimate);
 }
+/** log از تازه به قدیم است. */
 export async function getLeads(): Promise<Lead[]> {
-  return (await db()).prepare('SELECT * FROM lead ORDER BY id DESC LIMIT 500').all().map(row => ({ ...row }) as unknown as Lead);
+  const database = await db();
+  const logs = database.prepare('SELECT * FROM lead_log ORDER BY id DESC').all().map(row => ({ ...row }) as unknown as LeadLog);
+  return database.prepare('SELECT * FROM lead ORDER BY id DESC LIMIT 500').all()
+    .map(row => ({ ...row, log: logs.filter(entry => entry.lead === row.id) }) as unknown as Lead);
 }
-export async function updateLead(id: number, status: LeadStatus, note: string) {
-  (await db()).prepare('UPDATE lead SET status = ?, note = ? WHERE id = ?').run(status, note, id);
+export async function countNewLeads() {
+  return Number((await db()).prepare("SELECT COUNT(*) AS n FROM lead WHERE status = 'new'").get()?.n);
+}
+/** وضعیت را عوض می‌کند و در سابقه می‌نویسد. اگر نه وضعیت عوض شده باشد نه متنی باشد، false. */
+export async function followLead(id: number, status: LeadStatus, text: string) {
+  const database = await db();
+  const lead = database.prepare('SELECT status FROM lead WHERE id = ?').get(id);
+  if (!lead || (lead.status === status && !text)) return false;
+  database.prepare('UPDATE lead SET status = ? WHERE id = ?').run(status, id);
+  database.prepare('INSERT INTO lead_log (lead, created, status, text) VALUES (?, ?, ?, ?)').run(id, new Date().toISOString(), status, text);
+  return true;
+}
+export async function deleteLeadLog(id: number) {
+  (await db()).prepare('DELETE FROM lead_log WHERE id = ?').run(id);
 }
 export async function deleteLead(id: number) {
-  (await db()).prepare('DELETE FROM lead WHERE id = ?').run(id);
+  const database = await db();
+  database.prepare('DELETE FROM lead_log WHERE lead = ?').run(id);
+  database.prepare('DELETE FROM lead WHERE id = ?').run(id);
 }

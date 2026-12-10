@@ -314,16 +314,29 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .steps p { color: var(--muted); }
 
 /* faq */
-.faq-layout { display: grid; grid-template-columns: 1fr 1.7fr; gap: 3rem; padding-top: 0; }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { padding-block: 1.1rem; font-weight: 750; font-size: 1.08rem; cursor: pointer; }
-.faq p { padding-bottom: 1.3rem; color: var(--muted); max-width: 44rem; }
+.faq-section { padding-bottom: clamp(3.5rem, 6vw, 5.5rem); }
+.faq-box { max-width: 56rem; margin-inline: auto; padding: clamp(1.4rem, 4vw, 3rem); border-radius: 1.6rem; background: var(--paper-2); }
+.faq-box h2 { margin-bottom: 1.4rem; text-align: center; }
+.faq { display: grid; gap: .7rem; interpolate-size: allow-keywords; }
+.faq details { border: 2px solid transparent; border-radius: 1rem; background: #fff; transition: border-color .25s; }
+.faq details[open] { border-color: var(--light); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 1.2rem; border-radius: inherit; font-weight: 700; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+/* علامت + که با باز شدن می‌چرخد و × می‌شود */
+.faq summary::after { content: ''; flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: linear-gradient(var(--ink) 0 0) center / .85rem 2px, linear-gradient(var(--ink) 0 0) center / 2px .85rem, var(--light); background-repeat: no-repeat; transition: rotate .25s; }
+.faq [open] summary::after { rotate: 45deg; }
+.faq p { padding: 0 1.2rem 1.1rem; color: var(--muted); max-width: 46rem; }
+.faq details::details-content { height: 0; overflow: clip; transition: height .25s, content-visibility .25s allow-discrete; }
+.faq details[open]::details-content { height: auto; }
 
 /* closing */
 .closing { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--light); }
 .closing .hand { color: var(--ink); }
 .closing-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-.closing p { max-width: 28rem; }
+.closing p { max-width: 30rem; }
+.closing-layout > div > h2 { margin-bottom: .6rem; }
+.closing .closing-help { margin-top: .9rem; font-weight: 700; }
+.form-intro { color: var(--muted); }
 .consultation-form { display: grid; gap: 1rem; padding: clamp(1.3rem, 3vw, 2.2rem); border-radius: 1.4rem; background: var(--paper); }
 .consultation-form label { display: grid; gap: .3rem; font-weight: 700; }
 .consultation-form :is(input, textarea) { width: 100%; padding: .75rem 1rem; border: 1px solid #11183866; border-radius: .7rem; background: #fff; color: inherit; font: inherit; font-weight: 400; }
@@ -386,8 +399,7 @@ small { color: var(--muted); }
   .phone-note { padding-top: .5rem; }
   .orders li { padding-block: .35rem; line-height: 1.55; }
   .channels { padding-block: 4.5rem; }
-  .channels-layout, .closing-layout, .faq-layout, .about-layout, .selling, .project { grid-template-columns: 1fr; }
-  .faq-layout { gap: .5rem; }
+  .channels-layout, .closing-layout, .about-layout, .selling, .project { grid-template-columns: 1fr; }
   .channels-figure { display: none; }
   .channel-inline { display: block; position: relative; height: 19rem; margin-top: .8rem; border-radius: 1.2rem; overflow: hidden; }
   .channel-inline .screen { padding-top: 1.4rem; }
