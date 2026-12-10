@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     return Response.json({ path: `/uploads/${name}` });
   }
   try {
-    const image = await sharp(buffer).rotate().resize({ width: 1920, height: 4000, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
+    const image = await sharp(buffer).rotate().resize({ width: 1920, height: 12000, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toBuffer();
     const name = `${randomUUID()}.webp`;
     await writeFile(join(uploadsDir, name), image);
     return Response.json({ path: `/uploads/${name}` });

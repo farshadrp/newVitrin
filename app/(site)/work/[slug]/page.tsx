@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Phone } from '@/components/home/phone';
-import { Vitrine } from '@/components/work-card';
-import { getProject } from '@/lib/db';
+import { ProjectPreview } from '@/components/project-preview';
+import { getProject, getProjects } from '@/lib/db';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,31 +13,46 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectPage({ params }: Props) {
-  const project = await getProject((await params).slug);
+  const { slug } = await params;
+  const [project, projects] = await Promise.all([getProject(slug), getProjects()]);
   if (!project) notFound();
+  const index = projects.findIndex(item => item.slug === project.slug);
+  const previous = projects[index - 1];
+  const next = projects[index + 1];
+  const { name, cover, mobileCover, color } = project;
 
   return (
     <main id="main" className="shell page project">
-      <div className="project-copy">
-        <h1>{project.name}</h1>
-        <p className="lead">{project.summary}</p>
-        {project.problem && <><h2>مسئله</h2><p>{project.problem}</p></>}
-        {project.solution.length > 0 && <><h2>چه ساختیم</h2><ul>{project.solution.map(item => <li key={item}>{item}</li>)}</ul></>}
-        {project.result && <><h2>نتیجه</h2><p>{project.result}</p></>}
-        {project.quote && <blockquote><p>{project.quote}</p>{project.quoteBy && <cite>{project.quoteBy}</cite>}</blockquote>}
-        <div className="actions">
-          <Link className="button" href="/#consultation">سایتی مثل این می‌خواهم</Link>
-          {project.url && <a className="button button-ghost" href={project.url} target="_blank" rel="noreferrer">دیدن سایت</a>}
+      <nav className="project-nav" aria-label="بین نمونه‌کارها">
+        <Link href="/work">همه نمونه‌کارها</Link>
+        <span>
+          {previous && <Link href={`/work/${previous.slug}`} aria-label={`نمونه‌کار قبلی: ${previous.name}`}>قبلی</Link>}
+          {next && <Link href={`/work/${next.slug}`} aria-label={`نمونه‌کار بعدی: ${next.name}`}>بعدی</Link>}
+        </span>
+      </nav>
+      <h1>{project.name}</h1>
+      <p className="lead">{project.summary}</p>
+
+      <ProjectPreview key={project.slug} project={{ name, cover, mobileCover, color }} />
+
+      <div className="project-body">
+        <div className="project-story">
+          {project.problem && <section><h2>مشکل چه بود؟</h2><p>{project.problem}</p></section>}
+          {project.solution.length > 0 && <section><h2>چه ساختیم؟</h2><ul>{project.solution.map(item => <li key={item}>{item}</li>)}</ul></section>}
+          {project.result && <section><h2>نتیجه چه شد؟</h2><p>{project.result}</p></section>}
+          {project.video && <video src={project.video} poster={project.cover || undefined} controls playsInline preload="metadata" />}
+          {project.quote && <blockquote><p>«{project.quote}»</p>{project.quoteBy && <cite>{project.quoteBy}</cite>}</blockquote>}
         </div>
-      </div>
-      <div className="project-media">
-        <Vitrine project={project} />
-        {project.video && <video src={project.video} poster={project.cover || undefined} controls playsInline preload="metadata" />}
-        {project.mobileCover && (
-          <Phone className="project-phone">
-            <Image className="project-shot" src={project.mobileCover} alt={`نمای موبایل سایت ${project.name}`} fill sizes="300px" />
-          </Phone>
-        )}
+        <aside className="project-facts" aria-labelledby="facts-title">
+          <h2 id="facts-title">مشخصات</h2>
+          <dl>
+            <div><dt>فروشگاه</dt><dd>{project.name}</dd></div>
+            <div><dt>صنف</dt><dd>{project.guild}</dd></div>
+            <div><dt>وضعیت</dt><dd>{project.status === 'building' ? 'در حال راه‌اندازی' : 'راه افتاده'}</dd></div>
+            {project.url && <div><dt>سایت</dt><dd><a className="text-link" dir="ltr" href={project.url} target="_blank" rel="noreferrer">{project.url.replace(/^https?:\/\/(www\.)?|\/$/g, '')}</a></dd></div>}
+          </dl>
+          <Link className="button" href="/#consultation">سایتی مثل این می‌خواهم</Link>
+        </aside>
       </div>
     </main>
   );

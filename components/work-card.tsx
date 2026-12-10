@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 import { Hand } from '@/components/hand';
 import type { Project } from '@/content/work';
 
@@ -14,11 +14,6 @@ function Glass({ project }: { project: Project }) {
         : <span className="vitrine-name">{project.name}</span>}
     </span>
   );
-}
-
-/** قاب ویترین بدون لینک، برای صفحه خود نمونه‌کار */
-export function Vitrine({ project, children }: { project: Project; children?: ReactNode }) {
-  return <div className="vitrine" style={brandStyle(project)}><Glass project={project} />{children}</div>;
 }
 
 export function WorkCard({ project }: { project: Project }) {

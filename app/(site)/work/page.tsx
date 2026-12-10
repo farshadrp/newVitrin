@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
-import { EmptyVitrine, WorkCard } from '@/components/work-card';
+import Link from 'next/link';
+import { Hand } from '@/components/hand';
+import { Laptop } from '@/components/laptop';
+import { WorkCard } from '@/components/work-card';
 import { getProjects } from '@/lib/db';
 
 export const metadata: Metadata = {
@@ -7,22 +10,56 @@ export const metadata: Metadata = {
   description: 'نمونه سایت‌های فروشگاهی طراحی‌شده در نیوویترین، به تفکیک صنف.',
 };
 
-export default async function WorkPage() {
-  const projects = await getProjects();
+/** چند نمونه‌کار اول (به ترتیب پنل) بزرگ نمایش داده می‌شوند؛ بقیه در فهرست پایین می‌آیند. */
+const featuredCount = 3;
+
+export default async function WorkPage({ searchParams }: { searchParams: Promise<{ guild?: string | string[] }> }) {
+  const [projects, query] = await Promise.all([getProjects(), searchParams]);
   const guilds = [...new Set(projects.map(project => project.guild))];
+  const current = guilds.find(guild => guild === query.guild);
+  const shown = current ? projects.filter(project => project.guild === current) : projects;
+
   return (
-    <main id="main" className="shell page">
-      <h1>ویترین‌هایی که چیده‌ایم</h1>
-      {guilds.map(guild => (
-        <section key={guild} className="guild">
-          {guilds.length > 1 && <h2>{guild}</h2>}
-          <div className="vitrines">
-            {projects.filter(project => project.guild === guild).map(project => <WorkCard key={project.slug} project={project} />)}
-            {guild === guilds.at(-1) && <EmptyVitrine />}
-          </div>
-        </section>
-      ))}
-      {guilds.length === 0 && <div className="vitrines"><EmptyVitrine /></div>}
+    <main id="main" className="page">
+      <div className="shell">
+        <h1>ویترین‌هایی که چیده‌ایم</h1>
+        <p className="lead">روی هر کدام بزنید تا ببینید مشکل فروشگاه چه بود و چه ساختیم.</p>
+
+        <div className="features">
+          {projects.slice(0, featuredCount).map((project, index) => (
+            <article key={project.slug} className="feature">
+              <Link href={`/work/${project.slug}`} tabIndex={-1} aria-hidden="true"><Laptop project={project} priority={index === 0} /></Link>
+              <div className="feature-copy">
+                <p className="feature-guild">{project.guild}{project.status === 'building' && <span className="tag">در حال راه‌اندازی</span>}</p>
+                <h2>{project.name}</h2>
+                <p>{project.summary}</p>
+                <div className="actions">
+                  <Link className="button" href={`/work/${project.slug}`} aria-label={`دیدن نمونه‌کار ${project.name}`}>دیدن نمونه‌کار</Link>
+                  {project.url && <a className="text-link" href={project.url} target="_blank" rel="noreferrer">رفتن به سایت</a>}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {projects.length > featuredCount && (
+          <section className="archive" id="all" aria-labelledby="all-title">
+            <h2 id="all-title">همه نمونه‌کارها</h2>
+            {guilds.length > 1 && (
+              <nav className="guild-tabs" aria-label="فیلتر صنف">
+                <Link href="/work" scroll={false} aria-current={current ? undefined : 'page'}>همه</Link>
+                {guilds.map(guild => <Link key={guild} href={`/work?guild=${encodeURIComponent(guild)}`} scroll={false} aria-current={guild === current ? 'page' : undefined}>{guild}</Link>)}
+              </nav>
+            )}
+            <div className="vitrines">{shown.map(project => <WorkCard key={project.slug} project={project} />)}</div>
+          </section>
+        )}
+
+        <Link className="work-next" href="/#consultation">
+          <span className="hand hand-xl"><Hand>ویترین بعدی مال شماست</Hand></span>
+          <span className="button">مشاوره رایگان</span>
+        </Link>
+      </div>
     </main>
   );
 }
