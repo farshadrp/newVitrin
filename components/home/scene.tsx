@@ -16,8 +16,8 @@ function arc({ x, y }: { x: number; y: number }) {
 }
 
 export function Scene({ settings }: { settings: Settings }) {
-  const wide = media('hero-wide').image;
-  const mobile = media('hero-mobile').image ?? wide;
+  const wide = media('hero-wide-variety').image;
+  const mobile = media('hero-mobile-variety').image ?? wide;
 
   return (
     <SceneMotion>

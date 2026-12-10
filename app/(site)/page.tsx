@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { Channels } from '@/components/home/channels';
 import { ReasonCard } from '@/components/home/reason-card';
+import { Readiness } from '@/components/home/readiness';
 import { Scene } from '@/components/home/scene';
 import { Trades } from '@/components/home/trades';
 import { LeadForm } from '@/components/lead-form';
 import { HandWriting } from '@/components/motion';
 import { EmptyVitrine, WorkCard } from '@/components/work-card';
-import { compare, handover, reasons, steps } from '@/content/site';
+import { chores, compare, handover, reasons, selling, steps } from '@/content/site';
 import { getFaq, getProjects, getSettings } from '@/lib/db';
 import { media } from '@/lib/media';
 
@@ -16,14 +17,32 @@ export default async function Home() {
   return (
     <main id="main">
       <Scene settings={settings} />
+      <section id="selling" className="shell section selling" aria-labelledby="selling-title">
+        <div>
+          <h2 id="selling-title">{selling.title}</h2>
+          <p>{selling.text}</p>
+        </div>
+        <Readiness />
+      </section>
+
       <Trades />
-      <Channels story={media('story').image} photo={media('hero-wide').image} />
+      <Channels story={media('story').image} photo={media('hero-wide-variety').image} />
 
       <section className="shell section" aria-labelledby="reasons-title">
         <h2 id="reasons-title">کنار مغازه‌تان هستیم</h2>
         <div className="reasons">
           {reasons.map(reason => <ReasonCard key={reason.media} title={reason.title} text={reason.text} {...media(reason.media)} />)}
         </div>
+      </section>
+
+      <section className="shell section chores-layout" aria-labelledby="chores-title">
+        <div>
+          <h2 id="chores-title">سایت وقت مغازه را نمی‌گیرد</h2>
+          <p className="lead">شما و پرسنلتان به مشتری حضوری برسید. این کارها را سایت انجام می‌دهد.</p>
+        </div>
+        <ul className="chores">
+          {chores.map(item => <li key={item.before}><del>{item.before}</del><span>{item.after}</span></li>)}
+        </ul>
       </section>
 
       <section id="work" className="shell section" aria-labelledby="work-title">
@@ -74,7 +93,7 @@ export default async function Home() {
       </section>
 
       <section className="shell section" aria-labelledby="steps-title">
-        <h2 id="steps-title">کار چطور پیش می‌رود؟</h2>
+        <h2 id="steps-title">سریع شروع می‌کنیم و تا آخر می‌مانیم</h2>
         <ol className="steps">
           {steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}
         </ol>

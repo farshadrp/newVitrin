@@ -15,6 +15,7 @@
 | ۴ | `card-listen` | 1024×1536 عمودی | کارت «اول مشکل شما را می‌فهمیم» | [x] |
 | ۵ | `card-key` | 1024×1536 عمودی | کارت «سایت مال خودتان است» | [x] |
 | ۶ | `card-support` | 1024×1536 عمودی | کارت «کار با پنل را یاد می‌گیرید» | [x] |
+| ۸ | `hero-wide-variety`، `hero-mobile-variety` و چهار کارت تازه | همان | جایگزین ردیف‌های ۱ تا ۶ (چند صنف) | [x] |
 | ۷ | `story` | 1024×1536 عمودی | استوری داخل گوشی، بخش کانال‌ها | [x] |
 
 ## ویدیوی کارت‌ها (کار فرشاد، اختیاری)
@@ -30,10 +31,10 @@
 
 3. خروجی mp4 را با همین نام در `chatgpt-content/` بگذار و بعد `npm run media` اجرا شود.
 
-- [ ] `card-sale.mp4`
-- [ ] `card-listen.mp4`
-- [ ] `card-key.mp4`
-- [ ] `card-support.mp4`
+- [ ] `card-sale-kitchenware.mp4`
+- [ ] `card-listen-cosmetics.mp4`
+- [ ] `card-key-jewelry.mp4`
+- [ ] `card-support-nuts.mp4`
 
 ## اطلاعات لازم (منتظر فرشاد)
 

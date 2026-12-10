@@ -6,11 +6,14 @@ import sharp from 'sharp';
 
 const from = 'chatgpt-content';
 const to = join('public', 'media');
+// نسخهٔ قدیمی عکس‌ها که دیگر در سایت نیستند
+const retired = new Set(['hero-wide', 'hero-mobile', 'card-sale', 'card-listen', 'card-key', 'card-support']);
 await mkdir(to, { recursive: true });
 
 for (const file of await readdir(from)) {
   const extension = extname(file).toLowerCase();
   const { name } = parse(file);
+  if (retired.has(name)) continue;
   if (['.png', '.jpg', '.jpeg', '.webp'].includes(extension)) {
     const result = await sharp(join(from, file))
       .resize({ width: 1920, height: 1920, fit: 'inside', withoutEnlargement: true })

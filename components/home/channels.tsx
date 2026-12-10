@@ -11,9 +11,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 type Photos = { story?: string; photo?: string };
 
-/** برشی از مانکن‌های عکس ویترین، به‌جای عکس محصول */
-function Coat({ photo, at }: { photo?: string; at: number }) {
-  return <span className="coat">{photo && <Image src={photo} alt="" width={1536} height={1024} sizes="900px" style={{ left: `${50 - at * 10.6}%` }} />}</span>;
+/** برشی از عکس ویترین به‌جای عکس محصول؛ x و y و w به پیکسل عکس اصلی (1536×1024) */
+function Crop({ photo, x, y, w }: { photo?: string; x: number; y: number; w: number }) {
+  return (
+    <span className="crop">
+      {photo && <Image src={photo} alt="" width={1536} height={1024} sizes="1536px" style={{ width: `${153600 / w}%`, left: `${(-100 * x) / w}%`, transform: `translateY(${(-100 * y) / 1024}%)` }} />}
+    </span>
+  );
 }
 
 function Screen({ id, story, photo }: { id: ChannelId } & Photos) {
@@ -23,15 +27,15 @@ function Screen({ id, story, photo }: { id: ChannelId } & Photos) {
         <div className="screen screen-google">
           <div className="search-pill">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
-            خرید مانتو سنتی زنانه
+            خرید قهوه‌ساز خانگی
           </div>
           <div className="search-tabs"><b>همه</b><span>تصاویر</span><span>خرید</span><span>ویدیو</span></div>
           <div className="search-hit">
             <div className="search-site"><i /><span>فروشگاه شما<small dir="ltr">yourshop.ir</small></span></div>
-            <b>مانتو سنتی گلدوزی، رنگ کرم</b>
-            <div className="search-body"><p>۲٬۴۰۰٬۰۰۰ تومان<em>موجود</em></p><Coat photo={photo} at={32} /></div>
+            <b>قهوه‌ساز خانگی استیل</b>
+            <div className="search-body"><p>۱۲٬۴۰۰٬۰۰۰ تومان<em>موجود</em></p><Crop photo={photo} x={655} y={585} w={95} /></div>
           </div>
-          <div className="search-photos"><Coat photo={photo} at={39.3} /><Coat photo={photo} at={46.3} /><Coat photo={photo} at={69.8} /></div>
+          <div className="search-photos"><Crop photo={photo} x={650} y={592} w={112} /><Crop photo={photo} x={646} y={676} w={122} /><Crop photo={photo} x={646} y={748} w={122} /></div>
         </div>
       );
     case 'instagram':
@@ -61,8 +65,8 @@ function Screen({ id, story, photo }: { id: ChannelId } & Photos) {
     case 'torob':
       return (
         <div className="screen screen-torob">
-          <Coat photo={photo} at={32} />
-          <b>مانتو سنتی گلدوزی، رنگ کرم</b>
+          <Crop photo={photo} x={541} y={606} w={88} />
+          <b>ساعت مچی، بند استیل</b>
           <div className="price-row is-first"><span>فروشگاه شما</span><b>۲٬۴۰۰٬۰۰۰</b></div>
           <div className="price-row"><span>فروشگاه دیگر</span><b>۲٬۵۹۰٬۰۰۰</b></div>
           <div className="price-row"><span>فروشگاه دیگر</span><b>۲٬۷۵۰٬۰۰۰</b></div>
