@@ -163,7 +163,7 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .channel-text { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s; }
 .channel-text > div { overflow: hidden; }
 .channel-text p { color: var(--muted); }
-.channel-inline { display: none; }
+.channel-slider { display: none; }
 [data-active] > .channel-text { grid-template-rows: 1fr; padding-bottom: .7rem; }
 .tag { padding: 0 .6rem; border-radius: .4rem; background: #ffe7a6; color: #5c4300; font-size: .85rem; }
 .channels-phone { --h: min(39rem, 100svh - 9rem); height: var(--h); width: calc(var(--h) * .485); }
@@ -552,15 +552,34 @@ small { color: var(--muted); }
   .orders { padding-top: .3rem; gap: .4rem; }
   .phone-note { padding-top: .5rem; }
   .orders li { padding-block: .35rem; line-height: 1.55; }
-  .channels-stage { padding-block: 4.5rem; }
+  .channels-stage { min-height: 0; padding-block: 2rem; }
   .channels-layout, .closing-layout, .about-layout, .selling { grid-template-columns: 1fr; }
   .channels-figure { display: none; }
-  .channel-inline { display: block; position: relative; height: 19rem; margin-top: .8rem; border-radius: 1.2rem; overflow: hidden; }
-  .channel-inline .screen { padding-top: 1.4rem; }
-  .channel-inline .screen-story .story-bars { top: .9rem; }
-  .channel-inline .screen-story .story-name { top: 1.3rem; }
-  .channel-inline .screen-torob .crop { width: 30%; }
-  .channel-inline .lock-time { font-size: 2.4rem; margin-top: 0; }
+  .channel-list { display: none; }
+  .channels-stage { grid-template-columns: minmax(0, 1fr); row-gap: .3rem; }
+  #channels-title { text-align: center; }
+  #channels-title .ink { margin-inline: auto; }
+  /* ردیف گوشی‌ها: یکی وسط، لبه بعدی و قبلی پیدا */
+  .channel-slider { --phone-h: clamp(24rem, 56svh, 31rem); --phone-w: calc(var(--phone-h) * .485); display: block; }
+  .channel-rail { display: flex; gap: 1.6rem; padding: 1rem calc(50% - var(--phone-w) / 2) 1.2rem; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .channel-rail::-webkit-scrollbar { display: none; }
+  .channel-rail li { flex: none; width: var(--phone-w); scroll-snap-align: center; scroll-snap-stop: always; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .channel-rail li > div { align-self: stretch; margin-bottom: 1.2rem; transform: scale(.94); transition: transform .4s; }
+  .channel-rail li[data-active] > div { transform: none; }
+  .channel-rail .phone { height: var(--phone-h); border-radius: 2.5rem; box-shadow: 0 .6rem 1.4rem #05081a33; }
+  .channel-rail .phone-screen { border-radius: 2.05rem; text-align: start; }
+  .channel-rail .screen { padding-inline: .85rem; font-size: .8rem; }
+  .channel-rail .screen-torob .crop { width: 52%; }
+  .channel-rail .price-row { padding-inline: .7rem; white-space: nowrap; }
+  .channel-rail .tag { margin-top: .2rem; }
+  .channel-rail p { font-size: .95rem; text-wrap: balance; }
+  .channel-rail li > p { margin-top: .3rem; color: var(--muted); }
+  .channel-rail .screen p { font-size: inherit; text-wrap: wrap; }
+  .channel-dots { display: flex; justify-content: center; }
+  .channel-dots button { display: grid; place-items: center; min-width: 2rem; height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+  .channel-dots button::before { content: ''; width: .5rem; height: .5rem; border-radius: 1rem; background: #11183840; transition: width .3s, background .3s; }
+  .channel-dots [aria-current]::before { width: 1.4rem; background: var(--pen); }
+  @media (prefers-reduced-motion: no-preference) { .channel-rail { scroll-behavior: smooth; } }
 }
 @media (max-width: 640px) {
   .reasons, .vitrines, .order-day ol { grid-template-columns: minmax(0, 1fr); }

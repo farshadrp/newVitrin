@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { channels, type ChannelId } from '@/content/site';
@@ -89,6 +89,7 @@ const darkScreens: ChannelId[] = ['instagram', 'push'];
 
 export function Channels(photos: Photos) {
   const root = useRef<HTMLElement>(null);
+  const rail = useRef<HTMLUListElement>(null);
   const trigger = useRef<ScrollTrigger | null>(null);
   const [active, setActive] = useState(0);
 
@@ -110,6 +111,27 @@ export function Channels(photos: Photos) {
     return () => media.revert();
   }, []);
 
+  // موبایل: گوشی‌ای که وسط ردیف است فعال می‌شود
+  useEffect(() => {
+    const list = rail.current;
+    if (!list) return;
+    const items = [...list.children];
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) setActive(items.indexOf(entry.target));
+    }, { root: list, rootMargin: '0px -49% 0px -49%' });
+    items.forEach(item => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  function slide(index: number) {
+    const list = rail.current;
+    const item = list?.children[index];
+    if (!list || !item) return;
+    const from = list.getBoundingClientRect();
+    const to = item.getBoundingClientRect();
+    list.scrollBy({ left: to.left + to.width / 2 - (from.left + from.width / 2) });
+  }
+
   function choose(index: number) {
     const pin = trigger.current;
     if (pin) window.scrollTo({ top: pin.start + ((index + 0.5) / channels.length) * (pin.end - pin.start), behavior: 'smooth' });
@@ -128,10 +150,7 @@ export function Channels(photos: Photos) {
                   {channel.title}{channel.enamad && <span className="tag">بعد از اینماد</span>}
                 </button>
                 <div className="channel-text" inert={index !== active}>
-                  <div>
-                    <p>{channel.text}</p>
-                    <div className="channel-inline" aria-hidden="true"><Screen id={channel.id} {...photos} /></div>
-                  </div>
+                  <div><p>{channel.text}</p></div>
                 </div>
               </li>
             ))}
@@ -144,7 +163,25 @@ export function Channels(photos: Photos) {
             ))}
           </Phone>
         </div>
-      </div></div>
+      </div>
+        <div className="channel-slider">
+          <ul className="channel-rail" ref={rail} tabIndex={0} aria-labelledby="channels-title">
+            {channels.map((channel, index) => (
+              <li key={channel.id} data-active={index === active || undefined}>
+                <div aria-hidden="true"><Phone light={darkScreens.includes(channel.id)}><Screen id={channel.id} {...photos} /></Phone></div>
+                <h3>{channel.title}</h3>
+                {channel.enamad && <span className="tag">بعد از اینماد</span>}
+                <p>{channel.text}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="channel-dots">
+            {channels.map((channel, index) => (
+              <button key={channel.id} type="button" aria-label={channel.title} aria-current={index === active || undefined} onClick={() => slide(index)} />
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
