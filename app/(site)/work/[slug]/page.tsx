@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ProjectPreview } from '@/components/project-preview';
 import { getProject, getProjects } from '@/lib/db';
+import { withUtm } from '@/lib/utm';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -49,7 +50,7 @@ export default async function ProjectPage({ params }: Props) {
             <div><dt>فروشگاه</dt><dd>{project.name}</dd></div>
             <div><dt>صنف</dt><dd>{project.guild}</dd></div>
             <div><dt>وضعیت</dt><dd>{project.status === 'building' ? 'در حال راه‌اندازی' : 'راه افتاده'}</dd></div>
-            {project.url && <div><dt>سایت</dt><dd><a className="text-link" dir="ltr" href={project.url} target="_blank" rel="noreferrer">{project.url.replace(/^https?:\/\/(www\.)?|\/$/g, '')}</a></dd></div>}
+            {project.url && <div><dt>سایت</dt><dd><a className="text-link" dir="ltr" href={withUtm(project.url)} target="_blank" rel="noreferrer">{project.url.replace(/^https?:\/\/(www\.)?|\/$/g, '')}</a></dd></div>}
           </dl>
           <Link className="button" href="/#consultation">سایتی مثل این می‌خواهم</Link>
         </aside>

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Fragment, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { brand } from '../content/site';
+import { withUtm } from '../lib/utm';
 
 const links = [
   { label: 'نمونه‌کارها', href: '/work' },
@@ -57,7 +58,7 @@ export function Header() {
                   <div className="nav-drop">
                     <div className="nav-panel">
                       {products.map(product => (
-                        <a key={product.href} href={product.href} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+                        <a key={product.href} href={withUtm(product.href)} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
                           <span><b>{product.label}</b><small>{product.text}</small></span>
                           <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M10.5 10.5l-9-9m0 7v-7h7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                         </a>

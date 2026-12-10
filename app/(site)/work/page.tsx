@@ -4,6 +4,7 @@ import { Hand } from '@/components/hand';
 import { Laptop } from '@/components/laptop';
 import { WorkCard } from '@/components/work-card';
 import { getProjects } from '@/lib/db';
+import { withUtm } from '@/lib/utm';
 
 export const metadata: Metadata = {
   title: 'نمونه‌کارها',
@@ -35,7 +36,7 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
                 <p>{project.summary}</p>
                 <div className="actions">
                   <Link className="button" href={`/work/${project.slug}`} aria-label={`دیدن نمونه‌کار ${project.name}`}>دیدن نمونه‌کار</Link>
-                  {project.url && <a className="text-link" href={project.url} target="_blank" rel="noreferrer">رفتن به سایت</a>}
+                  {project.url && <a className="text-link" href={withUtm(project.url)} target="_blank" rel="noreferrer">رفتن به سایت</a>}
                 </div>
               </div>
             </article>
