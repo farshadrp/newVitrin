@@ -6,11 +6,12 @@ import { Handover } from '@/components/home/handover';
 import { OrderDay } from '@/components/home/order-day';
 import { Readiness } from '@/components/home/readiness';
 import { Scene } from '@/components/home/scene';
+import { Steps } from '@/components/home/steps';
 import { Trades } from '@/components/home/trades';
 import { LeadForm } from '@/components/lead-form';
 import { HandWriting } from '@/components/motion';
 import { EmptyVitrine, WorkCard } from '@/components/work-card';
-import { consultation, reasons, selling, steps, talks } from '@/content/site';
+import { consultation, reasons, selling, talks } from '@/content/site';
 import { getFaq, getProjects, getSettings } from '@/lib/db';
 import { media } from '@/lib/media';
 
@@ -80,9 +81,7 @@ export default async function Home() {
 
       <section className="shell section" aria-labelledby="steps-title">
         <h2 id="steps-title">سریع شروع می‌کنیم و تا آخر می‌مانیم</h2>
-        <ol className="steps">
-          {steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}
-        </ol>
+        <Steps />
       </section>
 
       <section id="faq" className="shell faq-section" aria-labelledby="faq-title">
