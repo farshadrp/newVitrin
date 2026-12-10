@@ -1,6 +1,7 @@
 ﻿'use client';
 
 import { useLayoutEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -8,6 +9,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScroll() {
+  const pathname = usePathname();
+
+  // با هر صفحه از نو ساخته می‌شود تا حرکت نیمه‌کاره صفحه قبل، صفحه تازه را پایین نبرد
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
@@ -22,7 +26,25 @@ export function SmoothScroll() {
       };
     });
     return () => media.revert();
-  }, []);
+  }, [pathname]);
+
+  // فونت بعد از پرش به #بخش می‌رسد و ارتفاع‌ها کمی عوض می‌شود؛ اگر کاربر هنوز همان‌جاست، دوباره دقیقش می‌کنیم
+  useLayoutEffect(() => {
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!target) return;
+    const inputs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    let moved = false;
+    const stop = () => { moved = true; };
+    inputs.forEach(name => window.addEventListener(name, stop, { once: true, passive: true }));
+    const timer = setTimeout(() => document.fonts.ready.then(() => {
+      if (!moved && Math.abs(target.getBoundingClientRect().top) < 500) target.scrollIntoView({ behavior: 'instant' });
+    }), 300);
+    return () => {
+      stop();
+      clearTimeout(timer);
+      inputs.forEach(name => window.removeEventListener(name, stop));
+    };
+  }, [pathname]);
   return null;
 }
 

@@ -136,14 +136,24 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .orders strong { font-size: .88rem; }
 .orders b { color: #0d7a4b; }
 .phone-note { padding: 1.2rem .8rem 0; text-align: center; font-size: .72rem; color: #e9ebfa; }
-.is-pinned .scene-stage { height: 100svh; display: block; overflow: hidden; }
-.is-pinned :is(.scene-map, .scene-hero) { position: absolute; inset: 0; min-height: 0; }
-.is-pinned .scene-hero { z-index: 1; overflow: visible; pointer-events: none; }
-.is-pinned .scene-copy { pointer-events: auto; }
+/* جای اسکرول صحنه از اول در خود CSS است تا پرش به بخش‌ها و برگشت بین صفحه‌ها جابه‌جا نشود؛ شرط با scene-motion.tsx یکی است */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .scene::after { content: ''; display: block; height: 340svh; }
+  .scene .scene-stage { position: sticky; top: 0; height: 100svh; display: block; overflow: hidden; }
+  .scene :is(.scene-map, .scene-hero) { position: absolute; inset: 0; min-height: 0; }
+  .scene .scene-hero { z-index: 1; overflow: visible; pointer-events: none; }
+  .scene .scene-copy { pointer-events: auto; }
+}
 
 
 /* channels */
-.channels { min-height: 100svh; display: grid; align-items: center; padding-block: 6rem 3rem; background: var(--paper-2); }
+.channels { background: var(--paper-2); }
+.channels-stage { min-height: 100svh; display: grid; align-items: center; padding-block: 6rem 3rem; }
+/* شرط با channels.tsx یکی است */
+@media (min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .channels::after { content: ''; display: block; height: 240svh; }
+  .channels-stage { position: sticky; top: 0; }
+}
 .channels-layout { display: grid; grid-template-columns: 1fr auto; gap: clamp(2rem, 8vw, 8rem); align-items: center; }
 .channel-list { margin-top: 1.4rem; }
 .channel-list li { border-bottom: 1px solid var(--line); }
@@ -511,11 +521,13 @@ small { color: var(--muted); }
   .iran { max-height: 36svh; }
   .iran-label { font-size: 30px; }
   .scene-phone { position: relative; inset: auto; width: min(19rem, 88%); height: 25rem; margin: -1rem auto -4rem; }
-  .is-pinned .scene-phone { position: absolute; bottom: -1.5rem; left: 50%; margin: 0 0 0 calc(min(19rem, 88%) / -2); height: 46svh; }
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .scene .scene-phone { position: absolute; bottom: -1.5rem; left: 50%; margin: 0 0 0 calc(min(19rem, 88%) / -2); height: 46svh; }
+  }
   .orders { padding-top: .3rem; gap: .4rem; }
   .phone-note { padding-top: .5rem; }
   .orders li { padding-block: .35rem; line-height: 1.55; }
-  .channels { padding-block: 4.5rem; }
+  .channels-stage { padding-block: 4.5rem; }
   .channels-layout, .closing-layout, .about-layout, .selling { grid-template-columns: 1fr; }
   .channels-figure { display: none; }
   .channel-inline { display: block; position: relative; height: 19rem; margin-top: .8rem; border-radius: 1.2rem; overflow: hidden; }

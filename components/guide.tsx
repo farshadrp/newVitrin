@@ -50,7 +50,7 @@ function Compare() {
     <div className="guide-table" tabIndex={0} role="region" aria-label="مقایسه روش‌های ساخت سایت فروشگاهی">
       <table className="is-wide">
         <thead><tr>{compare.head.map((cell, index) => (index ? <th key={cell} scope="col">{cell}</th> : <td key="corner" />))}</tr></thead>
-        <tbody>{compare.rows.map(([name, ...cells]) => <tr key={name}><th scope="row">{name}</th>{cells.map(cell => <td key={cell}>{cell}</td>)}</tr>)}</tbody>
+        <tbody>{compare.rows.map(([name, ...cells]) => <tr key={name}><th scope="row">{name}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );

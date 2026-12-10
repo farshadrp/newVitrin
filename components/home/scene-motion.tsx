@@ -16,8 +16,8 @@ export function SceneMotion({ children }: { children: ReactNode }) {
     if (!section) return;
     const media = gsap.matchMedia(section);
 
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      section.classList.add('is-pinned');
+    // چسبیدن صحنه با position: sticky در globals.css است
+    media.add('(prefers-reduced-motion: no-preference) and (scripting: enabled)', () => {
       const stage = section.querySelector<HTMLElement>('.scene-stage')!;
       const home = section.querySelector<SVGElement>('[data-home]')!;
       const offset = (axis: 'x' | 'y') => {
@@ -43,10 +43,9 @@ export function SceneMotion({ children }: { children: ReactNode }) {
       const timeline = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
-          trigger: stage,
+          trigger: section,
           start: 'top top',
-          end: () => `+=${window.innerHeight * 3.4}`,
-          pin: true,
+          end: () => `+=${section.offsetHeight - stage.offsetHeight}`,
           scrub: 0.6,
           invalidateOnRefresh: true,
         },
@@ -82,8 +81,6 @@ export function SceneMotion({ children }: { children: ReactNode }) {
         if (order) timeline.to(order, { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'power2.out' }, at + 0.2);
       });
       timeline.to({}, { duration: 0.5 });
-
-      return () => section.classList.remove('is-pinned');
     });
 
     return () => media.revert();

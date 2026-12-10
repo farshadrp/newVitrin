@@ -93,13 +93,16 @@ export function Channels(photos: Photos) {
   const [active, setActive] = useState(0);
 
   useLayoutEffect(() => {
+    const section = root.current;
+    if (!section) return;
+    const stage = section.querySelector<HTMLElement>('.channels-stage')!;
     const media = gsap.matchMedia();
-    media.add('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)', () => {
+    // چسبیدن بخش با position: sticky در globals.css است
+    media.add('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)', () => {
       trigger.current = ScrollTrigger.create({
-        trigger: root.current,
+        trigger: section,
         start: 'top top',
-        end: () => `+=${window.innerHeight * 2.4}`,
-        pin: true,
+        end: () => `+=${section.offsetHeight - stage.offsetHeight}`,
         onUpdate: self => setActive(Math.min(channels.length - 1, Math.floor(self.progress * channels.length))),
       });
       return () => { trigger.current = null; };
@@ -115,7 +118,7 @@ export function Channels(photos: Photos) {
 
   return (
     <section id="channels" className="channels" ref={root} aria-labelledby="channels-title">
-      <div className="shell channels-layout">
+      <div className="channels-stage"><div className="shell channels-layout">
         <div>
           <h2 id="channels-title" className="hand hand-xl" data-write><Hand>مشتری از کجا پیدایتان می‌کند؟</Hand></h2>
           <ul className="channel-list">
@@ -141,7 +144,7 @@ export function Channels(photos: Photos) {
             ))}
           </Phone>
         </div>
-      </div>
+      </div></div>
     </section>
   );
 }
