@@ -10,7 +10,7 @@ const modes = [['both', 'هر دو'], ['laptop', 'لپ‌تاپ'], ['phone', 'م
 
 export function ProjectPreview({ project }: { project: Pick<Project, 'name' | 'cover' | 'mobileCover' | 'color'> }) {
   const choice = Boolean(project.cover && project.mobileCover);
-  const [mode, setMode] = useState<(typeof modes)[number][0]>('both');
+  const [mode, setMode] = useState<(typeof modes)[number][0]>(choice ? 'laptop' : 'both');
 
   return (
     <section className="preview" aria-label="پیش‌نمایش سایت">
