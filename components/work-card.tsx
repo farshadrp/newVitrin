@@ -15,7 +15,7 @@ function Glass({ project }: { project: Project }) {
   );
 }
 
-/** قاب ویترین بدون لینک، برای صفحهٔ خود نمونه‌کار */
+/** قاب ویترین بدون لینک، برای صفحه خود نمونه‌کار */
 export function Vitrine({ project, children }: { project: Project; children?: ReactNode }) {
   return <div className="vitrine" style={brandStyle(project)}><Glass project={project} />{children}</div>;
 }

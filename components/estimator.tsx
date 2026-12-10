@@ -103,7 +103,7 @@ export function Estimator({ pricing, phone, whatsapp }: { pricing: Pricing; phon
             ))}
           </ul>
           <p className="receipt-total"><span>برآورد اولیه</span><output aria-live="polite">{totalText}</output></p>
-          {hasUnpriced && <p className="receipt-note">به‌علاوهٔ مواردی که قیمتشان در مشاوره روشن می‌شود.</p>}
+          {hasUnpriced && <p className="receipt-note">به‌علاوه مواردی که قیمتشان در مشاوره روشن می‌شود.</p>}
           <LeadForm phone={phone} whatsapp={whatsapp} submitLabel="فرستادن پیش‌فاکتور">
             <input type="hidden" name="plan" value={planId} />
             <input type="hidden" name="selection" value={JSON.stringify(selection)} />

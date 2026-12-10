@@ -99,7 +99,7 @@ export async function saveTexts(_previous: FormState, form: FormData): Promise<F
   const phone = text(form, 'phone', 20).replace(/[^\d+]/g, '');
   const whatsapp = text(form, 'whatsapp', 20).replace(/\D/g, '').replace(/^0/, '98');
   const heroTitleA = text(form, 'heroTitleA', 80);
-  if (!heroTitleA) return { error: 'تیتر صفحهٔ اول خالی است.' };
+  if (!heroTitleA) return { error: 'تیتر صفحه اول خالی است.' };
   const settings: Settings = {
     phone, whatsapp, heroTitleA,
     heroTitleB: text(form, 'heroTitleB', 80), heroLead: text(form, 'heroLead', 300), heroNote: text(form, 'heroNote', 40),

@@ -19,7 +19,7 @@ export default async function TextsAdmin() {
           </div>
         </section>
         <section>
-          <h2>صحنهٔ اول سایت</h2>
+          <h2>صحنه اول سایت</h2>
           <div className="cols">
             <label>تیتر، قسمت سفید<input name="heroTitleA" defaultValue={settings.heroTitleA} required maxLength={80} /></label>
             <label>تیتر، قسمت زرد<input name="heroTitleB" defaultValue={settings.heroTitleB} maxLength={80} /></label>
@@ -28,7 +28,7 @@ export default async function TextsAdmin() {
           <label>دست‌نویس کنار مغازه<input name="heroNote" defaultValue={settings.heroNote} maxLength={40} /></label>
         </section>
         <section>
-          <h2>صحنهٔ نقشه</h2>
+          <h2>صحنه نقشه</h2>
           <div className="cols">
             <label>دست‌نویس<input name="mapNote" defaultValue={settings.mapNote} maxLength={60} /></label>
             <label>تیتر<input name="mapTitle" defaultValue={settings.mapTitle} maxLength={120} /></label>
@@ -36,10 +36,10 @@ export default async function TextsAdmin() {
           <label>توضیح<textarea name="mapLead" rows={2} defaultValue={settings.mapLead} maxLength={300} /></label>
         </section>
         <section>
-          <h2>دربارهٔ سازنده</h2>
+          <h2>درباره سازنده</h2>
           <label>تیتر<input name="aboutTitle" defaultValue={settings.aboutTitle} maxLength={120} /></label>
           <label>توضیح<textarea name="aboutText" rows={4} defaultValue={settings.aboutText} maxLength={800} /></label>
-          <ListEditor name="experience" items={settings.experience} titleKey="name" addLabel="سابقهٔ تازه" blank={{ name: '', text: '' }}
+          <ListEditor name="experience" items={settings.experience} titleKey="name" addLabel="سابقه تازه" blank={{ name: '', text: '' }}
             fields={[{ key: 'name', label: 'نام' }, { key: 'text', label: 'توضیح' }]} />
         </section>
         <section>

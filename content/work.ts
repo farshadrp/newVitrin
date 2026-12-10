@@ -3,7 +3,7 @@ export type Project = {
   slug: string;
   published: boolean;
   name: string;
-  /** صنف؛ دسته‌بندی صفحهٔ نمونه‌کارها از همین ساخته می‌شود */
+  /** صنف؛ دسته‌بندی صفحه نمونه‌کارها از همین ساخته می‌شود */
   guild: string;
   summary: string;
   status: 'live' | 'building';
@@ -15,7 +15,7 @@ export type Project = {
   video: string;
   problem: string;
   solution: string[];
-  /** فقط عدد و نتیجهٔ واقعی */
+  /** فقط عدد و نتیجه واقعی */
   result: string;
   quote: string;
   quoteBy: string;

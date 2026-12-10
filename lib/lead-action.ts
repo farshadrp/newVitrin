@@ -12,7 +12,7 @@ const latinDigits = (value: string) =>
 
 export async function submitLead(_previous: LeadState, form: FormData): Promise<LeadState> {
   const text = (key: string, max: number) => String(form.get(key) ?? '').trim().slice(0, max);
-  if (text('website', 100)) return { ok: true }; // تلهٔ ربات‌ها
+  if (text('website', 100)) return { ok: true }; // تله ربات‌ها
 
   const name = text('name', 100);
   const mobile = latinDigits(text('mobile', 30)).replace(/[^\d+]/g, '').replace(/^(\+98|0098|98)/, '0');

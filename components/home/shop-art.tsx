@@ -1,4 +1,4 @@
-/** مغازهٔ شب؛ تا وقتی عکس hero-wide نرسیده نمایش داده می‌شود. */
+/** مغازه شب؛ تا وقتی عکس hero-wide نرسیده نمایش داده می‌شود. */
 function Mannequin({ x, coat, scarf }: { x: number; coat: string; scarf: string }) {
   return (
     <g transform={`translate(${x} 0)`}>

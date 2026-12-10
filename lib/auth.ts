@@ -6,7 +6,7 @@ const cookieName = 'nv_admin';
 const maxAge = 60 * 60 * 24 * 14;
 let cached: { password: string; key: Buffer } | undefined;
 
-/** کلید امضای نشست از خود رمز ساخته می‌شود؛ با عوض کردن رمز همهٔ نشست‌ها باطل می‌شوند. */
+/** کلید امضای نشست از خود رمز ساخته می‌شود؛ با عوض کردن رمز همه نشست‌ها باطل می‌شوند. */
 function signingKey() {
   const password = process.env.ADMIN_PASSWORD;
   if (!password || password.length < 12) return undefined;
@@ -48,7 +48,7 @@ export async function requireAdmin() {
   if (!(await isAdmin())) redirect('/admin/login');
 }
 
-/* ---- محدودیت تعداد تلاش، در حافظهٔ همین سرور ---- */
+/* ---- محدودیت تعداد تلاش، در حافظه همین سرور ---- */
 const hits = new Map<string, number[]>();
 export async function tooMany(bucket: string, limit: number, minutes: number) {
   // آخرین نشانی را پراکسی خودمان (Traefik) اضافه کرده است؛ قبلی‌ها را کاربر می‌تواند جعل کند

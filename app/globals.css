@@ -210,7 +210,7 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .vitrine-empty .vitrine-glass { background: radial-gradient(70% 90% at 50% 0, #fff3c4, #ffc83d); transition: filter .3s; }
 .vitrine-empty:hover .vitrine-glass { filter: brightness(1.06); }
 .vitrine-empty .hand { font-size: clamp(1.4rem, 2.2vw, 1.9rem); color: var(--ink); }
-.experience > div { padding-block: .8rem; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; }
+.experience { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem 2rem; margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .experience dt { font-weight: 700; }
 .experience dd { color: var(--muted); }
 
@@ -264,6 +264,14 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .about { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--paper-2); }
 .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .about p { margin-top: .8rem; max-width: 36rem; }
+
+.talks, .talks > div { display: grid; gap: .7rem; }
+.talks { gap: 1.8rem; }
+.talks :is(dt, dd) { max-width: 85%; padding: .8rem 1.2rem; line-height: 1.8; }
+.talks dt { justify-self: start; border-radius: 1.2rem 1.2rem .25rem 1.2rem; background: #fff; }
+.talks dd { justify-self: end; border-radius: 1.2rem 1.2rem 1.2rem .25rem; background: var(--ink); color: #fff; }
+.talks small { display: block; font-size: .85rem; }
+.talks dd small { color: var(--light); }
 
 /* handover */
 .handover { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--night); color: #fff; }
@@ -374,7 +382,7 @@ small { color: var(--muted); }
   .reason { aspect-ratio: 4 / 5; }
   .steps { gap: 1.4rem; }
   .trade-panel dl { grid-template-columns: 1fr; gap: .8rem; }
-  .experience > div { grid-template-columns: 8rem 1fr; }
+  .experience { grid-template-columns: 1fr 1fr; }
   .handover-list > div { grid-template-columns: 1fr; gap: 0; }
   .compare { min-width: 0; font-size: .85rem; }
   .compare tr { display: grid; grid-template-columns: repeat(3, 1fr); }

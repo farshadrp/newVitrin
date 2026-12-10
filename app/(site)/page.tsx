@@ -8,7 +8,7 @@ import { Trades } from '@/components/home/trades';
 import { LeadForm } from '@/components/lead-form';
 import { HandWriting } from '@/components/motion';
 import { EmptyVitrine, WorkCard } from '@/components/work-card';
-import { compare, handover, reasons, selling, steps } from '@/content/site';
+import { compare, handover, reasons, selling, steps, talks } from '@/content/site';
 import { getFaq, getProjects, getSettings } from '@/lib/db';
 import { media } from '@/lib/media';
 
@@ -41,7 +41,7 @@ export default async function Home() {
       <section id="work" className="shell section" aria-labelledby="work-title">
         <div className="section-head">
           <h2 id="work-title">ویترین‌هایی که چیده‌ایم</h2>
-          <Link className="text-link" href="/work">همهٔ نمونه‌کارها</Link>
+          <Link className="text-link" href="/work">همه نمونه‌کارها</Link>
         </div>
         <div className="vitrines">
           {projects.slice(0, 5).map(project => <WorkCard key={project.slug} project={project} />)}
@@ -52,9 +52,20 @@ export default async function Home() {
       <section id="about" className="about" aria-labelledby="about-title">
         <div className="shell about-layout">
           <div>
-            <h2 id="about-title">{settings.aboutTitle}</h2>
+            <h2 id="about-title" className="hand hand-xl" data-write>{settings.aboutTitle}</h2>
             <p>{settings.aboutText}</p>
+            <div className="actions"><a className="button" href="#consultation">بگید کجای کار گیره</a></div>
           </div>
+          <dl className="talks">
+            {talks.map(talk => (
+              <div key={talk.you}>
+                <dt><small>شما می‌گید</small>{talk.you}</dt>
+                <dd><small>من می‌فهمم</small>{talk.me}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="shell">
           {settings.experience.length > 0 && (
             <dl className="experience">
               {settings.experience.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
@@ -67,13 +78,13 @@ export default async function Home() {
         <div className="shell handover-layout">
           <div>
             <p className="hand hand-xl" data-write>کلیدش دست خودتونه</p>
-            <h2 id="handover-title">هرچه برای سایت شماست، تحویل خودتان می‌شود</h2>
+            <h2 id="handover-title">همه چیز سایت به نام خودتان است</h2>
           </div>
           <dl className="handover-list">
             {handover.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
           </dl>
         </div>
-        <div className="shell compare-wrap" tabIndex={0} role="region" aria-label="مقایسهٔ روش‌های فروش اینترنتی">
+        <div className="shell compare-wrap" tabIndex={0} role="region" aria-label="مقایسه روش‌های فروش اینترنتی">
           <table className="compare">
             <thead><tr><td />{compare.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
             <tbody>

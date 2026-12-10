@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 type Props = { className?: string; light?: boolean; children: ReactNode };
 
-/** قاب گوشی: بدنهٔ فلزی، دکمه‌های کناری، بریدگی دوربین و نوار وضعیت. light یعنی متن نوار وضعیت سفید باشد. */
+/** قاب گوشی: بدنه فلزی، دکمه‌های کناری، بریدگی دوربین و نوار وضعیت. light یعنی متن نوار وضعیت سفید باشد. */
 export function Phone({ className = '', light, children, ...rest }: Props & Record<`data-${string}`, unknown>) {
   return (
     <div className={`phone ${className}`} {...rest}>

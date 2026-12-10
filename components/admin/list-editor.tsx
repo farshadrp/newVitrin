@@ -11,7 +11,7 @@ type Props = {
   fixed?: boolean;
 };
 
-/** فهرست قابل ویرایش؛ همهٔ ردیف‌ها به‌صورت JSON در یک فیلد مخفی فرستاده می‌شوند. */
+/** فهرست قابل ویرایش؛ همه ردیف‌ها به‌صورت JSON در یک فیلد مخفی فرستاده می‌شوند. */
 export function ListEditor({ name, items, fields, titleKey, groupKey, priceKey, blank, addLabel, fixed }: Props) {
   const next = useRef(items.length);
   const [rows, setRows] = useState(() => items.map((value, uid) => ({ uid, value, fresh: false })));

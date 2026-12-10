@@ -50,7 +50,7 @@ export function Scene({ settings }: { settings: Settings }) {
           <p>{settings.mapLead}</p>
         </div>
         <div className="scene-map-figure">
-          <svg viewBox="0 0 835 760" className="iran" role="img" aria-label="نقشهٔ ایران با سفارش‌هایی از شهرهای مختلف">
+          <svg viewBox="0 0 835 760" className="iran" role="img" aria-label="نقشه ایران با سفارش‌هایی از شهرهای مختلف">
             <path className="iran-shape" d={iranPath} />
             {cities.map(city => (
               <g key={city.id} data-city={city.id}>
@@ -69,7 +69,7 @@ export function Scene({ settings }: { settings: Settings }) {
         <Phone className="scene-phone" light data-phone="">
           <div className="screen-night">
             <p className="phone-note">{sampleNote}</p>
-            <ul className="orders" aria-label="نمونهٔ اعلان سفارش">
+            <ul className="orders" aria-label="نمونه اعلان سفارش">
               {orders.map(city => (
                 <li key={city.id} data-order={city.id}>
                   <strong>سفارش جدید از {city.name}</strong>

@@ -6,7 +6,7 @@ import sharp from 'sharp';
 
 const from = 'chatgpt-content';
 const to = join('public', 'media');
-// نسخهٔ قدیمی عکس‌ها که دیگر در سایت نیستند
+// نسخه قدیمی عکس‌ها که دیگر در سایت نیستند
 const retired = new Set(['hero-wide', 'hero-mobile', 'card-sale', 'card-listen', 'card-key', 'card-support']);
 await mkdir(to, { recursive: true });
 

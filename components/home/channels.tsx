@@ -116,7 +116,7 @@ export function Channels(photos: Photos) {
     <section id="channels" className="channels" ref={root} aria-labelledby="channels-title">
       <div className="shell channels-layout">
         <div>
-          <h2 id="channels-title">مشتری هرجا باشد، راهش به ویترین شما می‌رسد</h2>
+          <h2 id="channels-title">مشتری از کجا پیدایتان می‌کند؟</h2>
           <ul className="channel-list">
             {channels.map((channel, index) => (
               <li key={channel.id} data-active={index === active || undefined}>

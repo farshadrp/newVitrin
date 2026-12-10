@@ -6,7 +6,7 @@ import { uploadsDir } from '@/lib/db';
 
 const types = { webp: 'image/webp', mp4: 'video/mp4' } as const;
 
-/** فایل‌های آپلودشدهٔ پنل. پوشهٔ public فقط فایل‌های زمان build را می‌شناسد، پس از اینجا داده می‌شوند. */
+/** فایل‌های آپلودشده پنل. پوشه public فقط فایل‌های زمان build را می‌شناسد، پس از اینجا داده می‌شوند. */
 export async function GET(request: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
   const match = /^[0-9a-f-]{36}\.(webp|mp4)$/.exec(name);

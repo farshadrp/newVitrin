@@ -6,7 +6,7 @@ import { defaultPricing, type Pricing } from '@/content/pricing';
 import { defaultFaq, defaultSettings, type FaqItem, type Settings } from '@/content/site';
 import { seedProjects, type Project } from '@/content/work';
 
-/** همهٔ محتوای پنل اینجاست: data/newvitrin.db و data/uploads. روی سرور این پوشه باید volume باشد. */
+/** همه محتوای پنل اینجاست: data/newvitrin.db و data/uploads. روی سرور این پوشه باید volume باشد. */
 export const dataDir = process.env.DATA_DIR || join(/* turbopackIgnore: true */ process.cwd(), 'data');
 export const uploadsDir = join(dataDir, 'uploads');
 
