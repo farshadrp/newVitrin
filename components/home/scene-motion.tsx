@@ -28,6 +28,12 @@ export function SceneMotion({ children }: { children: ReactNode }) {
           : target.top + target.height / 2 - (box.top + box.height / 2);
       };
 
+      const circle = (size: 'cover' | 'shop') => {
+        const { clientWidth: w, clientHeight: h } = stage;
+        const radius = size === 'cover' ? Math.hypot(w / 2, h * 0.6) : Math.min(w * 0.47, h * 0.4);
+        return `circle(${Math.ceil(radius)}px at 50% 60%)`;
+      };
+
       gsap.set('[data-map]', { autoAlpha: 0 });
       gsap.set('[data-phone]', { yPercent: 130 });
       gsap.set('[data-order]', { autoAlpha: 0, y: -40, scale: 0.92 });
@@ -53,10 +59,15 @@ export function SceneMotion({ children }: { children: ReactNode }) {
           x: () => offset('x'),
           y: () => offset('y'),
           scale: 0.025,
-          borderRadius: '50%',
           duration: 1.4,
           ease: 'power2.inOut',
         }, 0.1)
+        // قاب با clip-path دایره می‌شود، چون border-radius روی قاب مستطیل بیضی می‌سازد
+        .fromTo('[data-frame]', { clipPath: () => circle('cover') }, {
+          clipPath: () => circle('shop'),
+          duration: 0.8,
+          ease: 'power2.out',
+        }, 0.05)
         .to('[data-frame]', { autoAlpha: 0, duration: 0.15 }, 1.45)
         .to('[data-home-glow]', { opacity: 1, duration: 0.2 }, 1.4)
         .to('[data-phone]', { yPercent: 0, duration: 0.5, ease: 'power2.out' }, 1.6);

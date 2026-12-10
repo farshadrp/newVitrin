@@ -68,7 +68,7 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
   .scene-copy h1 span { display: inline; }
   .scene-hero .scene-copy { width: min(100% - 2rem, 84rem); }
   .scene-hero .scene-hand { inset-inline-start: max(1rem, calc(50% - 72svh)); font-size: 3.4svh; }
-  .scene-frame { mask: linear-gradient(#000 86%, transparent); }
+  .scene-frame::before { content: ""; position: absolute; z-index: 1; inset: 86% 0 0; background: linear-gradient(transparent, var(--night)); }
   .scene-frame .only-wide { inset: auto !important; bottom: -12svh !important; left: 50% !important; width: 147svh !important; height: 98svh !important; max-width: none; translate: -50%; mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent 6%, #000 34%); mask-composite: intersect; }
 }
 .scene-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0a1030d9, #0a103000 48%); }
