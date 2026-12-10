@@ -366,6 +366,8 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .consultation-form textarea { resize: vertical; }
 .form-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 .trap { position: absolute !important; width: 1px !important; height: 1px; opacity: 0; pointer-events: none; }
+/* فوکوس فیلدها زرد است تا با قرمز خطا اشتباه نشود */
+:is(input, textarea, select):where(:not([type=checkbox], [type=radio])):focus-visible { border-color: var(--ink) !important; outline: 3px solid var(--light); outline-offset: 0; }
 [aria-invalid=true]:is(input, textarea, select) { border-color: #a5280a !important; outline-color: #a5280a; }
 .field-error { color: #a5280a; font-size: .9rem; font-weight: 600; }
 .form-error { color: #a5280a; font-weight: 600; }
