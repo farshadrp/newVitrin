@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Channels } from '@/components/home/channels';
 import { ReasonCard } from '@/components/home/reason-card';
+import { Handover } from '@/components/home/handover';
 import { OrderDay } from '@/components/home/order-day';
 import { Readiness } from '@/components/home/readiness';
 import { Scene } from '@/components/home/scene';
@@ -8,7 +9,7 @@ import { Trades } from '@/components/home/trades';
 import { LeadForm } from '@/components/lead-form';
 import { HandWriting } from '@/components/motion';
 import { EmptyVitrine, WorkCard } from '@/components/work-card';
-import { compare, handover, reasons, selling, steps, talks } from '@/content/site';
+import { reasons, selling, steps, talks } from '@/content/site';
 import { getFaq, getProjects, getSettings } from '@/lib/db';
 import { media } from '@/lib/media';
 
@@ -74,27 +75,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="handover" className="handover" aria-labelledby="handover-title">
-        <div className="shell handover-layout">
-          <div>
-            <p className="hand hand-xl" data-write>کلیدش دست خودتونه</p>
-            <h2 id="handover-title">همه چیز سایت به نام خودتان است</h2>
-          </div>
-          <dl className="handover-list">
-            {handover.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
-          </dl>
-        </div>
-        <div className="shell compare-wrap" tabIndex={0} role="region" aria-label="مقایسه روش‌های فروش اینترنتی">
-          <table className="compare">
-            <thead><tr><td />{compare.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
-            <tbody>
-              {compare.rows.map(row => (
-                <tr key={row.label}><th scope="row">{row.label}</th>{row.cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <Handover />
 
       <section className="shell section" aria-labelledby="steps-title">
         <h2 id="steps-title">سریع شروع می‌کنیم و تا آخر می‌مانیم</h2>
