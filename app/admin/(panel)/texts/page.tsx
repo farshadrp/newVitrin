@@ -36,7 +36,9 @@ export default async function TextsAdmin() {
           <label>توضیح<textarea name="mapLead" rows={2} defaultValue={settings.mapLead} maxLength={300} /></label>
         </section>
         <section>
-          <h2>سابقهٔ ما</h2>
+          <h2>دربارهٔ سازنده</h2>
+          <label>تیتر<input name="aboutTitle" defaultValue={settings.aboutTitle} maxLength={120} /></label>
+          <label>توضیح<textarea name="aboutText" rows={4} defaultValue={settings.aboutText} maxLength={800} /></label>
           <ListEditor name="experience" items={settings.experience} titleKey="name" addLabel="سابقهٔ تازه" blank={{ name: '', text: '' }}
             fields={[{ key: 'name', label: 'نام' }, { key: 'text', label: 'توضیح' }]} />
         </section>

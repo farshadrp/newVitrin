@@ -16,7 +16,7 @@ export function FileField({ name, label, value, video }: { name: string; label: 
       const result: { path?: string; error?: string } = await response.json();
       if (!result.path) throw new Error(result.error);
       setPath(result.path);
-      setStatus('آپلود شد؛ یادتان نرود ذخیره کنید');
+      setStatus('آپلود شد. یادتان نرود ذخیره کنید');
     } catch (error) {
       setStatus((error instanceof Error && error.message) || 'آپلود نشد. دوباره امتحان کنید.');
     }

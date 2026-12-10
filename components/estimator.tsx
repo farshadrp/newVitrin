@@ -51,7 +51,7 @@ export function Estimator({ pricing, phone, whatsapp }: { pricing: Pricing; phon
         {addons.length > 0 && (
           <section className="quote-block">
             <h2>چه چیزی به ویترین اضافه کنیم؟</h2>
-            <p className="quote-hint">کنار بعضی‌ها نوشته «سفارشی»؛ یعنی مخصوص شما ساخته می‌شود.</p>
+            <p className="quote-hint">امکانات «سفارشی» مخصوص شما ساخته می‌شوند.</p>
             {addons.map(group => (
               <fieldset key={group.name} className="addons">
                 <legend>{group.name}</legend>
@@ -84,7 +84,7 @@ export function Estimator({ pricing, phone, whatsapp }: { pricing: Pricing; phon
         {planId === 'custom' && (
           <section className="quote-block">
             <h2>اول باید بشنویم چه می‌خواهید</h2>
-            <p className="quote-hint">نام و شماره‌تان را بگذارید؛ بعد از یک گفت‌وگوی کوتاه، برآورد را می‌فرستیم.</p>
+            <p className="quote-hint">نام و شماره‌تان را بگذارید. بعد از یک گفت‌وگوی کوتاه، برآورد را می‌فرستیم.</p>
           </section>
         )}
       </div>

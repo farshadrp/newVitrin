@@ -22,7 +22,7 @@ export type Project = {
 };
 
 export const emptyProject: Omit<Project, 'id'> = {
-  slug: '', published: false, name: '', guild: 'پوشاک', summary: '', status: 'live', url: '', color: '#17214d',
+  slug: '', published: false, name: '', guild: '', summary: '', status: 'live', url: '', color: '#17214d',
   cover: '', mobileCover: '', video: '', problem: '', solution: [], result: '', quote: '', quoteBy: '',
 };
 
@@ -33,6 +33,7 @@ export const seedProjects: Omit<Project, 'id'>[] = [
     slug: 'jacob-botik',
     published: true,
     name: 'پوشاک Jacob',
+    guild: 'پوشاک',
     summary: 'فروشگاه اینترنتی پوشاک زنانه، طراحی‌شده برای خریداری که با موبایل از اینستاگرام می‌آید.',
     status: 'building',
     color: '#912253',

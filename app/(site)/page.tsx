@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Channels } from '@/components/home/channels';
 import { ReasonCard } from '@/components/home/reason-card';
 import { Scene } from '@/components/home/scene';
+import { Trades } from '@/components/home/trades';
 import { LeadForm } from '@/components/lead-form';
 import { HandWriting } from '@/components/motion';
 import { EmptyVitrine, WorkCard } from '@/components/work-card';
@@ -15,10 +16,11 @@ export default async function Home() {
   return (
     <main id="main">
       <Scene settings={settings} />
+      <Trades />
       <Channels story={media('story').image} photo={media('hero-wide').image} />
 
       <section className="shell section" aria-labelledby="reasons-title">
-        <h2 id="reasons-title">خیالتان راحت، مغازه دست ماست</h2>
+        <h2 id="reasons-title">کنار مغازه‌تان هستیم</h2>
         <div className="reasons">
           {reasons.map(reason => <ReasonCard key={reason.media} title={reason.title} text={reason.text} {...media(reason.media)} />)}
         </div>
@@ -33,11 +35,20 @@ export default async function Home() {
           {projects.slice(0, 5).map(project => <WorkCard key={project.slug} project={project} />)}
           <EmptyVitrine />
         </div>
-        {settings.experience.length > 0 && (
-          <dl className="experience">
-            {settings.experience.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
-          </dl>
-        )}
+      </section>
+
+      <section id="about" className="about" aria-labelledby="about-title">
+        <div className="shell about-layout">
+          <div>
+            <h2 id="about-title">{settings.aboutTitle}</h2>
+            <p>{settings.aboutText}</p>
+          </div>
+          {settings.experience.length > 0 && (
+            <dl className="experience">
+              {settings.experience.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
+            </dl>
+          )}
+        </div>
       </section>
 
       <section id="handover" className="handover" aria-labelledby="handover-title">
@@ -63,14 +74,14 @@ export default async function Home() {
       </section>
 
       <section className="shell section" aria-labelledby="steps-title">
-        <h2 id="steps-title" className="hand hand-lg" data-write>اول گوش می‌دیم، بعد می‌سازیم</h2>
+        <h2 id="steps-title">کار چطور پیش می‌رود؟</h2>
         <ol className="steps">
           {steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}
         </ol>
       </section>
 
       <section id="faq" className="shell section faq-layout" aria-labelledby="faq-title">
-        <h2 id="faq-title">پیش از شروع می‌پرسند</h2>
+        <h2 id="faq-title">سؤال‌های پرتکرار</h2>
         <div className="faq">
           {faq.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}
         </div>

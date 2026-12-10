@@ -40,7 +40,7 @@ function Screen({ id, story, photo }: { id: ChannelId } & Photos) {
           {story && <Image src={story} alt="" fill sizes="320px" />}
           <div className="story-bars"><i /><i /><i /></div>
           <b className="story-name">فروشگاه شما</b>
-          <span className="story-link">خرید همین لباس</span>
+          <span className="story-link">خرید از سایت</span>
         </div>
       );
     case 'sms':
@@ -55,7 +55,7 @@ function Screen({ id, story, photo }: { id: ChannelId } & Photos) {
       return (
         <div className="screen screen-push">
           <div className="lock-time">۹:۴۱<small>پنجشنبه ۱۹ آذر</small></div>
-          <div className="push"><i /><span><b>موجود شد!</b>مانتویی که منتظرش بودید، دوباره آمد.</span></div>
+          <div className="push"><i /><span><b>موجود شد!</b>کالایی که منتظرش بودید، دوباره آمد.</span></div>
         </div>
       );
     case 'torob':

@@ -26,7 +26,7 @@ export function LeadForm({ phone, whatsapp, askShop, submitLabel = 'درخواس
       {children}
       <label>نام شما<input name="name" autoComplete="name" required maxLength={100} /></label>
       <label>شماره موبایل<input name="mobile" type="tel" inputMode="tel" dir="ltr" autoComplete="tel" required maxLength={20} placeholder="09…" /></label>
-      {askShop && <label>چه می‌فروشید؟<textarea name="shop" rows={3} required maxLength={600} placeholder="مثلاً مانتو و شومیز زنانه، بیشتر در اینستاگرام" /></label>}
+      {askShop && <label>چه می‌فروشید؟<textarea name="shop" rows={3} required maxLength={600} placeholder="مثلاً لوازم خانگی، در مغازه و اینستاگرام" /></label>}
       <input className="trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {state.error && <p className="form-error" role="alert">{state.error}</p>}
       <div className="form-actions">

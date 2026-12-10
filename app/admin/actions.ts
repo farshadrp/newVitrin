@@ -49,7 +49,7 @@ export async function saveProject(_previous: FormState, form: FormData): Promise
     return /^\/uploads\/[0-9a-f-]{36}\.(webp|mp4)$/.test(path) ? path : '';
   };
   if (!name) return { error: 'نام نمونه‌کار را بنویسید.' };
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return { error: 'نشانی صفحه فقط حروف انگلیسی کوچک، عدد و خط تیره باشد؛ مثل sarkhani-watch.' };
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return { error: 'نشانی صفحه فقط حروف انگلیسی کوچک، عدد و خط تیره باشد. مثل sarkhani-watch.' };
   if (await db.slugTaken(slug, projectId)) return { error: 'این نشانی صفحه برای نمونه‌کار دیگری استفاده شده است.' };
   if (url && !/^https?:\/\/\S+$/.test(url)) return { error: 'لینک سایت باید با https:// شروع شود.' };
 
@@ -104,6 +104,7 @@ export async function saveTexts(_previous: FormState, form: FormData): Promise<F
     phone, whatsapp, heroTitleA,
     heroTitleB: text(form, 'heroTitleB', 80), heroLead: text(form, 'heroLead', 300), heroNote: text(form, 'heroNote', 40),
     mapNote: text(form, 'mapNote', 60), mapTitle: text(form, 'mapTitle', 120), mapLead: text(form, 'mapLead', 300),
+    aboutTitle: text(form, 'aboutTitle', 120), aboutText: text(form, 'aboutText', 800),
     experience: rows(form, 'experience').map(row => ({ name: clean(row.name, 80), text: clean(row.text, 160) })).filter(row => row.name),
   };
   const faq: FaqItem[] = rows(form, 'faq').map(row => ({ q: clean(row.q, 200), a: clean(row.a, 1500) })).filter(row => row.q);
@@ -121,7 +122,7 @@ export async function savePricing(_previous: FormState, form: FormData): Promise
     const planId = (['shop', 'intro', 'custom'] as PlanId[]).find(item => item === row.id);
     return planId ? [{ id: planId, title: clean(row.title, 80), text: clean(row.text, 160), price: price(row.price) }] : [];
   });
-  if (plans.length === 0) return { error: 'تعرفه ذخیره نشد؛ صفحه را تازه کنید.' };
+  if (plans.length === 0) return { error: 'تعرفه ذخیره نشد. صفحه را تازه کنید.' };
   const seen = new Set<string>();
   const features: Pricing['features'] = rows(form, 'features').map(row => {
     let featureId = clean(row.id, 40);
