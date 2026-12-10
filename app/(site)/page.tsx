@@ -54,7 +54,7 @@ export default async function Home() {
       <section id="about" className="about" aria-labelledby="about-title">
         <div className="shell about-layout">
           <div>
-            <h2 id="about-title" className="hand hand-xl" data-write>{settings.aboutTitle}</h2>
+            <h2 id="about-title" className="hand hand-xl" data-write><Hand>{settings.aboutTitle}</Hand></h2>
             <p>{settings.aboutText}</p>
             <div className="actions"><a className="button" href="#consultation">بگید کجای کار گیره</a></div>
           </div>
