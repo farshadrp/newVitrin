@@ -26,18 +26,16 @@ export function SmoothScroll() {
   return null;
 }
 
-/** دست‌نویس‌ها هنگام رسیدن اسکرول، از راست به چپ نوشته می‌شوند. */
+/** دست‌نویس‌ها با اسکرول، از راست به چپ نوشته می‌شوند؛ چه دست‌خط عکسی (.ink) چه متن معمولی. */
 export function HandWriting() {
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.utils.toArray<HTMLElement>('[data-write]').forEach(element => {
-        gsap.fromTo(element, { clipPath: 'inset(-40% 0% -40% 100%)' }, {
-          clipPath: 'inset(-40% -5% -40% -5%)',
-          duration: 1.6,
-          ease: 'power1.inOut',
-          scrollTrigger: { trigger: element, start: 'top 82%', once: true },
-        });
+        const ink = element.querySelector('.ink');
+        const scrollTrigger = { trigger: element, start: 'clamp(top 92%)', end: 'clamp(top 52%)', scrub: 0.5 };
+        if (ink) gsap.fromTo(ink, { '--p': 0 }, { '--p': 100, ease: 'none', scrollTrigger });
+        else gsap.fromTo(element, { clipPath: 'inset(-40% 0% -40% 100%)' }, { clipPath: 'inset(-40% -5% -40% -5%)', ease: 'none', scrollTrigger });
       });
     });
     return () => media.revert();

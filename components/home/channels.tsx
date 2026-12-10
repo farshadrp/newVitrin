@@ -5,6 +5,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { channels, type ChannelId } from '@/content/site';
+import { Hand } from '@/components/hand';
 import { Phone } from './phone';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -116,7 +117,7 @@ export function Channels(photos: Photos) {
     <section id="channels" className="channels" ref={root} aria-labelledby="channels-title">
       <div className="shell channels-layout">
         <div>
-          <h2 id="channels-title">مشتری از کجا پیدایتان می‌کند؟</h2>
+          <h2 id="channels-title" className="hand hand-xl" data-write><Hand>مشتری از کجا پیدایتان می‌کند؟</Hand></h2>
           <ul className="channel-list">
             {channels.map((channel, index) => (
               <li key={channel.id} data-active={index === active || undefined}>

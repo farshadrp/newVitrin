@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties, ReactNode } from 'react';
+import { Hand } from '@/components/hand';
 import type { Project } from '@/content/work';
 
 const brandStyle = (project: Project) => ({ '--brand': project.color }) as CSSProperties;
@@ -35,7 +36,7 @@ export function WorkCard({ project }: { project: Project }) {
 export function EmptyVitrine() {
   return (
     <Link href="/#consultation" className="vitrine vitrine-empty">
-      <span className="vitrine-glass"><span className="hand">ویترین بعدی مال شماست</span></span>
+      <span className="vitrine-glass"><span className="hand" data-write><Hand>ویترین بعدی مال شماست</Hand></span></span>
       <span className="vitrine-plate"><b>فروشگاه شما</b><span>شروع با مشاوره رایگان</span></span>
     </Link>
   );

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Hand } from '@/components/hand';
 import { handover } from '@/content/site';
 
 const { lead, cost, owned, feature, privacy } = handover;
@@ -8,7 +9,7 @@ export function Handover() {
   return (
     <section id="handover" className="handover" aria-labelledby="handover-title">
       <div className="shell">
-        <p className="hand hand-xl" data-write>کلیدش دست خودتونه</p>
+        <p className="hand hand-xl" data-write><Hand>کلیدش دست خودتونه</Hand></p>
         <h2 id="handover-title">همه چیز سایت به نام خودتان است</h2>
         <p className="handover-lead">{lead}</p>
 

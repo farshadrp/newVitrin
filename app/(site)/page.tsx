@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Hand } from '@/components/hand';
 import { Channels } from '@/components/home/channels';
 import { ReasonCard } from '@/components/home/reason-card';
 import { Handover } from '@/components/home/handover';
@@ -21,7 +22,7 @@ export default async function Home() {
       <Scene settings={settings} />
       <section id="selling" className="shell section selling" aria-labelledby="selling-title">
         <div>
-          <h2 id="selling-title">{selling.title}</h2>
+          <h2 id="selling-title" className="hand hand-xl" data-write><Hand>{selling.title}</Hand></h2>
           <p>{selling.text}</p>
         </div>
         <Readiness />
@@ -94,7 +95,7 @@ export default async function Home() {
       <section id="consultation" className="closing" aria-labelledby="closing-title">
         <div className="shell closing-layout">
           <div>
-            <h2 id="closing-title" className="hand hand-xl" data-write>ویترین بعدی مال شماست</h2>
+            <h2 id="closing-title" className="hand hand-xl" data-write><Hand>ویترین بعدی مال شماست</Hand></h2>
             <p>از فروشگاهتان بگویید. راهی را که به درد شما می‌خورد پیشنهاد می‌دهیم.</p>
           </div>
           <LeadForm phone={settings.phone} whatsapp={settings.whatsapp} askShop />

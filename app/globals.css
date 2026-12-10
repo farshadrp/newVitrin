@@ -40,6 +40,16 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .hand { font-family: var(--hand); font-weight: 700; color: var(--pen); line-height: 1.6; }
 .hand-xl { font-size: var(--t-hand); }
 
+/* دست‌خط واقعی: عکس فقط ماسک است و رنگ از color می‌آید. --p یعنی چند درصدش نوشته شده */
+@property --p { syntax: '<number>'; inherits: false; initial-value: 100; }
+.ink { --edge: calc(var(--p) * 1.08%); display: inline-block; vertical-align: top; width: min(100%, calc(var(--w) * var(--ink-size, .09rem))); aspect-ratio: var(--w) / var(--h); overflow: hidden; background: currentColor; mask: var(--src) center / 100% 100% no-repeat, linear-gradient(to left, #000 calc(var(--edge) - 8%), transparent var(--edge)); mask-composite: intersect; }
+.ink > span { opacity: 0; white-space: nowrap; }
+.selling .ink { margin-bottom: -.6rem; }
+.scene-hand .ink { --ink-size: max(.135svh, .07rem); width: calc(var(--w) * var(--ink-size)); animation: ink-write 1.8s .3s linear both; }
+.scene-map-copy .ink { --ink-size: .0626rem; margin-bottom: .7rem; }
+.vitrine-empty .ink { --ink-size: .07rem; width: calc(var(--w) * var(--ink-size)); }
+@keyframes ink-write { from { --p: 0; } }
+
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.2rem; padding: .5rem 1.6rem; border: 2px solid var(--light); border-radius: .8rem; background: var(--light); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
 .button:hover { background: #ffd975; border-color: #ffd975; }
 .button:disabled { opacity: .5; cursor: default; }
@@ -84,9 +94,6 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .scene-hand { position: absolute; z-index: 2; bottom: 24%; inset-inline-start: max(4%, calc(50% - 38rem)); color: var(--light); font-size: clamp(1.4rem, 2.2vw, 2rem); rotate: -5deg; }
 .scene-map { position: relative; min-height: 100svh; padding: 6rem max(2.5rem, calc(50% - 39rem)) 3rem; display: grid; grid-template-columns: minmax(16rem, 23rem) 1fr; align-items: center; gap: 2rem; background: radial-gradient(50rem 34rem at 36% 50%, var(--night-2), var(--night)); }
 .scene-map-copy .hand { color: var(--light); font-size: clamp(1.25rem, 1.8vw, 1.6rem); }
-/* دست‌خط واقعی؛ متنش برای صفحه‌خوان و گوگل می‌ماند. رنگ از background می‌آید */
-.map-ink { width: min(100%, 22rem); aspect-ratio: 1410 / 173; margin-bottom: .7rem; background: var(--light); mask: url(/media/hand-mahal.webp) center / 100% 100% no-repeat; overflow: hidden; }
-.map-ink span { opacity: 0; }
 .scene-map-copy p:last-child { margin-top: .9rem; color: #c9cee8; }
 .scene-map-figure { display: grid; place-items: center; padding-inline-end: 17rem; }
 .iran { display: block; width: 100%; max-height: 76svh; overflow: visible; }

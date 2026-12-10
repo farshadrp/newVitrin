@@ -69,6 +69,7 @@ export function SceneMotion({ children }: { children: ReactNode }) {
           ease: 'power2.out',
         }, 0.05)
         .to('[data-frame]', { autoAlpha: 0, duration: 0.15 }, 1.45)
+        .fromTo('[data-map-note] .ink, [data-map-note]:not(:has(.ink))', { '--p': 0 }, { '--p': 100, duration: 0.9 }, 0.8)
         .to('[data-home-glow]', { opacity: 1, duration: 0.2 }, 1.4)
         .to('[data-phone]', { yPercent: 0, duration: 0.5, ease: 'power2.out' }, 1.6);
 
