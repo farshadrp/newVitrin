@@ -11,7 +11,7 @@ export const dataDir = process.env.DATA_DIR || join(/* turbopackIgnore: true */ 
 export const uploadsDir = join(dataDir, 'uploads');
 
 /** با عوض شدن جدول‌ها این عدد را بالا ببرید تا dev server بدون راه‌اندازی دوباره، دیتابیس را از نو باز کند. */
-const schema = 2;
+const schema = 3;
 const store = globalThis as unknown as { newvitrin?: { schema: number; database: DatabaseSync } };
 
 async function db() {
@@ -48,6 +48,8 @@ async function db() {
     seedProjects.forEach(({ slug, published, ...data }, index) => insert.run(slug, index, Number(published), JSON.stringify(data)));
     database.exec("INSERT OR REPLACE INTO doc VALUES ('seeded', '1')");
   }
+  // نمونه‌کار پیش‌فرض صفحه اول؛ بعد از آن از پنل انتخاب می‌شود
+  database.exec("INSERT OR IGNORE INTO doc SELECT 'homeProject', id FROM project WHERE slug = 'jacob-botik'");
   store.newvitrin = { schema, database };
   return database;
 }
@@ -57,7 +59,7 @@ async function getDoc<T>(key: string): Promise<T | undefined> {
   const row = (await db()).prepare('SELECT value FROM doc WHERE key = ?').get(key);
   return row ? (JSON.parse(String(row.value)) as T) : undefined;
 }
-export async function setDoc(key: 'settings' | 'faq' | 'pricing', value: unknown) {
+export async function setDoc(key: 'settings' | 'faq' | 'pricing' | 'homeProject', value: unknown) {
   (await db()).prepare('INSERT INTO doc VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value').run(key, JSON.stringify(value));
 }
 export const getSettings = async (): Promise<Settings> => ({ ...defaultSettings, ...(await getDoc<Partial<Settings>>('settings')) });
@@ -80,6 +82,11 @@ export async function getProjectById(id: number) {
   const row = (await db()).prepare('SELECT * FROM project WHERE id = ?').get(id);
   return row && toProject(row);
 }
+/** نمونه‌کاری که در پنل برای صفحه اول انتخاب شده؛ اگر منتشر نباشد، اولین نمونه‌کار منتشرشده. */
+export async function getHomeProject(): Promise<Project | undefined> {
+  const [projects, chosen] = await Promise.all([getProjects(), getDoc<number>('homeProject')]);
+  return projects.find(project => project.id === chosen) ?? projects[0];
+}
 export async function slugTaken(slug: string, exceptId?: number) {
   return Boolean((await db()).prepare('SELECT 1 FROM project WHERE slug = ? AND id <> ?').get(slug, exceptId ?? 0));
 }
@@ -93,7 +100,9 @@ export async function saveProject({ id, slug, published, ...data }: Omit<Project
   }
 }
 export async function deleteProject(id: number) {
-  (await db()).prepare('DELETE FROM project WHERE id = ?').run(id);
+  const database = await db();
+  database.prepare('DELETE FROM project WHERE id = ?').run(id);
+  database.prepare("DELETE FROM doc WHERE key = 'homeProject' AND value = ?").run(String(id));
 }
 export async function moveProject(id: number, step: -1 | 1) {
   const database = await db();

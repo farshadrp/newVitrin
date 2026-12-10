@@ -11,16 +11,16 @@ import { Steps } from '@/components/home/steps';
 import { Trades } from '@/components/home/trades';
 import { LeadForm } from '@/components/lead-form';
 import { HandWriting } from '@/components/motion';
-import { EmptyVitrine, WorkCard } from '@/components/work-card';
+import { WorkCard } from '@/components/work-card';
 import { brand, consultation, invite, reasons, selling, talks } from '@/content/site';
-import { getFaq, getProjects, getSettings } from '@/lib/db';
+import { getFaq, getHomeProject, getSettings } from '@/lib/db';
 import { media } from '@/lib/media';
 import { organization, orgId, pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({ title: brand.title, description: brand.description, path: '/', home: true });
 
 export default async function Home() {
-  const [settings, faq, projects] = await Promise.all([getSettings(), getFaq(), getProjects()]);
+  const [settings, faq, project] = await Promise.all([getSettings(), getFaq(), getHomeProject()]);
 
   return (
     <main id="main">
@@ -51,17 +51,16 @@ export default async function Home() {
 
       <section id="work" className="shell section" aria-labelledby="work-title">
         <div className="section-head">
-          <h2 id="work-title">ویترین‌هایی که چیده‌ایم</h2>
+          <h2 id="work-title">آخرین ویترینی که چیده شده</h2>
           <Link className="text-link" href="/work">همه نمونه‌کارها</Link>
         </div>
         <div className="vitrines">
-          {projects.slice(0, 5).map(project => <WorkCard key={project.slug} project={project} />)}
-          <EmptyVitrine />
-        </div>
-        <div className="invite">
-          <p className="hand hand-xl" data-write><Hand>{invite.title}</Hand></p>
-          <p>{invite.text}</p>
-          <a className="button" href="#consultation">{invite.action}</a>
+          {project && <WorkCard project={project} />}
+          <div className="invite">
+            <p className="hand hand-xl" data-write><Hand>{invite.title}</Hand></p>
+            <p>{invite.text}</p>
+            <a className="button" href="#consultation">{invite.action}</a>
+          </div>
         </div>
       </section>
 

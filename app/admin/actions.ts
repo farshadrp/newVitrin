@@ -76,6 +76,12 @@ export async function removeProject(form: FormData) {
   await db.deleteProject(id(form));
   refresh();
 }
+export async function setHomeProject(form: FormData) {
+  await requireAdmin();
+  const project = await db.getProjectById(id(form));
+  if (project?.published) await db.setDoc('homeProject', project.id);
+  refresh();
+}
 export async function moveProject(form: FormData) {
   await requireAdmin();
   await db.moveProject(id(form), form.get('step') === '-1' ? -1 : 1);
