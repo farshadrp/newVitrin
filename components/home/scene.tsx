@@ -1,7 +1,8 @@
 import Image from 'next/image';
-import { cities, scene, tehran } from '../../content/site';
-import { media } from '../../lib/media';
+import { cities, sampleNote, tehran, type Settings } from '@/content/site';
+import { media } from '@/lib/media';
 import { iranPath } from './iran-path';
+import { Phone } from './phone';
 import { SceneMotion } from './scene-motion';
 import { ShopArt } from './shop-art';
 
@@ -14,7 +15,7 @@ function arc({ x, y }: { x: number; y: number }) {
   return `M${x} ${y}Q${midX} ${midY} ${tehran.x} ${tehran.y}`;
 }
 
-export function Scene() {
+export function Scene({ settings }: { settings: Settings }) {
   const wide = media('hero-wide').image;
   const mobile = media('hero-mobile').image ?? wide;
 
@@ -32,21 +33,21 @@ export function Scene() {
           )}
         </div>
         <div className="scene-copy" data-hero-copy>
-          <h1>{scene.title[0]} <span>{scene.title[1]}</span></h1>
-          <p>{scene.lead}</p>
+          <h1>{settings.heroTitleA} <span>{settings.heroTitleB}</span></h1>
+          <p>{settings.heroLead}</p>
           <div className="actions">
             <a className="button" href="#consultation">مشاوره رایگان</a>
             <a className="button button-ghost" href="#work">دیدن نمونه‌کارها</a>
           </div>
         </div>
-        <p className="hand scene-hand" data-hero-copy>{scene.note}</p>
+        <p className="hand scene-hand" data-hero-copy>{settings.heroNote}</p>
       </div>
 
       <div className="scene-map" data-map>
         <div className="scene-map-copy">
-          <p className="hand">{scene.mapNote}</p>
-          <h2>{scene.mapTitle}</h2>
-          <p>{scene.mapLead}</p>
+          <p className="hand">{settings.mapNote}</p>
+          <h2>{settings.mapTitle}</h2>
+          <p>{settings.mapLead}</p>
         </div>
         <div className="scene-map-figure">
           <svg viewBox="0 0 835 760" className="iran" role="img" aria-label="نقشهٔ ایران با سفارش‌هایی از شهرهای مختلف">
@@ -65,9 +66,9 @@ export function Scene() {
             <circle cx={tehran.x} cy={tehran.y} r="11" className="iran-home" data-home />
           </svg>
         </div>
-        <div className="phone scene-phone" data-phone>
-          <div className="phone-screen">
-            <p className="phone-note">{scene.sample}</p>
+        <Phone className="scene-phone" light data-phone="">
+          <div className="screen-night">
+            <p className="phone-note">{sampleNote}</p>
             <ul className="orders" aria-label="نمونهٔ اعلان سفارش">
               {orders.map(city => (
                 <li key={city.id} data-order={city.id}>
@@ -78,7 +79,7 @@ export function Scene() {
               ))}
             </ul>
           </div>
-        </div>
+        </Phone>
       </div>
     </SceneMotion>
   );

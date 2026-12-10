@@ -1,13 +1,14 @@
-﻿import type { Metadata } from 'next';
-import { EmptyVitrine, WorkCard } from '../../components/work-card';
-import { projects } from '../../content/work';
+import type { Metadata } from 'next';
+import { EmptyVitrine, WorkCard } from '@/components/work-card';
+import { getProjects } from '@/lib/db';
 
 export const metadata: Metadata = {
   title: 'نمونه‌کارها',
   description: 'نمونه سایت‌های فروشگاهی طراحی‌شده در نیوویترین، به تفکیک صنف.',
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const projects = await getProjects();
   const guilds = [...new Set(projects.map(project => project.guild))];
   return (
     <main id="main" className="shell page">
@@ -21,6 +22,7 @@ export default function WorkPage() {
           </div>
         </section>
       ))}
+      {guilds.length === 0 && <div className="vitrines"><EmptyVitrine /></div>}
     </main>
   );
 }

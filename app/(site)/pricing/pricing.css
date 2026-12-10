@@ -1,0 +1,73 @@
+.pricing-page { padding-bottom: 8rem; }
+.quote { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: clamp(2rem, 4vw, 4rem); align-items: start; margin-top: 2.5rem; }
+.quote-block { margin-top: 4rem; }
+.quote-block h2 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+.quote-hint { margin-top: .4rem; color: var(--muted); }
+
+.plans { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: .9rem; }
+.plans legend { grid-column: 1 / -1; }
+.plan { position: relative; display: grid; align-content: start; gap: .2rem; padding: 1.4rem 1.3rem 1.2rem; border-radius: 1.2rem; background: var(--paper-2); cursor: pointer; transition: background-color .25s, color .25s; }
+.plan input { position: absolute; inset-block-start: 1.5rem; inset-inline-end: 1.2rem; width: 1.15rem; height: 1.15rem; accent-color: var(--light); }
+.plan b { font-size: 1.15rem; padding-inline-end: 1.8rem; }
+.plan span { color: var(--muted); font-size: .9rem; line-height: 1.7; }
+.plan strong { margin-top: 1rem; font-size: 1.05rem; }
+.plan:has(input:checked) { background: var(--night); color: #fff; }
+.plan:has(input:checked) span { color: #c9cee8; }
+.plan:has(input:checked) strong { color: var(--light); }
+.plan:has(:focus-visible) { outline: 3px solid var(--pen); outline-offset: 3px; }
+
+.included { margin-top: 1.2rem; border-top: 2px solid var(--ink); }
+.included details { border-bottom: 1px solid var(--line); }
+.included summary { display: flex; align-items: center; gap: .8rem; padding-block: .95rem; font-weight: 800; font-size: 1.08rem; cursor: pointer; list-style: none; }
+.included summary::-webkit-details-marker { display: none; }
+.included summary::after { content: '+'; font-size: 1.5rem; line-height: 1; margin-inline-start: auto; }
+.included details[open] summary::after { content: '−'; }
+.included summary span { font-size: .85rem; font-weight: 500; color: var(--muted); }
+.included ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 2rem; padding: .3rem 0 1.5rem; }
+.included li { display: grid; padding-inline-start: 1.7rem; position: relative; }
+.included li::before { content: ''; position: absolute; inset-inline-start: .2rem; top: .6rem; width: .85rem; height: .4rem; border: solid #0d7a4b; border-width: 0 0 2.5px 2.5px; rotate: -45deg; }
+.included li span { color: var(--muted); font-size: .9rem; line-height: 1.7; }
+
+.addons { margin-top: 2rem; border-top: 1px solid var(--line); }
+.addons legend { padding-inline-end: 1rem; font-size: 1.1rem; margin: 0; }
+.addon { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-inline: .9rem; margin-top: .35rem; border-radius: .8rem; transition: background-color .2s; }
+.addon:hover { background: var(--paper-2); }
+.addon[data-on] { background: #fff0c4; }
+.addon label { flex: 1; display: flex; align-items: start; gap: .9rem; padding-block: .75rem; cursor: pointer; }
+.addon input { flex: none; width: 1.2rem; height: 1.2rem; margin: .35rem 0 0; }
+.addon label > span { display: grid; }
+.addon small { font-size: .9rem; line-height: 1.7; }
+.addon em { margin-inline-start: .6rem; padding: .05rem .55rem; border-radius: .4rem; background: #e4e7f5; color: #33407c; display: inline-block; font-style: normal; font-weight: 600; font-size: .74rem; line-height: 1.9; }
+.addon-price { display: grid; justify-items: end; gap: .3rem; font-size: .9rem; font-weight: 700; white-space: nowrap; }
+.stepper { display: flex; align-items: center; gap: .5rem; }
+.stepper button { width: 2rem; height: 2rem; border: 1px solid #11183866; border-radius: .5rem; background: #fff; font: inherit; cursor: pointer; }
+.stepper output { min-width: 1.4rem; text-align: center; }
+
+.receipt { position: sticky; top: 6.5rem; filter: drop-shadow(0 1.2rem 2rem #11183826); }
+.receipt-paper { max-height: calc(100svh - 8rem); overflow-y: auto; padding: 1.6rem 1.5rem 2.2rem; background: #fff; --tooth: .55rem; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) 51% repeat-x; }
+.receipt h2 { font-size: 1.15rem; text-align: center; padding-bottom: .9rem; border-bottom: 2px dashed var(--line); }
+.receipt ul { padding-block: .6rem; }
+.receipt li { display: flex; align-items: baseline; gap: .6rem; padding-block: .3rem; font-size: .92rem; }
+.receipt li b { margin-inline-start: auto; white-space: nowrap; }
+.receipt li button { border: 0; background: none; color: var(--pen); font: inherit; font-size: 1.15rem; line-height: 1; cursor: pointer; padding: .3rem; }
+.receipt-total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-block: .8rem; border-top: 2px dashed var(--line); font-weight: 700; }
+.receipt-total output { font-size: 1.25rem; font-weight: 880; }
+.receipt-note { font-size: .84rem; color: var(--muted); padding-bottom: .4rem; }
+.receipt .consultation-form { padding: .9rem 0 0; background: none; border-radius: 0; gap: .6rem; border-top: 2px dashed var(--line); }
+.receipt .consultation-form input { padding: .5rem .8rem; }
+.receipt .form-actions .button { width: 100%; }
+.quote-bar { display: none; }
+
+@media (max-width: 1100px) {
+  .quote { grid-template-columns: minmax(0, 1fr); }
+  .receipt { position: static; max-width: 30rem; width: 100%; margin-inline: auto; scroll-margin-top: 6rem; }
+  .receipt-paper { max-height: none; }
+  .quote-bar { position: fixed; z-index: 40; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 1.25rem calc(.7rem + env(safe-area-inset-bottom)); background: var(--night); color: #fff; font-size: .82rem; }
+  .quote-bar b { display: block; font-size: 1.05rem; line-height: 1.5; }
+  .quote-bar .button { min-height: 2.7rem; padding-inline: 1.1rem; font-size: .92rem; }
+}
+@media (max-width: 640px) {
+  .plans, .included ul { grid-template-columns: 1fr; }
+  .addon { padding-inline: .5rem; gap: .5rem; align-items: start; }
+  .addon-price { padding-top: .85rem; font-size: .82rem; }
+}

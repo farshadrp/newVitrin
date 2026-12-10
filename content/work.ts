@@ -1,31 +1,41 @@
-/** نمونه‌کارها. برای افزودن نمونهٔ تازه یک آیتم به همین فهرست اضافه کنید (بعداً از پنل می‌آید). */
 export type Project = {
+  id: number;
   slug: string;
+  published: boolean;
   name: string;
-  /** صنف؛ فیلتر صفحهٔ نمونه‌کارها از همین ساخته می‌شود */
+  /** صنف؛ دسته‌بندی صفحهٔ نمونه‌کارها از همین ساخته می‌شود */
   guild: string;
   summary: string;
   status: 'live' | 'building';
-  /** نشانی سایت، فقط وقتی بالا آمده باشد */
-  url?: string;
+  url: string;
   color: string;
-  /** نام فایل عکس در public/media، بدون پسوند */
-  cover?: string;
-  problem?: string;
-  solution?: string[];
+  /** نشانی فایل‌ها: /uploads/… */
+  cover: string;
+  mobileCover: string;
+  video: string;
+  problem: string;
+  solution: string[];
   /** فقط عدد و نتیجهٔ واقعی */
-  result?: string;
+  result: string;
+  quote: string;
+  quoteBy: string;
 };
 
-export const projects: Project[] = [
+export const emptyProject: Omit<Project, 'id'> = {
+  slug: '', published: false, name: '', guild: 'پوشاک', summary: '', status: 'live', url: '', color: '#17214d',
+  cover: '', mobileCover: '', video: '', problem: '', solution: [], result: '', quote: '', quoteBy: '',
+};
+
+/** فقط بار اول داخل دیتابیس می‌رود؛ بعد از آن نمونه‌کارها از /admin/projects مدیریت می‌شوند. */
+export const seedProjects: Omit<Project, 'id'>[] = [
   {
+    ...emptyProject,
     slug: 'jacob-botik',
+    published: true,
     name: 'پوشاک Jacob',
-    guild: 'پوشاک',
     summary: 'فروشگاه اینترنتی پوشاک زنانه، طراحی‌شده برای خریداری که با موبایل از اینستاگرام می‌آید.',
     status: 'building',
     color: '#912253',
-    cover: 'work-jacob-botik',
     problem: 'خریدار باید بدون پرسیدن در دایرکت، رنگ و سایزش را انتخاب کند و سفارش درست ثبت شود.',
     solution: [
       'انتخاب رنگ و سایز پیش از خرید و راهنمای سایز برای هر دسته',
@@ -35,12 +45,13 @@ export const projects: Project[] = [
       'پیگیری سفارش و تیکت پشتیبانی برای مشتری',
     ],
   },
+  {
+    ...emptyProject,
+    slug: 'sarkhani-watch',
+    name: 'ساعت سرخانی',
+    guild: 'ساعت',
+    summary: 'فروشگاه اینترنتی ساعت مچی اورجینال مردانه، زنانه و ست.',
+    url: 'https://sarkhaniwatch.ir',
+    color: '#1c2f2a',
+  },
 ];
-
-/** سابقهٔ همکاری؛ متن دقیق نقش باید تأیید شود (TODO.md) */
-export const experience = [
-  { name: 'ایران‌خودرو', text: 'تجربهٔ همکاری' },
-  { name: 'سامانهٔ فروش اینترنتی', text: 'طراحی سامانه در مقیاس بزرگ' },
-];
-
-export const getProject = (slug: string) => projects.find(project => project.slug === slug);

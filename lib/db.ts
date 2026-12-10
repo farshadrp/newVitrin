@@ -1,0 +1,112 @@
+import { mkdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { connection } from 'next/server';
+import { defaultPricing, type Pricing } from '@/content/pricing';
+import { defaultFaq, defaultSettings, type FaqItem, type Settings } from '@/content/site';
+import { seedProjects, type Project } from '@/content/work';
+
+/** همهٔ محتوای پنل اینجاست: data/newvitrin.db و data/uploads. روی سرور این پوشه باید volume باشد. */
+export const dataDir = process.env.DATA_DIR || join(/* turbopackIgnore: true */ process.cwd(), 'data');
+export const uploadsDir = join(dataDir, 'uploads');
+
+const store = globalThis as unknown as { newvitrinDb?: DatabaseSync };
+
+async function db() {
+  await connection(); // در زمان build به دیتابیس دست نمی‌زنیم
+  if (store.newvitrinDb) return store.newvitrinDb;
+  mkdirSync(uploadsDir, { recursive: true });
+  const database = new DatabaseSync(join(dataDir, 'newvitrin.db'));
+  database.exec(`
+    PRAGMA journal_mode = WAL;
+    PRAGMA busy_timeout = 4000;
+    CREATE TABLE IF NOT EXISTS doc (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS project (
+      id INTEGER PRIMARY KEY, slug TEXT NOT NULL UNIQUE, sort INTEGER NOT NULL,
+      published INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS lead (
+      id INTEGER PRIMARY KEY, created TEXT NOT NULL, name TEXT NOT NULL, mobile TEXT NOT NULL,
+      message TEXT NOT NULL DEFAULT '', estimate TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'new', note TEXT NOT NULL DEFAULT ''
+    );
+  `);
+  if (!database.prepare("SELECT 1 FROM doc WHERE key = 'seeded'").get()) {
+    const insert = database.prepare('INSERT OR IGNORE INTO project (slug, sort, published, data) VALUES (?, ?, ?, ?)');
+    seedProjects.forEach(({ slug, published, ...data }, index) => insert.run(slug, index, Number(published), JSON.stringify(data)));
+    database.exec("INSERT OR REPLACE INTO doc VALUES ('seeded', '1')");
+  }
+  store.newvitrinDb = database;
+  return database;
+}
+
+/* ---- سندها: تنظیمات، سؤالات، تعرفه ---- */
+async function getDoc<T>(key: string): Promise<T | undefined> {
+  const row = (await db()).prepare('SELECT value FROM doc WHERE key = ?').get(key);
+  return row ? (JSON.parse(String(row.value)) as T) : undefined;
+}
+export async function setDoc(key: 'settings' | 'faq' | 'pricing', value: unknown) {
+  (await db()).prepare('INSERT INTO doc VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value').run(key, JSON.stringify(value));
+}
+export const getSettings = async (): Promise<Settings> => ({ ...defaultSettings, ...(await getDoc<Partial<Settings>>('settings')) });
+export const getFaq = async () => (await getDoc<FaqItem[]>('faq')) ?? defaultFaq;
+export const getPricing = async () => (await getDoc<Pricing>('pricing')) ?? defaultPricing;
+
+/* ---- نمونه‌کارها ---- */
+type Row = Record<string, unknown>;
+const toProject = (row: Row): Project => ({
+  ...JSON.parse(String(row.data)), id: Number(row.id), slug: String(row.slug), published: Boolean(row.published),
+});
+export async function getProjects({ all = false } = {}) {
+  return (await db()).prepare(`SELECT * FROM project ${all ? '' : 'WHERE published = 1'} ORDER BY sort, id`).all().map(toProject);
+}
+export async function getProject(slug: string) {
+  const row = (await db()).prepare('SELECT * FROM project WHERE slug = ? AND published = 1').get(slug);
+  return row && toProject(row);
+}
+export async function getProjectById(id: number) {
+  const row = (await db()).prepare('SELECT * FROM project WHERE id = ?').get(id);
+  return row && toProject(row);
+}
+export async function slugTaken(slug: string, exceptId?: number) {
+  return Boolean((await db()).prepare('SELECT 1 FROM project WHERE slug = ? AND id <> ?').get(slug, exceptId ?? 0));
+}
+export async function saveProject({ id, slug, published, ...data }: Omit<Project, 'id'> & { id?: number }) {
+  const database = await db();
+  const json = JSON.stringify(data);
+  if (id) database.prepare('UPDATE project SET slug = ?, published = ?, data = ? WHERE id = ?').run(slug, Number(published), json, id);
+  else {
+    const next = Number(database.prepare('SELECT COALESCE(MAX(sort), -1) + 1 AS n FROM project').get()?.n);
+    database.prepare('INSERT INTO project (slug, sort, published, data) VALUES (?, ?, ?, ?)').run(slug, next, Number(published), json);
+  }
+}
+export async function deleteProject(id: number) {
+  (await db()).prepare('DELETE FROM project WHERE id = ?').run(id);
+}
+export async function moveProject(id: number, step: -1 | 1) {
+  const database = await db();
+  const ids = database.prepare('SELECT id FROM project ORDER BY sort, id').all().map(row => Number(row.id));
+  const from = ids.indexOf(id);
+  const to = from + step;
+  if (from < 0 || to < 0 || to >= ids.length) return;
+  [ids[from], ids[to]] = [ids[to]!, ids[from]!];
+  const update = database.prepare('UPDATE project SET sort = ? WHERE id = ?');
+  ids.forEach((value, index) => update.run(index, value));
+}
+
+/* ---- درخواست‌ها ---- */
+export type LeadStatus = 'new' | 'called' | 'won' | 'lost';
+export type Lead = { id: number; created: string; name: string; mobile: string; message: string; estimate: string; status: LeadStatus; note: string };
+export async function addLead(lead: Pick<Lead, 'name' | 'mobile' | 'message' | 'estimate'>) {
+  (await db()).prepare('INSERT INTO lead (created, name, mobile, message, estimate) VALUES (?, ?, ?, ?, ?)')
+    .run(new Date().toISOString(), lead.name, lead.mobile, lead.message, lead.estimate);
+}
+export async function getLeads(): Promise<Lead[]> {
+  return (await db()).prepare('SELECT * FROM lead ORDER BY id DESC LIMIT 500').all().map(row => ({ ...row }) as unknown as Lead);
+}
+export async function updateLead(id: number, status: LeadStatus, note: string) {
+  (await db()).prepare('UPDATE lead SET status = ?, note = ? WHERE id = ?').run(status, note, id);
+}
+export async function deleteLead(id: number) {
+  (await db()).prepare('DELETE FROM lead WHERE id = ?').run(id);
+}

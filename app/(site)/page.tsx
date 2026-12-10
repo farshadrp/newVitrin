@@ -1,19 +1,21 @@
-﻿import Link from 'next/link';
-import { Consultation } from '../components/consultation';
-import { Channels } from '../components/home/channels';
-import { ReasonCard } from '../components/home/reason-card';
-import { Scene } from '../components/home/scene';
-import { HandWriting } from '../components/motion';
-import { EmptyVitrine, WorkCard } from '../components/work-card';
-import { compare, faq, handover, reasons, steps } from '../content/site';
-import { experience, projects } from '../content/work';
-import { media } from '../lib/media';
+import Link from 'next/link';
+import { Channels } from '@/components/home/channels';
+import { ReasonCard } from '@/components/home/reason-card';
+import { Scene } from '@/components/home/scene';
+import { LeadForm } from '@/components/lead-form';
+import { HandWriting } from '@/components/motion';
+import { EmptyVitrine, WorkCard } from '@/components/work-card';
+import { compare, handover, reasons, steps } from '@/content/site';
+import { getFaq, getProjects, getSettings } from '@/lib/db';
+import { media } from '@/lib/media';
 
-export default function Home() {
+export default async function Home() {
+  const [settings, faq, projects] = await Promise.all([getSettings(), getFaq(), getProjects()]);
+
   return (
     <main id="main">
-      <Scene />
-      <Channels story={media('story').image} />
+      <Scene settings={settings} />
+      <Channels story={media('story').image} photo={media('hero-wide').image} />
 
       <section className="shell section" aria-labelledby="reasons-title">
         <h2 id="reasons-title">خیالتان راحت، مغازه دست ماست</h2>
@@ -28,12 +30,14 @@ export default function Home() {
           <Link className="text-link" href="/work">همهٔ نمونه‌کارها</Link>
         </div>
         <div className="vitrines">
-          {projects.slice(0, 3).map(project => <WorkCard key={project.slug} project={project} />)}
+          {projects.slice(0, 5).map(project => <WorkCard key={project.slug} project={project} />)}
           <EmptyVitrine />
         </div>
-        <dl className="experience">
-          {experience.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
-        </dl>
+        {settings.experience.length > 0 && (
+          <dl className="experience">
+            {settings.experience.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
+          </dl>
+        )}
       </section>
 
       <section id="handover" className="handover" aria-labelledby="handover-title">
@@ -78,7 +82,7 @@ export default function Home() {
             <h2 id="closing-title" className="hand hand-xl" data-write>ویترین بعدی مال شماست</h2>
             <p>از فروشگاهتان بگویید. راهی را که به درد شما می‌خورد پیشنهاد می‌دهیم.</p>
           </div>
-          <Consultation />
+          <LeadForm phone={settings.phone} whatsapp={settings.whatsapp} askShop />
         </div>
       </section>
       <HandWriting />
