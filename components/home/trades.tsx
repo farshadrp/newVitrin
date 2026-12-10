@@ -10,8 +10,8 @@ export function Trades() {
 
   return (
     <section id="trades" className="shell section" aria-labelledby="trades-title">
-      <h2 id="trades-title">چه می‌فروشید؟</h2>
-      <p className="lead">هر مغازه گیر خودش را دارد. کارتان را انتخاب کنید تا چند نمونه ببینید.</p>
+      <h2 id="trades-title">چه می‌فروشید؟ مشکلش را می‌شناسیم</h2>
+      <p className="lead">کارتان را انتخاب کنید. راه‌حلش را از قبل داریم.</p>
       <div className="trade-picker" role="group" aria-labelledby="trades-title">
         {trades.map((item, index) => (
           <button key={item.name} type="button" aria-pressed={index === active} onClick={() => setActive(index)}>{item.name}</button>
@@ -20,7 +20,7 @@ export function Trades() {
       </div>
       <div className="trade-panel" aria-live="polite">
         {trade ? (
-          <dl>{trade.rows.map(row => <div key={row.problem}><dt>{row.problem}</dt><dd>{row.answer}</dd></div>)}</dl>
+          <dl key={trade.name}>{trade.rows.map(row => <div key={row.problem}><dt><small>مشکل</small>{row.problem}</dt><dd><small>راه‌حل ما</small>{row.answer}</dd></div>)}</dl>
         ) : (
           <div className="trade-other">
             <p>بگویید چه می‌فروشید و کجای کار سخت پیش می‌رود. راهش را با هم پیدا می‌کنیم.</p>

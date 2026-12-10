@@ -262,10 +262,24 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .trade-picker button:hover { border-color: var(--ink); }
 .trade-picker [aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .trade-panel { margin-top: 1.4rem; min-height: 9rem; }
-.trade-panel dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
-.trade-panel dl > div { padding: 1.4rem 1.5rem; border-radius: 1rem; background: var(--paper-2); }
-.trade-panel dt { color: var(--muted); }
-.trade-panel dd { margin-top: .2rem; font-size: 1.1rem; font-weight: 650; }
+.trade-panel dl { display: grid; gap: 1rem; }
+.trade-panel dl > div { display: grid; grid-template-columns: 2fr 3fr; animation: trade-in .35s both; }
+.trade-panel dl > div + div { animation-delay: .08s; }
+.trade-panel :is(dt, dd) { padding: 1.1rem 1.6rem; font-size: 1.15rem; line-height: 1.7; }
+.trade-panel small { display: block; font-size: .85rem; font-weight: 700; }
+.trade-panel dt { border-radius: 0 1rem 1rem 0; background: var(--paper-2); }
+.trade-panel dt small { color: #a8391a; }
+.trade-panel dd { position: relative; padding-inline-start: 2.6rem; border-radius: 1rem 0 0 1rem; background: var(--ink); color: #fff; font-weight: 700; }
+.trade-panel dd small { color: var(--light); }
+.trade-panel dd::before { content: ''; position: absolute; inset-inline-start: -1px; top: 50%; border: solid transparent; border-width: 1rem 0; border-inline-start: 1.1rem solid var(--paper-2); translate: 0 -50%; }
+@keyframes trade-in { from { opacity: 0; translate: 1rem 0; } }
+@media (prefers-reduced-motion: reduce) { .trade-panel dl > div { animation: none; } }
+@media (max-width: 640px) {
+  .trade-panel dl > div { grid-template-columns: 1fr; }
+  .trade-panel dt { border-radius: 1rem 1rem 0 0; }
+  .trade-panel dd { padding: 1.5rem 1.6rem 1.1rem; border-radius: 0 0 1rem 1rem; }
+  .trade-panel dd::before { inset-inline-start: 1.6rem; top: -1px; border-width: 0 .9rem; border-inline-start: .9rem solid transparent; border-top: 1rem solid var(--paper-2); translate: none; }
+}
 .trade-other { display: grid; justify-items: start; gap: 1rem; }
 #trades .lead { margin-top: 0; }
 #trades > h2 { margin-bottom: .3rem; }
