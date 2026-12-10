@@ -11,7 +11,7 @@ export const dataDir = process.env.DATA_DIR || join(/* turbopackIgnore: true */ 
 export const uploadsDir = join(dataDir, 'uploads');
 
 /** با عوض شدن جدول‌ها این عدد را بالا ببرید تا dev server بدون راه‌اندازی دوباره، دیتابیس را از نو باز کند. */
-const schema = 4;
+const schema = 5;
 const store = globalThis as unknown as { newvitrin?: { schema: number; database: DatabaseSync } };
 
 async function db() {
@@ -61,6 +61,13 @@ async function db() {
     });
     if (added) seedProjects.forEach(({ slug }, index) => reorder.run(index, slug));
     database.exec("INSERT OR REPLACE INTO doc VALUES ('seedCovers', '1')");
+  }
+  // یک بار: مهردارو به دیتابیس‌های قبلی هم، آخر فهرست، اضافه می‌شود
+  if (!database.prepare("SELECT 1 FROM doc WHERE key = 'seedMehrdaro'").get()) {
+    const { slug, published, ...data } = seedProjects.find(project => project.slug === 'mehrdaro')!;
+    database.prepare('INSERT OR IGNORE INTO project (slug, sort, published, data) SELECT ?, COALESCE(MAX(sort), -1) + 1, ?, ? FROM project')
+      .run(slug, Number(published), JSON.stringify(data));
+    database.exec("INSERT OR REPLACE INTO doc VALUES ('seedMehrdaro', '1')");
   }
   // نمونه‌کار پیش‌فرض صفحه اول؛ بعد از آن از پنل انتخاب می‌شود
   database.exec("INSERT OR IGNORE INTO doc SELECT 'homeProject', id FROM project WHERE slug = 'jacob-botik'");
