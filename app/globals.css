@@ -408,6 +408,7 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .call-now:hover { border-color: var(--ink); }
 .call-now b { display: flex; align-items: center; gap: .6rem; font-size: 1.1rem; }
 .call-now svg { box-sizing: content-box; padding: .65rem; border-radius: 50%; background: var(--ink); color: #fff; }
+.save-contact { justify-self: start; align-self: flex-start; }
 .trap { position: absolute !important; width: 1px !important; height: 1px; opacity: 0; pointer-events: none; }
 /* فوکوس فیلدها زرد است تا با قرمز خطا اشتباه نشود */
 :is(input, textarea, select):where(:not([type=checkbox], [type=radio])):focus-visible { border-color: var(--ink) !important; outline: 3px solid var(--light); outline-offset: 0; }

@@ -44,6 +44,7 @@ export function LeadForm({ phone, whatsapp, askShop, submitLabel = 'درخواس
           </b>
         </a>
       )}
+      {phone && <a className="text-link save-contact" href="/newvitrin.vcf">ذخیره شماره ما در مخاطبین</a>}
     </form>
   );
 }
