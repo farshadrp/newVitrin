@@ -12,7 +12,7 @@ import { Trades } from '@/components/home/trades';
 import { LeadForm } from '@/components/lead-form';
 import { HandWriting } from '@/components/motion';
 import { EmptyVitrine, WorkCard } from '@/components/work-card';
-import { brand, consultation, reasons, selling, talks } from '@/content/site';
+import { brand, consultation, invite, reasons, selling, talks } from '@/content/site';
 import { getFaq, getProjects, getSettings } from '@/lib/db';
 import { media } from '@/lib/media';
 import { organization, orgId, pageMeta } from '@/lib/seo';
@@ -57,6 +57,11 @@ export default async function Home() {
         <div className="vitrines">
           {projects.slice(0, 5).map(project => <WorkCard key={project.slug} project={project} />)}
           <EmptyVitrine />
+        </div>
+        <div className="invite">
+          <p className="hand hand-xl" data-write><Hand>{invite.title}</Hand></p>
+          <p>{invite.text}</p>
+          <a className="button" href="#consultation">{invite.action}</a>
         </div>
       </section>
 

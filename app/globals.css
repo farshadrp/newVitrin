@@ -230,6 +230,11 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .vitrine-plate span { color: #c9cee8; }
 .vitrine-empty .vitrine-glass { background: radial-gradient(70% 90% at 50% 0, #fff3c4, #ffc83d); transition: filter .3s; }
 .vitrine-empty:hover .vitrine-glass { filter: brightness(1.06); }
+/* نور چراغ ویترین از بالا می‌تابد */
+.invite { display: grid; justify-items: center; gap: .9rem; margin-top: 1.6rem; padding: clamp(2.4rem, 5vw, 4rem) clamp(1.3rem, 4vw, 3rem); border-radius: 1.2rem; border-top: .35rem solid var(--light); background: radial-gradient(60% 110% at 50% 0, #ffc83d4d, transparent 70%), var(--night); color: #e3e6f7; text-align: center; }
+.invite .hand { color: var(--light); text-wrap: balance; }
+.invite p:not(.hand) { max-width: 36rem; text-wrap: balance; }
+.invite .button { margin-top: .6rem; }
 .vitrine-empty .hand { font-size: clamp(1.4rem, 2.2vw, 1.9rem); color: var(--ink); }
 .experience { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1rem 2rem; margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .experience dt { font-weight: 700; }
