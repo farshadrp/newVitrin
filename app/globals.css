@@ -417,8 +417,32 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .form-error { color: #a5280a; font-weight: 600; }
 .form-done { font-size: 1.15rem; font-weight: 750; }
 .form-note { font-size: .9rem; color: var(--muted); }
-.site-footer { background: var(--night); color: #fff; padding-block: 1.6rem; }
-.site-footer .shell { display: flex; justify-content: space-between; gap: 1rem; }
+.site-footer { background: var(--night); color: #c9cee8; padding-block: clamp(2.5rem, 5vw, 4rem) 1.4rem; font-size: .95rem; }
+.site-footer a { transition: color .2s; }
+.site-footer a:hover { color: var(--light); }
+.site-footer :focus-visible { outline-color: var(--light); }
+.footer-top { display: grid; grid-template-columns: 1.8fr repeat(3, 1fr); gap: 2rem; }
+.footer-brand > a { color: #fff; font-size: 1.35rem; font-weight: 750; }
+.footer-contact { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: .8rem; color: #fff; font-weight: 700; }
+.footer-title { margin-bottom: .4rem; color: #fff; font-weight: 700; }
+.footer-top li a { display: inline-block; padding-block: .2rem; }
+.footer-text { margin-top: 2.2rem; padding-top: 1.8rem; border-top: 1px solid #ffffff24; font-size: .9rem; }
+.footer-text p { max-width: 52rem; }
+.footer-text p a, .footer-text li a { color: var(--light); }
+.footer-text p a:hover, .footer-text li a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.footer-text details p, .footer-text details ul { margin-top: .9rem; }
+.footer-text details ul { columns: 2; max-width: 52rem; }
+.footer-text li { break-inside: avoid; padding-block: .1rem; }
+.footer-text summary { display: inline-flex; align-items: center; gap: .5rem; padding-block: .6rem; color: #fff; font-weight: 700; cursor: pointer; list-style: none; }
+.footer-text summary::-webkit-details-marker { display: none; }
+.footer-text [open] > summary svg { rotate: 180deg; }
+.footer-text [open] .when-closed, .footer-text details:not([open]) .when-open { display: none; }
+.footer-rights { margin-top: 1.2rem; padding-top: 1.2rem; border-top: 1px solid #ffffff24; font-size: .85rem; text-align: center; }
+@media (max-width: 899px) {
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-text details ul { columns: 1; }
+}
 
 /* laptop */
 .laptop { width: 100%; }
