@@ -30,8 +30,8 @@ export default async function ProjectEditor({ params }: { params: Promise<{ id: 
             <label>نام فروشگاه<input name="name" defaultValue={project.name} required maxLength={80} /></label>
             <label>صنف<input name="guild" defaultValue={project.guild} list="guilds" maxLength={40} /></label>
             <datalist id="guilds">{guilds.map(guild => <option key={guild} value={guild} />)}</datalist>
-            <label>نشانی صفحه (انگلیسی)<input name="slug" defaultValue={project.slug} dir="ltr" required placeholder="sarkhani-watch" maxLength={60} /></label>
-            <label>لینک سایت<input name="url" defaultValue={project.url} dir="ltr" placeholder="https://" maxLength={300} /></label>
+            <label>نشانی صفحه (انگلیسی)<input name="slug" data-check="slug" defaultValue={project.slug} dir="ltr" required placeholder="sarkhani-watch" maxLength={60} /></label>
+            <label>لینک سایت<input name="url" type="url" data-check="url" defaultValue={project.url} dir="ltr" placeholder="https://" maxLength={300} /></label>
             <label>وضعیت<select name="status" defaultValue={project.status}><option value="live">راه افتاده</option><option value="building">در حال راه‌اندازی</option></select></label>
             <label>رنگ برند<input name="color" type="color" defaultValue={project.color} /></label>
           </div>
@@ -47,12 +47,12 @@ export default async function ProjectEditor({ params }: { params: Promise<{ id: 
         </section>
         <section>
           <h2>داستان کار</h2>
-          <label>مشکل مشتری چه بود؟<textarea name="problem" rows={3} defaultValue={project.problem} /></label>
-          <label>چه ساختیم؟ (هر خط یک مورد)<textarea name="solution" rows={5} defaultValue={project.solution.join('\n')} /></label>
-          <label>نتیجه (فقط عدد واقعی)<textarea name="result" rows={2} defaultValue={project.result} /></label>
+          <label>مشکل مشتری چه بود؟<textarea name="problem" rows={3} maxLength={1500} defaultValue={project.problem} /></label>
+          <label>چه ساختیم؟ (هر خط یک مورد)<textarea name="solution" rows={5} maxLength={3000} defaultValue={project.solution.join('\n')} /></label>
+          <label>نتیجه (فقط عدد واقعی)<textarea name="result" rows={2} maxLength={1000} defaultValue={project.result} /></label>
           <div className="cols">
-            <label>حرف مشتری<textarea name="quote" rows={2} defaultValue={project.quote} /></label>
-            <label>از زبان چه کسی؟<input name="quoteBy" defaultValue={project.quoteBy} /></label>
+            <label>حرف مشتری<textarea name="quote" rows={2} maxLength={1000} defaultValue={project.quote} /></label>
+            <label>از زبان چه کسی؟<input name="quoteBy" maxLength={100} defaultValue={project.quoteBy} /></label>
           </div>
         </section>
         <Link href="/admin/projects" className="text-link">برگشت بدون ذخیره</Link>

@@ -14,8 +14,8 @@ export default async function TextsAdmin() {
         <section>
           <h2>راه‌های تماس</h2>
           <div className="cols">
-            <label>تلفن<input name="phone" defaultValue={settings.phone} dir="ltr" /></label>
-            <label>واتساپ<input name="whatsapp" defaultValue={settings.whatsapp} dir="ltr" /></label>
+            <label>تلفن<input name="phone" type="tel" data-check="phone" maxLength={20} defaultValue={settings.phone} dir="ltr" /></label>
+            <label>واتساپ<input name="whatsapp" type="tel" data-check="whatsapp" maxLength={20} defaultValue={settings.whatsapp} dir="ltr" /></label>
           </div>
         </section>
         <section>
@@ -40,12 +40,12 @@ export default async function TextsAdmin() {
           <label>تیتر<input name="aboutTitle" defaultValue={settings.aboutTitle} maxLength={120} /></label>
           <label>توضیح<textarea name="aboutText" rows={4} defaultValue={settings.aboutText} maxLength={800} /></label>
           <ListEditor name="experience" items={settings.experience} titleKey="name" addLabel="سابقه تازه" blank={{ name: '', text: '' }}
-            fields={[{ key: 'name', label: 'نام' }, { key: 'text', label: 'توضیح' }]} />
+            fields={[{ key: 'name', label: 'نام', required: true, maxLength: 80 }, { key: 'text', label: 'توضیح', maxLength: 160 }]} />
         </section>
         <section>
           <h2>سؤالات پرتکرار</h2>
           <ListEditor name="faq" items={faq} titleKey="q" addLabel="سؤال تازه" blank={{ q: '', a: '' }}
-            fields={[{ key: 'q', label: 'سؤال', wide: true }, { key: 'a', label: 'جواب', type: 'area', wide: true }]} />
+            fields={[{ key: 'q', label: 'سؤال', wide: true, required: true, maxLength: 200 }, { key: 'a', label: 'جواب', type: 'area', wide: true, required: true, maxLength: 1500 }]} />
         </section>
       </AdminForm>
     </>

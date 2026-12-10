@@ -8,6 +8,8 @@ export function FileField({ name, label, value, video }: { name: string; label: 
 
   async function upload(file: File | undefined) {
     if (!file) return;
+    if (video ? file.type !== 'video/mp4' : !file.type.startsWith('image/')) return setStatus(video ? 'فقط ویدیوی mp4 بفرستید.' : 'فقط عکس بفرستید.');
+    if (file.size > 60 * 1024 * 1024) return setStatus('حجم فایل باید کمتر از ۶۰ مگابایت باشد.');
     setStatus('در حال آپلود');
     const body = new FormData();
     body.set('file', file);

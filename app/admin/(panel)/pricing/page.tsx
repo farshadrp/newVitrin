@@ -15,7 +15,7 @@ export default async function PricingAdmin() {
         <section>
           <h2>نوع سایت</h2>
           <ListEditor name="plans" items={plans} fixed titleKey="title" priceKey="price" fields={[
-            { key: 'title', label: 'عنوان' }, { key: 'price', label: 'قیمت پایه', type: 'number' }, { key: 'text', label: 'توضیح', wide: true },
+            { key: 'title', label: 'عنوان', required: true, maxLength: 80 }, { key: 'price', label: 'قیمت پایه', type: 'number' }, { key: 'text', label: 'توضیح', wide: true, maxLength: 160 },
           ]} />
         </section>
         <section>
@@ -23,10 +23,10 @@ export default async function PricingAdmin() {
           <ListEditor name="features" items={features} titleKey="title" groupKey="group" priceKey="price" addLabel="امکان تازه"
             blank={{ plan: 'shop', group: 'فروش بیشتر', title: '', text: '', included: false, ready: false, price: null, max: 1 }}
             fields={[
-              { key: 'title', label: 'عنوان' }, { key: 'group', label: 'گروه' },
-              { key: 'price', label: 'قیمت', type: 'number' }, { key: 'max', label: 'بیشترین تعداد', type: 'number' },
+              { key: 'title', label: 'عنوان', required: true, maxLength: 80 }, { key: 'group', label: 'گروه', required: true, maxLength: 60 },
+              { key: 'price', label: 'قیمت', type: 'number' }, { key: 'max', label: 'بیشترین تعداد', type: 'number', required: true, min: 1, max: 20, step: 1 },
               { key: 'plan', label: 'برای', type: 'select', options: [['shop', 'سایت فروشگاهی'], ['intro', 'سایت معرفی']] },
-              { key: 'text', label: 'توضیح', wide: true },
+              { key: 'text', label: 'توضیح', wide: true, maxLength: 200 },
               { key: 'included', label: 'داخل قیمت پایه است', type: 'check' }, { key: 'ready', label: 'آماده است (سفارشی نیست)', type: 'check' },
             ]} />
         </section>

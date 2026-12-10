@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react';
 
 type Row = Record<string, string | number | boolean | null>;
-type Field = { key: string; label: string; type?: 'text' | 'area' | 'number' | 'check' | 'select'; wide?: boolean; options?: [string, string][] };
+type Field = { key: string; label: string; type?: 'text' | 'area' | 'number' | 'check' | 'select'; wide?: boolean; options?: [string, string][]; required?: boolean; maxLength?: number; min?: number; max?: number; step?: number };
 type Props = {
   name: string; items: Row[]; fields: Field[]; titleKey: string;
   groupKey?: string; priceKey?: string; blank?: Row; addLabel?: string;
@@ -37,15 +37,15 @@ export function ListEditor({ name, items, fields, titleKey, groupKey, priceKey, 
             {priceKey && <span className="list-price">{value.included ? 'داخل پایه' : value[priceKey] === null ? 'در مشاوره' : `${Number(value[priceKey]).toLocaleString('fa-IR')} میلیون`}</span>}
           </summary>
           <div className="cols">
-            {fields.map(({ key, label, type = 'text', wide, options }) => {
+            {fields.map(({ key, label, type = 'text', wide, options, required, maxLength, min = 0, max, step }) => {
               const current = value[key];
               if (type === 'check') return <label key={key} className="switch"><input type="checkbox" checked={Boolean(current)} onChange={event => change(uid, key, event.target.checked)} />{label}</label>;
               return (
                 <label key={key} className={wide ? 'wide' : undefined}>{label}
-                  {type === 'area' ? <textarea rows={3} value={String(current ?? '')} onChange={event => change(uid, key, event.target.value)} />
+                  {type === 'area' ? <textarea rows={3} required={required} maxLength={maxLength} value={String(current ?? '')} onChange={event => change(uid, key, event.target.value)} />
                     : type === 'select' ? <select value={String(current)} onChange={event => change(uid, key, event.target.value)}>{options?.map(([id, text]) => <option key={id} value={id}>{text}</option>)}</select>
-                    : type === 'number' ? <input type="number" min="0" step="any" dir="ltr" value={current === null ? '' : String(current)} onChange={event => change(uid, key, event.target.value === '' ? null : Number(event.target.value))} />
-                    : <input value={String(current ?? '')} onChange={event => change(uid, key, event.target.value)} />}
+                    : type === 'number' ? <input type="number" min={min} max={max} step={step ?? 'any'} required={required} dir="ltr" value={current === null ? '' : String(current)} onChange={event => change(uid, key, event.target.value === '' ? null : Number(event.target.value))} />
+                    : <input required={required} maxLength={maxLength} value={String(current ?? '')} onChange={event => change(uid, key, event.target.value)} />}
                 </label>
               );
             })}
