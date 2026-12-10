@@ -11,7 +11,7 @@ export const dataDir = process.env.DATA_DIR || join(/* turbopackIgnore: true */ 
 export const uploadsDir = join(dataDir, 'uploads');
 
 /** با عوض شدن جدول‌ها این عدد را بالا ببرید تا dev server بدون راه‌اندازی دوباره، دیتابیس را از نو باز کند. */
-const schema = 3;
+const schema = 4;
 const store = globalThis as unknown as { newvitrin?: { schema: number; database: DatabaseSync } };
 
 async function db() {
@@ -47,6 +47,20 @@ async function db() {
     const insert = database.prepare('INSERT OR IGNORE INTO project (slug, sort, published, data) VALUES (?, ?, ?, ?)');
     seedProjects.forEach(({ slug, published, ...data }, index) => insert.run(slug, index, Number(published), JSON.stringify(data)));
     database.exec("INSERT OR REPLACE INTO doc VALUES ('seeded', '1')");
+  }
+  // یک بار: دیتابیسی که با seed قدیمی ساخته شده، نمونه‌کار تازه و عکس‌ها را هم می‌گیرد؛ عکسی که از پنل گذاشته شده عوض نمی‌شود
+  if (!database.prepare("SELECT 1 FROM doc WHERE key = 'seedCovers'").get()) {
+    const insert = database.prepare('INSERT OR IGNORE INTO project (slug, sort, published, data) VALUES (?, ?, ?, ?)');
+    const reorder = database.prepare('UPDATE project SET sort = ? WHERE slug = ?');
+    const cover = database.prepare(`UPDATE project SET data = json_set(data, '$.cover', ?, '$.mobileCover', ?)
+      WHERE slug = ? AND COALESCE(data ->> '$.cover', '') = '' AND COALESCE(data ->> '$.mobileCover', '') = ''`);
+    let added = false;
+    seedProjects.forEach(({ slug, published, ...data }, index) => {
+      if (insert.run(slug, index, Number(published), JSON.stringify(data)).changes) added = true;
+      cover.run(data.cover, data.mobileCover, slug);
+    });
+    if (added) seedProjects.forEach(({ slug }, index) => reorder.run(index, slug));
+    database.exec("INSERT OR REPLACE INTO doc VALUES ('seedCovers', '1')");
   }
   // نمونه‌کار پیش‌فرض صفحه اول؛ بعد از آن از پنل انتخاب می‌شود
   database.exec("INSERT OR IGNORE INTO doc SELECT 'homeProject', id FROM project WHERE slug = 'jacob-botik'");
