@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { Channels } from '@/components/home/channels';
 import { ReasonCard } from '@/components/home/reason-card';
+import { OrderDay } from '@/components/home/order-day';
 import { Readiness } from '@/components/home/readiness';
 import { Scene } from '@/components/home/scene';
 import { Trades } from '@/components/home/trades';
 import { LeadForm } from '@/components/lead-form';
 import { HandWriting } from '@/components/motion';
 import { EmptyVitrine, WorkCard } from '@/components/work-card';
-import { chores, compare, handover, reasons, selling, steps } from '@/content/site';
+import { compare, handover, reasons, selling, steps } from '@/content/site';
 import { getFaq, getProjects, getSettings } from '@/lib/db';
 import { media } from '@/lib/media';
 
@@ -35,15 +36,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="shell section chores-layout" aria-labelledby="chores-title">
-        <div>
-          <h2 id="chores-title">سایت وقت مغازه را نمی‌گیرد</h2>
-          <p className="lead">شما و پرسنلتان به مشتری حضوری برسید. این کارها را سایت انجام می‌دهد.</p>
-        </div>
-        <ul className="chores">
-          {chores.map(item => <li key={item.before}><del>{item.before}</del><span>{item.after}</span></li>)}
-        </ul>
-      </section>
+      <OrderDay />
 
       <section id="work" className="shell section" aria-labelledby="work-title">
         <div className="section-head">
