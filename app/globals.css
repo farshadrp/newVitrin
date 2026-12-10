@@ -84,6 +84,9 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .scene-hand { position: absolute; z-index: 2; bottom: 24%; inset-inline-start: max(4%, calc(50% - 38rem)); color: var(--light); font-size: clamp(1.4rem, 2.2vw, 2rem); rotate: -5deg; }
 .scene-map { position: relative; min-height: 100svh; padding: 6rem max(2.5rem, calc(50% - 39rem)) 3rem; display: grid; grid-template-columns: minmax(16rem, 23rem) 1fr; align-items: center; gap: 2rem; background: radial-gradient(50rem 34rem at 36% 50%, var(--night-2), var(--night)); }
 .scene-map-copy .hand { color: var(--light); font-size: clamp(1.25rem, 1.8vw, 1.6rem); }
+/* دست‌خط واقعی؛ متنش برای صفحه‌خوان و گوگل می‌ماند. رنگ از background می‌آید */
+.map-ink { width: min(100%, 22rem); aspect-ratio: 1410 / 173; margin-bottom: .7rem; background: var(--light); mask: url(/media/hand-mahal.webp) center / 100% 100% no-repeat; overflow: hidden; }
+.map-ink span { opacity: 0; }
 .scene-map-copy p:last-child { margin-top: .9rem; color: #c9cee8; }
 .scene-map-figure { display: grid; place-items: center; padding-inline-end: 17rem; }
 .iran { display: block; width: 100%; max-height: 76svh; overflow: visible; }

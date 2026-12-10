@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { cities, sampleNote, tehran, type Settings } from '@/content/site';
+import { cities, defaultSettings, sampleNote, tehran, type Settings } from '@/content/site';
 import { media } from '@/lib/media';
 import { iranPath } from './iran-path';
 import { Phone } from './phone';
@@ -45,7 +45,7 @@ export function Scene({ settings }: { settings: Settings }) {
 
       <div className="scene-map" data-map>
         <div className="scene-map-copy">
-          <p className="hand">{settings.mapNote}</p>
+          <p className={settings.mapNote === defaultSettings.mapNote ? 'hand map-ink' : 'hand'}><span>{settings.mapNote}</span></p>
           <h2>{settings.mapTitle}</h2>
           <p>{settings.mapLead}</p>
         </div>
