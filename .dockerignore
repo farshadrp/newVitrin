@@ -1,0 +1,14 @@
+.git
+.gitattributes
+.dockerignore
+Dockerfile
+node_modules
+.next
+out
+data
+.env*
+*.tsbuildinfo
+graphify-out
+chatgpt-content
+print
+*.md
