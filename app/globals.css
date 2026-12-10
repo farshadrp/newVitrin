@@ -223,8 +223,11 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .vitrines { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.6rem; }
 .vitrine { display: block; border-radius: 1.2rem; overflow: hidden; background: var(--night); color: #fff; }
 .vitrine-glass { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; margin: .7rem .7rem 0; border-radius: .7rem; overflow: hidden; background: radial-gradient(80% 90% at 50% 0, color-mix(in srgb, var(--brand, #ffc83d) 70%, #fff), var(--brand, #ffc83d)); }
-.vitrine-glass img { object-fit: cover; object-position: top; transition: scale .8s cubic-bezier(.2,.8,.2,1); }
-.vitrine:hover img { scale: 1.04; }
+.vitrine-glass img { object-fit: cover; object-position: 50% 0; transition: object-position 1s; }
+/* عکس تمام‌قد سایت با هاور تا پایین اسکرول می‌شود */
+@media (prefers-reduced-motion: no-preference) {
+  .vitrine:is(:hover, :focus-visible) img { object-position: 50% 100%; transition: object-position 6s linear; }
+}
 .vitrine-name { font-size: clamp(1.25rem, 2.2vw, 1.8rem); font-weight: 750; }
 .vitrine-plate { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .9rem 1.3rem; }
 .vitrine-plate span { color: #c9cee8; }
