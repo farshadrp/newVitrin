@@ -2,28 +2,29 @@
 
 import type { FormEvent } from 'react';
 
-export function Consultation() {
-  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+/** شماره‌ها در .env.local تنظیم می‌شوند؛ تا اتصال پنل، درخواست در واتساپ خود کاربر آماده می‌شود. */
+const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP;
+const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE;
 
-  function prepareEmail(event: FormEvent<HTMLFormElement>) {
+export function Consultation() {
+  function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!email) return;
+    if (!whatsapp) return;
     const data = new FormData(event.currentTarget);
-    const subject = encodeURIComponent('درخواست مشاورهٔ ویکندو');
-    const body = encodeURIComponent(`نام: ${data.get('name')}\nایمیل: ${data.get('email')}\n\n${data.get('project')}`);
-    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    const text = `درخواست مشاوره از newvitrin.ir\nنام: ${data.get('name')}\nموبایل: ${data.get('mobile')}\nفروشگاه: ${data.get('shop')}`;
+    window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 
   return (
-    <section id="consultation" className="shell consultation" aria-labelledby="consultation-title">
-      <h2 id="consultation-title">دریافت مشاوره رایگان</h2>
-      <form className="consultation-form" onSubmit={prepareEmail}>
-        <label>نام و نام خانوادگی<input name="name" autoComplete="name" required maxLength={100} /></label>
-        <label>ایمیل<input name="email" type="email" autoComplete="email" required maxLength={200} /></label>
-        <label>دربارهٔ پروژه<textarea name="project" rows={4} required maxLength={1000} /></label>
-        <button className="pill primary" disabled={!email}>آماده‌سازی ایمیل</button>
-        {!email && <p className="subtext">ارسال درخواست پس از تنظیم ایمیل ویکندو فعال می‌شود.</p>}
-      </form>
-    </section>
+    <form className="consultation-form" onSubmit={prepare}>
+      <label>نام شما<input name="name" autoComplete="name" required maxLength={100} /></label>
+      <label>شماره موبایل<input name="mobile" type="tel" inputMode="tel" dir="ltr" autoComplete="tel" required maxLength={20} /></label>
+      <label>چه می‌فروشید؟<textarea name="shop" rows={3} required maxLength={600} placeholder="مثلاً مانتو و شومیز زنانه، بیشتر در اینستاگرام" /></label>
+      <div className="form-actions">
+        <button className="button" disabled={!whatsapp}>ارسال در واتساپ</button>
+        {phone && <a className="button button-ghost" href={`tel:${phone}`} dir="ltr">{phone}</a>}
+      </div>
+      {!whatsapp && <p className="form-note">ثبت درخواست به‌زودی فعال می‌شود.</p>}
+    </form>
   );
 }

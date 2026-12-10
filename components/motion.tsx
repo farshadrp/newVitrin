@@ -1,16 +1,21 @@
 ﻿'use client';
 
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScroll() {
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const lenis = new Lenis({ lerp: 0.1, anchors: true });
+      lenis.on('scroll', ScrollTrigger.update);
       const tick = (time: number) => lenis.raf(time * 1000);
       gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
       return () => {
         gsap.ticker.remove(tick);
         lenis.destroy();
@@ -21,20 +26,21 @@ export function SmoothScroll() {
   return null;
 }
 
-export function HeroMotion({ children }: { children: ReactNode }) {
-  const root = useRef<HTMLElement>(null);
-
+/** دست‌نویس‌ها هنگام رسیدن اسکرول، از راست به چپ نوشته می‌شوند. */
+export function HandWriting() {
   useLayoutEffect(() => {
-    const media = gsap.matchMedia(root.current ?? undefined);
+    const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .from('[data-reveal]', { y: 22, opacity: 0, duration: 0.8, stagger: 0.09 })
-        .from('[data-illustration]', { opacity: 0, duration: 1.15 }, 0.13);
+      gsap.utils.toArray<HTMLElement>('[data-write]').forEach(element => {
+        gsap.fromTo(element, { clipPath: 'inset(-40% 0% -40% 100%)' }, {
+          clipPath: 'inset(-40% -5% -40% -5%)',
+          duration: 1.6,
+          ease: 'power1.inOut',
+          scrollTrigger: { trigger: element, start: 'top 82%', once: true },
+        });
+      });
     });
     return () => media.revert();
   }, []);
-
-  return <section className="hero" ref={root}>{children}</section>;
+  return null;
 }
-
-

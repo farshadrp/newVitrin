@@ -8,10 +8,9 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <main id="main" className="shell pricing">
-      <p className="kicker">تعرفهٔ طراحی و توسعه</p>
+    <main id="main" className="shell page">
       <h1>هزینهٔ پروژه را برآورد کنید</h1>
-      <p className="subtext">نوع وب‌سایت و امکانات موردنیاز را انتخاب کنید.</p>
+      <p className="lead">نوع وب‌سایت و امکانات موردنیاز را انتخاب کنید.</p>
       <Estimator />
     </main>
   );

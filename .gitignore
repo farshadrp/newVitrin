@@ -7,3 +7,5 @@ public/fonts/*.woff2
 .env.local
 graphify-out/
 PLAN.md
+
+chatgpt-content/

@@ -1,52 +1,87 @@
-﻿import Image from 'next/image';
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { Consultation } from '../components/consultation';
-import { HeroMotion } from '../components/motion';
-import { Services } from '../components/services';
-import { home } from '../content/home';
-
-const arrow = <span className="hero-action-icon" aria-hidden="true">←</span>;
+import { Channels } from '../components/home/channels';
+import { ReasonCard } from '../components/home/reason-card';
+import { Scene } from '../components/home/scene';
+import { HandWriting } from '../components/motion';
+import { EmptyVitrine, WorkCard } from '../components/work-card';
+import { compare, faq, handover, reasons, steps } from '../content/site';
+import { experience, projects } from '../content/work';
+import { media } from '../lib/media';
 
 export default function Home() {
   return (
     <main id="main">
-      <HeroMotion>
-        <div className="hero-figure" aria-hidden="true" data-illustration>
-          <Image src="/hero-whale.jpg" alt="" fill preload sizes="100vw" />
-        </div>
-        <div className="shell hero-inner">
-          <div className="hero-copy">
-            <h1 data-reveal>{home.title}</h1>
-            <p className="hero-description" data-reveal>{home.description}</p>
-            <div className="actions" data-reveal>
-              <a className="hero-action hero-action-primary" href="#consultation">
-                <span className="hero-action-label">{home.consultation}</span>{arrow}
-              </a>
-              <Link className="hero-action" href="/work">
-                <span className="hero-action-label">{home.portfolio}</span>{arrow}
-              </Link>
-            </div>
-          </div>
+      <Scene />
+      <Channels story={media('story').image} />
 
-          <div className="hero-stats" data-reveal>
-            <div className="stat-card">
-              <span className="stat-value" dir="ltr">4.9</span>
-              <span className="stat-stars" dir="ltr" aria-hidden="true">★★★★★</span>
-              <span className="stat-text">بیش از ۱۰۰ پروژه پیاده‌سازی‌شده و در حال اجرا</span>
-            </div>
-            <div className="stat-card">
-              <span className="stat-value" dir="ltr">+50</span>
-              {home.stats[0] && <span className="stat-title">{home.stats[0].label}</span>}
-              <span className="stat-text">بیش از ۵۰ کارفرما و برند در حال رشد</span>
-            </div>
-          </div>
+      <section className="shell section" aria-labelledby="reasons-title">
+        <h2 id="reasons-title">خیالتان راحت، مغازه دست ماست</h2>
+        <div className="reasons">
+          {reasons.map(reason => <ReasonCard key={reason.media} title={reason.title} text={reason.text} {...media(reason.media)} />)}
         </div>
-        <a className="fab-call" href="#consultation" aria-label="تماس با ویکندو">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
-        </a>
-      </HeroMotion>
-      <Services />
-      <Consultation />
+      </section>
+
+      <section id="work" className="shell section" aria-labelledby="work-title">
+        <div className="section-head">
+          <h2 id="work-title">ویترین‌هایی که چیده‌ایم</h2>
+          <Link className="text-link" href="/work">همهٔ نمونه‌کارها</Link>
+        </div>
+        <div className="vitrines">
+          {projects.slice(0, 3).map(project => <WorkCard key={project.slug} project={project} />)}
+          <EmptyVitrine />
+        </div>
+        <dl className="experience">
+          {experience.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
+        </dl>
+      </section>
+
+      <section id="handover" className="handover" aria-labelledby="handover-title">
+        <div className="shell handover-layout">
+          <div>
+            <p className="hand hand-xl" data-write>کلیدش دست خودتونه</p>
+            <h2 id="handover-title">هرچه برای سایت شماست، تحویل خودتان می‌شود</h2>
+          </div>
+          <dl className="handover-list">
+            {handover.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}
+          </dl>
+        </div>
+        <div className="shell compare-wrap" tabIndex={0} role="region" aria-label="مقایسهٔ روش‌های فروش اینترنتی">
+          <table className="compare">
+            <thead><tr><td />{compare.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
+            <tbody>
+              {compare.rows.map(row => (
+                <tr key={row.label}><th scope="row">{row.label}</th>{row.cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="shell section" aria-labelledby="steps-title">
+        <h2 id="steps-title" className="hand hand-lg" data-write>اول گوش می‌دیم، بعد می‌سازیم</h2>
+        <ol className="steps">
+          {steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}
+        </ol>
+      </section>
+
+      <section id="faq" className="shell section faq-layout" aria-labelledby="faq-title">
+        <h2 id="faq-title">پیش از شروع می‌پرسند</h2>
+        <div className="faq">
+          {faq.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}
+        </div>
+      </section>
+
+      <section id="consultation" className="closing" aria-labelledby="closing-title">
+        <div className="shell closing-layout">
+          <div>
+            <h2 id="closing-title" className="hand hand-xl" data-write>ویترین بعدی مال شماست</h2>
+            <p>از فروشگاهتان بگویید. راهی را که به درد شما می‌خورد پیشنهاد می‌دهیم.</p>
+          </div>
+          <Consultation />
+        </div>
+      </section>
+      <HandWriting />
     </main>
   );
 }

@@ -1,37 +1,32 @@
-﻿import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import type { Metadata } from 'next';
+﻿import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import '@fontsource-variable/vazirmatn';
+import '@fontsource/aref-ruqaa/arabic-700.css';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import { Header } from '../components/header';
 import { SmoothScroll } from '../components/motion';
+import { brand } from '../content/site';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://wecandev.ir'),
-  title: { default: 'ویکندو | استودیو طراحی و توسعه', template: '%s | ویکندو' },
-  description: 'استودیو ویکندو، طراحی رابط و تجربهٔ کاربری، توسعهٔ وب و هویت بصری.',
+  metadataBase: new URL(brand.url),
+  title: { default: brand.title, template: `%s | ${brand.name}` },
+  description: brand.description,
+  openGraph: { type: 'website', locale: 'fa_IR', siteName: brand.name, title: brand.title, description: brand.description },
 };
 
-const hasPeyda = ['Regular', 'Bold'].every(weight =>
-  existsSync(join(process.cwd(), 'public', 'fonts', `Peyda-${weight}.woff2`)),
-);
+export const viewport: Viewport = { themeColor: '#0a1030' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fa" dir="rtl">
-      <body className={hasPeyda ? 'has-peyda' : undefined}>
-        {hasPeyda && <style>{`
-          @font-face { font-family: Peyda; src: url('/fonts/Peyda-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-          @font-face { font-family: Peyda; src: url('/fonts/Peyda-Bold.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
-        `}</style>}
+      <body>
         <a className="skip" href="#main">رفتن به محتوا</a>
         <Header />
         {children}
+        <footer className="site-footer"><div className="shell"><b>{brand.name}</b><span>طراحی سایت فروشگاهی</span></div></footer>
         <SmoothScroll />
       </body>
     </html>
   );
 }
-
