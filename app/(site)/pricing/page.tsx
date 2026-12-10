@@ -17,7 +17,7 @@ export default async function PricingPage() {
       <h1>ویترینتان را خودتان بچینید</h1>
       <p className="lead">هرچه لازم دارید انتخاب کنید. پیش‌فاکتور همان لحظه حساب می‌شود.</p>
       <p className="pricing-honest">آماده فروش اینترنتی نیستید؟ فعلاً هزینه نکنید. <Link className="text-link" href="/#selling">اول این سه مورد را ببینید</Link></p>
-      <Estimator pricing={pricing} phone={settings.phone} whatsapp={settings.whatsapp} />
+      <Estimator pricing={pricing} phone={settings.phone} telegram={settings.telegram} />
     </main>
   );
 }

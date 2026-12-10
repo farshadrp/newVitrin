@@ -112,7 +112,7 @@ export default async function Home() {
             <p>{consultation.text}</p>
             <p className="closing-help">{consultation.help}</p>
           </div>
-          <LeadForm phone={settings.phone} whatsapp={settings.whatsapp} askShop>
+          <LeadForm phone={settings.phone} telegram={settings.telegram} askShop>
             <p className="form-intro">{consultation.short}</p>
           </LeadForm>
         </div>

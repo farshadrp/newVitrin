@@ -15,7 +15,7 @@ export default async function TextsAdmin() {
           <h2>راه‌های تماس</h2>
           <div className="cols">
             <label>تلفن<input name="phone" type="tel" data-check="phone" maxLength={20} defaultValue={settings.phone} dir="ltr" /></label>
-            <label>واتساپ<input name="whatsapp" type="tel" data-check="whatsapp" maxLength={20} defaultValue={settings.whatsapp} dir="ltr" /></label>
+            <label>تلگرام<input name="telegram" data-check="telegram" maxLength={60} defaultValue={settings.telegram} dir="ltr" /></label>
           </div>
         </section>
         <section>

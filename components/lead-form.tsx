@@ -4,9 +4,9 @@ import { startTransition, useActionState, type ReactNode } from 'react';
 import { useFormCheck } from './form-check';
 import { submitLead, type LeadState } from '@/lib/lead-action';
 
-type Props = { phone: string; whatsapp: string; askShop?: boolean; submitLabel?: string; children?: ReactNode };
+type Props = { phone: string; telegram: string; askShop?: boolean; submitLabel?: string; children?: ReactNode };
 
-export function LeadForm({ phone, whatsapp, askShop, submitLabel = 'درخواست مشاوره رایگان', children }: Props) {
+export function LeadForm({ phone, telegram, askShop, submitLabel = 'درخواست مشاوره رایگان', children }: Props) {
   const [state, send, pending] = useActionState<LeadState, FormData>(submitLead, {});
   const check = useFormCheck(state, true);
 
@@ -14,7 +14,7 @@ export function LeadForm({ phone, whatsapp, askShop, submitLabel = 'درخواس
     return (
       <div className="consultation-form" role="status">
         <p className="form-done">درخواستتان رسید. به‌زودی با شما تماس می‌گیریم.</p>
-        {whatsapp && <a className="button button-ghost" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">عجله دارید؟ در واتساپ پیام بدهید</a>}
+        {telegram && <a className="button button-ghost" href={`https://t.me/${telegram}`} target="_blank" rel="noreferrer">عجله دارید؟ در تلگرام پیام بدهید</a>}
       </div>
     );
   }
@@ -44,6 +44,7 @@ export function LeadForm({ phone, whatsapp, askShop, submitLabel = 'درخواس
           </b>
         </a>
       )}
+      {telegram && <a className="button button-ghost" href={`https://t.me/${telegram}`} target="_blank" rel="noreferrer">پیام در تلگرام</a>}
       {phone && <a className="text-link save-contact" href="/newvitrin.vcf">ذخیره شماره ما در مخاطبین</a>}
     </form>
   );

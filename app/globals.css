@@ -404,7 +404,7 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .consultation-form :is(input, textarea) { width: 100%; padding: .75rem 1rem; border: 1px solid #11183866; border-radius: .7rem; background: #fff; color: inherit; font: inherit; font-weight: 400; }
 .consultation-form textarea { resize: vertical; }
 .form-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
-.call-now { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .9rem; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; transition: border-color .2s; }
+.call-now { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly; gap: .5rem 1rem; padding: .8rem 1rem; text-align: center; border: 1px solid var(--line); border-radius: .9rem; background: #fff; color: var(--ink); font-weight: 700; text-decoration: none; transition: border-color .2s; }
 .call-now:hover { border-color: var(--ink); }
 .call-now b { display: flex; align-items: center; gap: .6rem; font-size: 1.1rem; }
 .call-now svg { box-sizing: content-box; padding: .65rem; border-radius: 50%; background: var(--ink); color: #fff; }

@@ -11,8 +11,8 @@ export const brand = {
 
 export type Settings = {
   phone: string;
-  /** با کد کشور و بدون صفر: 98912… */
-  whatsapp: string;
+  /** نام کاربری، بدون @ */
+  telegram: string;
   heroTitleA: string;
   heroTitleB: string;
   heroLead: string;
@@ -28,7 +28,7 @@ export type Settings = {
 /** تا وقتی در /admin/texts ذخیره نشده، همین‌ها نمایش داده می‌شوند. */
 export const defaultSettings: Settings = {
   phone: '09125156211',
-  whatsapp: '989125156211',
+  telegram: 'farshad_rezapour',
   heroTitleA: 'ویترین مغازه‌تان،',
   heroTitleB: 'به وسعت ایران',
   heroLead: 'تخصص ما طراحی سایت فروشگاهی است. هرچه می‌فروشید، سایتی می‌سازیم که بفروشد. اگر سایت به کارتان نیاید، همان اول می‌گوییم.',

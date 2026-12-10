@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CardPage() {
-  const { phone, whatsapp, heroTitleA, heroTitleB } = await getSettings();
+  const { phone, telegram, heroTitleA, heroTitleB } = await getSettings();
   return (
     <main id="main" className="shell page card-page">
       <svg viewBox="1 3 30 27" width="72" aria-hidden="true">
@@ -24,7 +24,7 @@ export default async function CardPage() {
       <div className="card-actions">
         {phone && <a className="button" href="/newvitrin.vcf">ذخیره در مخاطبین</a>}
         {phone && <a className="button button-ghost" href={`tel:${phone}`}>تماس</a>}
-        {whatsapp && <a className="button button-ghost" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">پیام در واتساپ</a>}
+        {telegram && <a className="button button-ghost" href={`https://t.me/${telegram}`} target="_blank" rel="noreferrer">پیام در تلگرام</a>}
         <Link className="button button-ghost" href="/work">دیدن نمونه‌کارها</Link>
       </div>
       {phone && <p className="card-note">اگر ذخیره نشد، این صفحه را در Safari یا Chrome باز کنید.</p>}

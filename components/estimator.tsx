@@ -8,7 +8,7 @@ import { LeadForm } from './lead-form';
 const groupsOf = (features: Feature[]) =>
   [...new Set(features.map(feature => feature.group))].map(name => ({ name, items: features.filter(feature => feature.group === name) }));
 
-export function Estimator({ pricing, phone, whatsapp }: { pricing: Pricing; phone: string; whatsapp: string }) {
+export function Estimator({ pricing, phone, telegram }: { pricing: Pricing; phone: string; telegram: string }) {
   const [planId, setPlanId] = useState<PlanId>(pricing.plans[0]?.id ?? 'shop');
   const [selection, setSelection] = useState<Selection>({});
   const { plan, lines, total, hasUnpriced } = estimate(pricing, planId, selection);
@@ -104,7 +104,7 @@ export function Estimator({ pricing, phone, whatsapp }: { pricing: Pricing; phon
           </ul>
           <p className="receipt-total"><span>برآورد اولیه</span><output aria-live="polite">{totalText}</output></p>
           {hasUnpriced && <p className="receipt-note">به‌علاوه مواردی که قیمتشان در مشاوره روشن می‌شود.</p>}
-          <LeadForm phone={phone} whatsapp={whatsapp} submitLabel="فرستادن پیش‌فاکتور">
+          <LeadForm phone={phone} telegram={telegram} submitLabel="فرستادن پیش‌فاکتور">
             <input type="hidden" name="plan" value={planId} />
             <input type="hidden" name="selection" value={JSON.stringify(selection)} />
           </LeadForm>

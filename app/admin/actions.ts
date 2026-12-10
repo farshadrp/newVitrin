@@ -7,7 +7,7 @@ import type { PlanId, Pricing } from '@/content/pricing';
 import type { FaqItem, Settings } from '@/content/site';
 import { adminConfigured, endSession, passwordMatches, requireAdmin, startSession, tooMany } from '@/lib/auth';
 import * as db from '@/lib/db';
-import { checks, cleanPhone, toSlug, toWhatsapp } from '@/lib/validate';
+import { checks, cleanPhone, toSlug, toTelegram } from '@/lib/validate';
 
 export type FormState = { ok?: string; error?: string; field?: string };
 
@@ -111,15 +111,15 @@ export async function removeLead(form: FormData) {
 export async function saveTexts(_previous: FormState, form: FormData): Promise<FormState> {
   await requireAdmin();
   const phone = cleanPhone(text(form, 'phone', 20));
-  const whatsapp = toWhatsapp(text(form, 'whatsapp', 20));
+  const telegram = toTelegram(text(form, 'telegram', 60));
   const badPhone = checks.phone(phone);
   if (badPhone) return { field: 'phone', error: badPhone };
-  const badWhatsapp = checks.whatsapp(whatsapp);
-  if (badWhatsapp) return { field: 'whatsapp', error: badWhatsapp };
+  const badTelegram = checks.telegram(telegram);
+  if (badTelegram) return { field: 'telegram', error: badTelegram };
   const heroTitleA = text(form, 'heroTitleA', 80);
   if (!heroTitleA) return { field: 'heroTitleA', error: 'تیتر صفحه اول خالی است.' };
   const settings: Settings = {
-    phone, whatsapp, heroTitleA,
+    phone, telegram, heroTitleA,
     heroTitleB: text(form, 'heroTitleB', 80), heroLead: text(form, 'heroLead', 300), heroNote: text(form, 'heroNote', 40),
     mapNote: text(form, 'mapNote', 60), mapTitle: text(form, 'mapTitle', 120), mapLead: text(form, 'mapLead', 300),
     aboutTitle: text(form, 'aboutTitle', 120), aboutText: text(form, 'aboutText', 800),

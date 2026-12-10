@@ -4,7 +4,7 @@ import { footer } from '@/content/footer';
 import { getProjects, getSettings } from '@/lib/db';
 
 export async function Footer() {
-  const [{ phone, whatsapp }, projects] = await Promise.all([getSettings(), getProjects()]);
+  const [{ phone, telegram }, projects] = await Promise.all([getSettings(), getProjects()]);
 
   return (
     <footer className="site-footer">
@@ -13,10 +13,10 @@ export async function Footer() {
           <div className="footer-brand">
             <Link href="/">{brand.name}</Link>
             <p>{footer.tagline}</p>
-            {(phone || whatsapp) && (
+            {(phone || telegram) && (
               <p className="footer-contact">
                 {phone && <a href={`tel:${phone}`} dir="ltr">{phone}</a>}
-                {whatsapp && <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">پیام در واتساپ</a>}
+                {telegram && <a href={`https://t.me/${telegram}`} target="_blank" rel="noreferrer">پیام در تلگرام</a>}
               </p>
             )}
           </div>

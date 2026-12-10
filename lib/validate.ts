@@ -9,11 +9,8 @@ export const cleanPhone = (value: string) => latinDigits(value).replace(/[\s()./
 /** 0912…، 912…، 98912…، 0098912… و +98912… همه می‌شوند 0912… */
 export const toMobile = (value: string) => cleanPhone(value).replace(/^(\+98|0098|98)?0?(?=9\d{9}$)/, '0');
 
-/** شماره wa.me: بدون + و صفر اول */
-export const toWhatsapp = (value: string) => {
-  const mobile = toMobile(value);
-  return /^09\d{9}$/.test(mobile) ? `98${mobile.slice(1)}` : mobile.replace(/^(\+|00)/, '');
-};
+/** نام کاربری تلگرام: @name و t.me/name همه می‌شوند name */
+export const toTelegram = (value: string) => value.trim().replace(/^(https?:\/\/)?t\.me\/|^@/i, '');
 
 export const toSlug = (value: string) => value.trim().toLowerCase();
 
@@ -27,7 +24,7 @@ export const checks = {
   },
   shop: (value: string) => (!value ? 'بنویسید چه می‌فروشید.' : letters(value) < 2 ? 'کمی بیشتر توضیح بدهید چه می‌فروشید.' : ''),
   phone: (value: string) => (!value || /^(0\d{10}|\d{4,8}|\+\d{8,15})$/.test(cleanPhone(value)) ? '' : 'شماره تلفن درست نیست. با کد شهر یا با ۰۹ بنویسید.'),
-  whatsapp: (value: string) => (!value || /^[1-9]\d{9,14}$/.test(toWhatsapp(value)) ? '' : 'شماره واتساپ درست نیست. مثل ۰۹۱۲۳۴۵۶۷۸۹ بنویسید.'),
+  telegram: (value: string) => (!value || /^[a-z]\w{4,31}$/i.test(toTelegram(value)) ? '' : 'نام کاربری تلگرام درست نیست. مثل @newvitrin بنویسید.'),
   slug: (value: string) => {
     if (!value) return 'نشانی صفحه را بنویسید.';
     return /^[a-z0-9]+(-[a-z0-9]+)*$/.test(toSlug(value)) ? '' : 'نشانی صفحه فقط حروف انگلیسی، عدد و خط تیره باشد. مثل sarkhani-watch.';
