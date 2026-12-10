@@ -1,7 +1,7 @@
 ﻿'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { brand } from '../content/site';
 
@@ -12,6 +12,8 @@ const links = [
   { label: 'تعرفه', href: '/pricing' },
   { label: 'سؤالات', href: '/#faq' },
 ];
+
+const products = [{ label: 'پرسمی', text: 'پرسشنامه آنلاین فارسی', href: 'https://porsme.ir/' }];
 
 export function Header() {
   const pathname = usePathname();
@@ -41,9 +43,29 @@ export function Header() {
           <span>{brand.name}</span>
         </Link>
         <nav id="main-nav" className="navigation" aria-label="منوی اصلی">
-          {links.map(link => (
-            <Link key={link.href} href={link.href} onClick={() => setOpen(false)}
-              aria-current={pathname === link.href ? 'page' : undefined}>{link.label}</Link>
+          {links.map((link, index) => (
+            <Fragment key={link.href}>
+              <Link href={link.href} onClick={() => setOpen(false)}
+                aria-current={pathname === link.href ? 'page' : undefined}>{link.label}</Link>
+              {index === 0 && (
+                <div className="nav-group">
+                  <button type="button" aria-haspopup="true">
+                    محصولات
+                    <svg viewBox="0 0 12 8" width="11" height="8" aria-hidden="true"><path d="m1.5 1.5 4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </button>
+                  <div className="nav-drop">
+                    <div className="nav-panel">
+                      {products.map(product => (
+                        <a key={product.href} href={product.href} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+                          <span><b>{product.label}</b><small>{product.text}</small></span>
+                          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M10.5 10.5l-9-9m0 7v-7h7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </Fragment>
           ))}
         </nav>
         <Link href="/#consultation" className="button button-light header-cta" onClick={() => setOpen(false)}>مشاوره رایگان</Link>
