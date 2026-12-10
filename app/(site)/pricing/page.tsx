@@ -1,13 +1,14 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Estimator } from '@/components/estimator';
 import { getPricing, getSettings } from '@/lib/db';
+import { pageMeta } from '@/lib/seo';
 import './pricing.css';
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  path: '/pricing',
   title: 'تعرفه طراحی سایت فروشگاهی',
   description: 'امکانات سایت فروشگاهی را انتخاب کنید و همان لحظه برآورد هزینه را ببینید.',
-};
+});
 
 export default async function PricingPage() {
   const [pricing, settings] = await Promise.all([getPricing(), getSettings()]);

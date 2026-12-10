@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { JsonLd } from '@/components/json-ld';
 import { Hand } from '@/components/hand';
 import { Channels } from '@/components/home/channels';
 import { ReasonCard } from '@/components/home/reason-card';
@@ -11,15 +12,22 @@ import { Trades } from '@/components/home/trades';
 import { LeadForm } from '@/components/lead-form';
 import { HandWriting } from '@/components/motion';
 import { EmptyVitrine, WorkCard } from '@/components/work-card';
-import { consultation, reasons, selling, talks } from '@/content/site';
+import { brand, consultation, reasons, selling, talks } from '@/content/site';
 import { getFaq, getProjects, getSettings } from '@/lib/db';
 import { media } from '@/lib/media';
+import { organization, orgId, pageMeta } from '@/lib/seo';
+
+export const metadata = pageMeta({ title: brand.title, description: brand.description, path: '/', home: true });
 
 export default async function Home() {
   const [settings, faq, projects] = await Promise.all([getSettings(), getFaq(), getProjects()]);
 
   return (
     <main id="main">
+      <JsonLd graph={[
+        organization(settings.phone),
+        { '@type': 'WebSite', '@id': `${brand.url}/#website`, url: brand.url, name: brand.name, alternateName: brand.latin, inLanguage: 'fa-IR', publisher: { '@id': orgId } },
+      ]} />
       <Scene settings={settings} />
       <section id="selling" className="shell section selling" aria-labelledby="selling-title">
         <div>
@@ -57,7 +65,7 @@ export default async function Home() {
           <div>
             <h2 id="about-title" className="hand hand-xl" data-write><Hand>{settings.aboutTitle}</Hand></h2>
             <p>{settings.aboutText}</p>
-            <div className="actions"><a className="button" href="#consultation">بگید کجای کار گیره</a></div>
+            <div className="actions"><a className="button" href="#consultation">بگید کجای کار گیره</a><Link className="button button-ghost" href="/about">بیشتر درباره ما</Link></div>
           </div>
           <dl className="talks">
             {talks.map(talk => (
@@ -71,7 +79,7 @@ export default async function Home() {
         <div className="shell">
           {settings.experience.length > 0 && (
             <dl className="experience">
-              {settings.experience.map(item => <div key={item.name}><dt>{item.name}</dt><dd>{item.text}</dd></div>)}
+              {settings.experience.map(item => <div key={item.name}><dt>{item.name}</dt>{item.text && <dd>{item.text}</dd>}</div>)}
             </dl>
           )}
         </div>

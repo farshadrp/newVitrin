@@ -10,6 +10,7 @@ const links = [
   { label: 'فروش در کانال‌ها', href: '/#channels' },
   { label: 'مالکیت سایت', href: '/#handover' },
   { label: 'تعرفه', href: '/pricing' },
+  { label: 'درباره ما', href: '/about' },
   { label: 'سؤالات', href: '/#faq' },
 ];
 
