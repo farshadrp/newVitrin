@@ -51,9 +51,9 @@ function reveal(field: Field) {
   field.focus();
 }
 
-/** ولیدیشن فرم: موقع فرستادن همه فیلدها، بعد از ترک هر فیلد همان یکی، و تا خطا هست با هر تغییر.
+/** ولیدیشن فرم: موقع فرستادن همه فیلدها، بعد از ترک هر فیلد همان یکی، و تا خطا هست با هر تغییر. با live از همان اولین حرف.
  *  خطای سرور هم اگر field داشته باشد زیر همان فیلد می‌نشیند. */
-export function useFormCheck(state: { error?: string; field?: string }) {
+export function useFormCheck(state: { error?: string; field?: string }, live = false) {
   const form = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -73,7 +73,7 @@ export function useFormCheck(state: { error?: string; field?: string }) {
       },
       onInput: (event: FormEvent<HTMLFormElement>) => {
         const field: unknown = event.target;
-        if (isField(field) && field.getAttribute('aria-invalid')) show(field, problem(field));
+        if (isField(field) && (live || field.getAttribute('aria-invalid'))) show(field, problem(field));
       },
     },
     passes: () => {

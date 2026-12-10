@@ -8,7 +8,7 @@ type Props = { phone: string; whatsapp: string; askShop?: boolean; submitLabel?:
 
 export function LeadForm({ phone, whatsapp, askShop, submitLabel = 'درخواست مشاوره رایگان', children }: Props) {
   const [state, send, pending] = useActionState<LeadState, FormData>(submitLead, {});
-  const check = useFormCheck(state);
+  const check = useFormCheck(state, true);
 
   if (state.ok) {
     return (
