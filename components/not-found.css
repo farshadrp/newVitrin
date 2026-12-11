@@ -1,0 +1,56 @@
+/* صفحه ۴۰۴؛ #nf-lamp چراغ ویترین است و #nf-poke زدن روی گربه */
+.nf { display: grid; align-items: center; min-height: 100svh; padding-block: clamp(6rem, 13svh, 8rem) 2.5rem; background: radial-gradient(45rem 34rem at 28% 60%, var(--night-2), var(--night)); color: #fff; overflow: clip; }
+.nf :focus-visible { outline-color: var(--light); }
+.nf-layout { display: grid; grid-template-columns: 1fr minmax(0, min(36rem, 78svh)); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.nf-copy h1 { font-size: var(--t-hero); line-height: 1.45; }
+.nf-copy h1 span { color: var(--light); }
+.nf-copy h1 small { display: block; margin-bottom: .3rem; font-size: 1.05rem; font-weight: 600; color: #c9cee8; }
+.nf-copy p { margin-top: .8rem; max-width: 32rem; font-size: 1.1rem; color: #e3e6f7; }
+
+.nf-shop { position: relative; }
+.nf-shop svg { display: block; width: 100%; height: auto; overflow: visible; }
+.nf-neon { font: 800 104px 'Vazirmatn Variable', Tahoma, sans-serif; fill: var(--light); filter: drop-shadow(0 0 14px #ffc83d99); }
+.nf-lit, .nf-dim { transition: opacity .35s; }
+
+/* ناحیه‌های لمسی روی نقاشی */
+.nf-hit { position: absolute; border-radius: 1.5rem; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nf-hit > * { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nf-hit:has(:focus-visible) { outline: 3px solid var(--pen); outline-offset: 2px; }
+.nf-hit-lamp { left: 14%; top: 38%; width: 18%; height: 22%; }
+.nf-hit-cat { left: 34%; top: 43%; width: 29%; height: 40%; }
+
+.nf-bubble { position: absolute; left: 58%; bottom: 59%; padding: .35rem 1rem; border-radius: 1.1rem; background: #fff; color: var(--ink); font-size: clamp(.82rem, 1.3vw, 1rem); font-weight: 700; white-space: nowrap; translate: -50%; box-shadow: 0 .5rem 1.4rem #05081a40; pointer-events: none; }
+.nf-bubble::after { content: ''; position: absolute; top: calc(100% - 1px); left: 38%; border: solid transparent; border-width: .7rem .5rem 0; border-top-color: #fff; }
+.nf-hint { position: absolute; inset: auto 8% 7.5% 38%; text-align: center; font-size: clamp(.8rem, 1.2vw, .95rem); color: #c9cee8; pointer-events: none; }
+.nf-confess, .nf-dark { display: none; }
+.nf:has(#nf-poke:checked) :is(.nf-deny, .nf-hint) { display: none; }
+.nf:has(#nf-poke:checked) .nf-confess { display: inline; }
+.nf:has(#nf-lamp:not(:checked)) .nf-lit { opacity: 0; }
+.nf:has(#nf-lamp:not(:checked)) .nf-dim { opacity: .12; }
+.nf:has(#nf-lamp:not(:checked)) .nf-eyes { filter: drop-shadow(0 0 9px var(--light)); }
+.nf:has(#nf-lamp:not(:checked)) :is(.nf-deny, .nf-confess) { display: none; }
+.nf:has(#nf-lamp:not(:checked)) .nf-dark { display: inline; }
+
+.nf-flicker { animation: nf-flicker 5s infinite; }
+.nf-eyes { transform-box: fill-box; transform-origin: center; animation: nf-blink 4.5s infinite; }
+.nf-pupils { animation: nf-look 6s ease-in-out infinite; }
+.nf-chew { animation: nf-chew .5s ease-in-out infinite alternate; }
+.nf-head { transform-origin: 0 -100px; transition: transform .4s; }
+.nf-cord { transform-origin: 146px 270px; animation: nf-swing 3s ease-in-out infinite alternate; }
+/* اعتراف که می‌کند، سرش را پایین می‌اندازد و دیگر نمی‌جود */
+.nf:has(#nf-poke:checked) .nf-head { transform: translateY(8px) rotate(-9deg); }
+.nf:has(#nf-poke:checked) .nf-chew { animation-play-state: paused; }
+@keyframes nf-flicker { 0%, 40%, 46%, 52%, 88%, 94%, 100% { opacity: 1; } 43%, 49%, 91% { opacity: .2; } }
+@keyframes nf-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
+/* از زیر چشم این‌ور و آن‌ور را نگاه می‌کند */
+@keyframes nf-look { 0%, 20%, 100% { transform: none; } 28%, 48% { transform: translateX(7px); } 58%, 82% { transform: translate(-7px, -2px); } }
+@keyframes nf-chew { to { transform: translateY(3px); } }
+@keyframes nf-swing { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+@media (max-width: 899px) {
+  .nf-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .nf-copy { text-align: center; }
+  .nf-copy p { margin-inline: auto; }
+  .nf-copy .actions { justify-content: center; }
+  .nf-shop { width: min(100%, 26rem); margin-inline: auto; }
+}
