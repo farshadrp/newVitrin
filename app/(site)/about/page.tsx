@@ -61,11 +61,13 @@ export default async function AboutPage() {
         <div className="shell">
           <h2 id="brands-title">{about.brands.title}</h2>
           <p>{about.brands.text}</p>
+          {/* فعلاً مخفی: سابقه همکاری با برندها
           {settings.experience.length > 0 && (
             <ul>
               {settings.experience.map(item => <li key={item.name}><b>{item.name}</b>{item.text && <span>{item.text}</span>}</li>)}
             </ul>
           )}
+          */}
         </div>
       </section>
 
