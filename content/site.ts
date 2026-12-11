@@ -69,7 +69,7 @@ export const about = {
   },
 };
 
-export const sampleNote = 'اعلان‌ها نمونه نمایشی هستند.';
+export const ordersTitle = 'خبرهای خوب از سایت';
 
 /** مختصات روی نقشه public/iran (components/home/iran-path.ts) */
 export const cities = [

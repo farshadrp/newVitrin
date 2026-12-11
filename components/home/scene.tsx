@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { cities, sampleNote, tehran, type Settings } from '@/content/site';
+import { cities, ordersTitle, tehran, type Settings } from '@/content/site';
 import { Hand } from '@/components/hand';
 import { media } from '@/lib/media';
 import { iranPath } from './iran-path';
@@ -69,7 +69,7 @@ export function Scene({ settings }: { settings: Settings }) {
         </div>
         <Phone className="scene-phone" light data-phone="">
           <div className="screen-night">
-            <p className="phone-note">{sampleNote}</p>
+            <p className="phone-note">{ordersTitle}</p>
             <ul className="orders" aria-label="نمونه اعلان سفارش">
               {orders.map(city => (
                 <li key={city.id} data-order={city.id}>
