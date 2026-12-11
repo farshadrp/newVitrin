@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Fragment } from 'react';
@@ -9,6 +10,7 @@ import { brand } from '@/content/site';
 import { storePath, stores, type Item } from '@/content/stores';
 import { getPricing, getProjects, getSettings } from '@/lib/db';
 import { million } from '@/lib/estimate';
+import { media } from '@/lib/media';
 import { breadcrumb, organization, orgId, pageMeta } from '@/lib/seo';
 import '../../guide/guide.css';
 import './store.css';
@@ -31,6 +33,7 @@ export default async function StorePage({ params }: Props) {
   const [settings, pricing, all] = await Promise.all([getSettings(), getPricing(), getProjects()]);
   const projects = store.projects.flatMap(item => all.find(project => project.slug === item) ?? []);
   const project = projects[0];
+  const photo = !project && store.photo && media(store.photo.media).image;
   const price = pricing.plans.find(plan => plan.id === 'shop')?.price;
   const path = storePath(store.slug);
   const url = `${brand.url}${path}`;
@@ -62,6 +65,11 @@ export default async function StorePage({ params }: Props) {
             <Link href={`/work/${project.slug}`} tabIndex={-1} aria-hidden="true"><Laptop project={project} priority /></Link>
             <figcaption>نمونه‌کار: {projects.map((item, index) => <Fragment key={item.slug}>{index > 0 && ' و '}<Link className="text-link" href={`/work/${item.slug}`}>{item.name}</Link>{item.status === 'building' && ' (در حال راه‌اندازی)'}</Fragment>)}</figcaption>
           </figure>
+        )}
+        {photo && (
+          <div className="store-photo">
+            <Image src={photo} alt={store.photo!.alt} fill sizes="(max-width: 899px) 92vw, 50vw" fetchPriority="high" loading="eager" />
+          </div>
         )}
       </section>
 

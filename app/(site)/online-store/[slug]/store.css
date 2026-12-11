@@ -2,6 +2,8 @@
 .page.store-hero h1 { font-size: var(--t-hero); }
 .store-hero figure { margin: 0; min-width: 0; }
 .store-hero figcaption { margin-top: 1rem; text-align: center; color: var(--muted); }
+.store-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 1.6rem; overflow: hidden; background: var(--night); }
+.store-photo img { object-fit: cover; object-position: 50% 6%; }
 .store-hero .actions { margin-top: 1.4rem; }
 .store-features { padding-block: clamp(3.5rem, 6vw, 5.5rem); background: var(--paper-2); }
 .store-features > .shell, .store-start { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 6vw, 6rem); align-items: start; }
