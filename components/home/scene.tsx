@@ -1,5 +1,5 @@
-import Image from 'next/image';
-import { cities, ordersTitle, tehran, type Settings } from '@/content/site';
+import { getImageProps } from 'next/image';
+import { brand, cities, ordersTitle, tehran, type Settings } from '@/content/site';
 import { Hand } from '@/components/hand';
 import { media } from '@/lib/media';
 import { iranPath } from './iran-path';
@@ -19,22 +19,26 @@ function arc({ x, y }: { x: number; y: number }) {
 export function Scene({ settings }: { settings: Settings }) {
   const wide = media('hero-wide-variety').image;
   const mobile = media('hero-mobile-variety').image ?? wide;
+  // بزرگ‌ترین تصویر صفحه است: فوری بارگذاری می‌شود و هر دستگاه فقط عکس خودش را می‌گیرد
+  const photo = { alt: '', fill: true, sizes: '100vw', loading: 'eager', fetchPriority: 'high' } as const;
+  const wideProps = wide && getImageProps({ ...photo, src: wide }).props;
+  const mobileProps = mobile && getImageProps({ ...photo, src: mobile }).props;
 
   return (
     <SceneMotion>
       <div className="scene-hero">
         <div className="scene-frame" data-frame aria-hidden="true">
-          {wide ? (
-            <>
-              <Image className="only-wide" src={wide} alt="" fill sizes="100vw" fetchPriority="high" />
-              <Image className="only-mobile" src={mobile ?? wide} alt="" fill sizes="100vw" fetchPriority="high" />
-            </>
+          {wideProps && mobileProps ? (
+            <picture>
+              <source media="(min-width: 900px)" srcSet={wideProps.srcSet} sizes="100vw" />
+              <img {...mobileProps} alt="" className="scene-photo" />
+            </picture>
           ) : (
             <><div className="street" /><ShopArt /></>
           )}
         </div>
         <div className="scene-copy" data-hero-copy>
-          <h1>{settings.heroTitleA} <span>{settings.heroTitleB}</span></h1>
+          <h1><small>{brand.service}</small> {settings.heroTitleA} <span>{settings.heroTitleB}</span></h1>
           <p>{settings.heroLead}</p>
           <div className="actions">
             <a className="button" href="#consultation">مشاوره رایگان</a>

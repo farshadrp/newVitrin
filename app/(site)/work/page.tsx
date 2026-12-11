@@ -1,15 +1,19 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Hand } from '@/components/hand';
+import { JsonLd } from '@/components/json-ld';
 import { Laptop } from '@/components/laptop';
 import { WorkCard } from '@/components/work-card';
+import { brand } from '@/content/site';
 import { getProjects } from '@/lib/db';
+import { breadcrumb, pageMeta } from '@/lib/seo';
 import { withUtm } from '@/lib/utm';
 
-export const metadata: Metadata = {
-  title: 'نمونه‌کارها',
-  description: 'نمونه سایت‌های فروشگاهی طراحی‌شده در نیوویترین، به تفکیک صنف.',
-};
+// صفحه‌های فیلتر صنف (?guild=) همین آدرس اصلی را دارند
+export const metadata = pageMeta({
+  path: '/work',
+  title: 'نمونه‌کار طراحی سایت فروشگاهی',
+  description: 'نمونه سایت‌های فروشگاهی که نیوویترین ساخته، به تفکیک صنف. برای هر فروشگاه ببینید مشکل چه بود و چه ساختیم.',
+});
 
 /** چند نمونه‌کار اول (به ترتیب پنل) بزرگ نمایش داده می‌شوند؛ بقیه در فهرست پایین می‌آیند. */
 const featuredCount = 3;
@@ -22,9 +26,13 @@ export default async function WorkPage({ searchParams }: { searchParams: Promise
 
   return (
     <main id="main" className="page">
+      <JsonLd graph={[
+        breadcrumb({ name: 'نمونه‌کارها', path: '/work' }),
+        { '@type': 'ItemList', itemListElement: projects.map((project, index) => ({ '@type': 'ListItem', position: index + 1, name: project.name, url: `${brand.url}/work/${encodeURIComponent(project.slug)}` })) },
+      ]} />
       <div className="shell">
-        <h1>ویترین‌هایی که چیده‌ایم</h1>
-        <p className="lead">روی هر کدام بزنید تا ببینید مشکل فروشگاه چه بود و چه ساختیم.</p>
+        <h1>نمونه‌کارهای طراحی سایت فروشگاهی</h1>
+        <p className="lead">ویترین‌هایی که چیده‌ایم. روی هر کدام بزنید تا ببینید مشکل فروشگاه چه بود و چه ساختیم.</p>
 
         <div className="features">
           {projects.slice(0, featuredCount).map((project, index) => (

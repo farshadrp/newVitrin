@@ -17,7 +17,7 @@ function Sketch({ id }: { id: (typeof orderDay)[number]['id'] }) {
 export function OrderDay() {
   return (
     <section className="shell section order-day" aria-labelledby="order-day-title">
-      <h2 id="order-day-title">سایت وقت مغازه را نمی‌گیرد</h2>
+      <h2 id="order-day-title">سفارش‌های سایت وقت مغازه را نمی‌گیرد</h2>
       <p className="lead">از هر ۴ کار یک سفارش، <strong>فقط یکی با شماست:</strong> بستن و فرستادن بسته. بقیه روز به مشتری حضوری می‌رسید.</p>
       <ol>
         {orderDay.map(step => (

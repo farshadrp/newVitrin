@@ -93,15 +93,15 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
   .scene-hero .scene-copy { width: min(100% - 2rem, 84rem); }
   .scene-hero .scene-hand { inset-inline-start: max(1rem, calc(50% - 72svh)); font-size: 3.4svh; }
   .scene-frame::before { content: ""; position: absolute; z-index: 1; inset: 86% 0 0; background: linear-gradient(transparent, var(--night)); }
-  .scene-frame .only-wide { inset: auto !important; bottom: -12svh !important; left: 50% !important; width: 147svh !important; height: 98svh !important; max-width: none; translate: -50%; mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent 6%, #000 34%); mask-composite: intersect; }
+  .scene-frame .scene-photo { inset: auto !important; bottom: -12svh !important; left: 50% !important; width: 147svh !important; height: 98svh !important; max-width: none; translate: -50%; mask: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent), linear-gradient(transparent 6%, #000 34%); mask-composite: intersect; }
 }
 .scene-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0a1030d9, #0a103000 48%); }
-.only-mobile { display: none; }
 .street { position: absolute; inset: 0; background: radial-gradient(60rem 30rem at 50% 84%, #ffc83d3d, transparent 70%), linear-gradient(#0a1030 0 45%, #18225a 88%, #060a20 88%, #1d1c2c 100%); }
 .shop-art { position: absolute; z-index: 1; bottom: 8.5%; left: 50%; width: min(38rem, 88vw, 53svh); transform: translateX(-50%); filter: drop-shadow(0 0 3.5rem #ffc83d55); }
 .scene-copy { position: relative; z-index: 2; width: min(100% - 2.5rem, 60rem); text-align: center; }
 .scene-copy h1 { font-size: var(--t-hero); line-height: 1.45; }
 .scene-copy h1 span { color: var(--light); }
+.scene-copy h1 small { display: block; margin-bottom: .2rem; font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 600; color: #e3e6f7; }
 @media (max-width: 899px) { .scene-copy h1 span { display: block; } }
 .scene-copy p { margin: .9rem auto 0; max-width: 46rem; font-size: clamp(1rem, 1.4vw, 1.15rem); color: #e3e6f7; }
 .scene-copy .actions { justify-content: center; margin-top: 1.3rem; }
@@ -296,6 +296,7 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .trade-picker button:hover { border-color: var(--ink); }
 .trade-picker [aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .trade-panel { margin-top: 1.4rem; min-height: 9rem; }
+.trade-panel h3 { margin-bottom: .7rem; }
 .trade-panel dl { display: grid; gap: 1rem; }
 .trade-panel dl > div { display: grid; grid-template-columns: 2fr 3fr; animation: trade-in .35s both; }
 .trade-panel dl > div + div { animation-delay: .08s; }
@@ -388,6 +389,7 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .faq-section { padding-bottom: clamp(3.5rem, 6vw, 5.5rem); }
 .faq-box { max-width: 56rem; margin-inline: auto; padding: clamp(1.4rem, 4vw, 3rem); border-radius: 1.6rem; background: var(--paper-2); }
 .faq-box h2 { margin-bottom: 1.4rem; text-align: center; }
+.faq-more { margin-top: 1.4rem; text-align: center; }
 .faq { display: grid; gap: .7rem; interpolate-size: allow-keywords; }
 .faq details { border: 2px solid transparent; border-radius: 1rem; background: #fff; transition: border-color .25s; }
 .faq details[open] { border-color: var(--light); }
@@ -557,8 +559,6 @@ small { color: var(--muted); }
   .menu-product svg { flex: none; color: var(--light); }
   .menu-contact { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .7rem; }
   .menu-contact .button { padding-inline: .5rem; border-color: #ffffff40; }
-  .only-wide { display: none; }
-  .only-mobile { display: block; }
   /* انعکاس زرد خیابان دست‌خط را گم می‌کرد؛ پایین عکس تیره و خط سفید و بزرگ‌تر می‌شود */
   .scene-frame::before { content: ''; position: absolute; z-index: 1; inset: auto 0 0; height: 11rem; background: linear-gradient(transparent, #06050ab8 50%, #06050acc); }
   .scene-hand { bottom: 1rem; inset-inline: 0; text-align: center; color: #fff; }

@@ -72,9 +72,9 @@ function Guilds() {
 /** راهنمای بلند سایت فروشگاهی با فهرست کنار صفحه */
 export function Guide({ pricing }: { pricing: Pricing }) {
   return (
-    <section className="shell section guide" aria-labelledby="guide-title">
+    <section className="shell page guide" aria-labelledby="guide-title">
       <header>
-        <h2 id="guide-title">{guideTitle}</h2>
+        <h1 id="guide-title">{guideTitle}</h1>
         <p>{guideLead}</p>
       </header>
       <nav className="guide-nav" aria-label="فهرست راهنما">

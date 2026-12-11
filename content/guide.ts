@@ -1,8 +1,9 @@
-/** راهنمای کامل سایت فروشگاهی در /about. قیمت‌ها و فهرست امکانات از تعرفه پنل می‌آید، نه از اینجا. */
+/** راهنمای کامل سایت فروشگاهی در /guide. قیمت‌ها و فهرست امکانات از تعرفه پنل می‌آید، نه از اینجا. */
 
 export type GuideSection = { id: string; nav: string; title: string; text: string[]; list?: { title: string; text: string }[]; after?: string };
 
-export const guideTitle = 'هرچه باید درباره طراحی سایت فروشگاهی بدانید';
+export const guideTitle = 'راهنمای طراحی سایت فروشگاهی';
+export const guideDescription = 'پیش از سفارش سایت فروشگاهی بخوانید: هزینه، امکانات، مراحل راه‌اندازی، اینماد و درگاه پرداخت، سئو و مقایسه وردپرس با سایت اختصاصی.';
 export const guideLead = 'سؤال‌هایی که پیش از سفارش سایت می‌پرسند، از قیمت و امکانات تا اینماد، درگاه پرداخت و سئو. هر کدام را لازم دارید بخوانید.';
 
 export const guide: GuideSection[] = [

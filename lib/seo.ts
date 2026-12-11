@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import type { Pricing } from '@/content/pricing';
 import { brand } from '@/content/site';
 
 const ogImage = { url: '/og.jpg', width: 1200, height: 630, alt: 'ویترین روشن یک مغازه در شب' };
@@ -24,8 +25,26 @@ export const organization = (phone: string) => ({
   alternateName: brand.latin,
   url: brand.url,
   description: brand.description,
+  logo: `${brand.url}/logo.png`,
   image: `${brand.url}${ogImage.url}`,
   areaServed: { '@type': 'Country', name: 'ایران' },
   knowsAbout: ['طراحی سایت فروشگاهی', 'فروش اینترنتی'],
   ...(phone && { contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: phone.replace(/^0/, '+98'), areaServed: 'IR', availableLanguage: 'fa' } }),
 });
+
+/** مسیر صفحه از خانه، برای نتیجه جست‌وجو */
+export const breadcrumb = (...trail: { name: string; path: string }[]) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: 'خانه', path: '' }, ...trail].map(({ name, path }, index) => ({ '@type': 'ListItem', position: index + 1, name, item: `${brand.url}${path}` })),
+});
+
+/** خدمت اصلی با قیمت پایه تعرفه */
+export function shopService(pricing: Pricing) {
+  const price = pricing.plans.find(plan => plan.id === 'shop')?.price;
+  return {
+    '@type': 'Service', '@id': `${brand.url}/#service`, name: brand.service, serviceType: brand.service, description: brand.description,
+    provider: { '@id': orgId }, areaServed: { '@type': 'Country', name: 'ایران' },
+    // واحد استاندارد پول ایران ریال است؛ قیمت پنل به میلیون تومان
+    ...(price && { offers: { '@type': 'Offer', url: `${brand.url}/pricing`, priceSpecification: { '@type': 'PriceSpecification', minPrice: price * 10_000_000, priceCurrency: 'IRR' } } }),
+  };
+}

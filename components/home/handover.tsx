@@ -10,7 +10,7 @@ export function Handover() {
     <section id="handover" className="handover" aria-labelledby="handover-title">
       <div className="shell">
         <p className="hand hand-xl" data-write><Hand>کلیدش دست خودتونه</Hand></p>
-        <h2 id="handover-title">همه چیز سایت به نام خودتان است</h2>
+        <h2 id="handover-title">مالکیت سایت فروشگاهی با خودتان است</h2>
         <p className="handover-lead">{lead}</p>
 
         <div className="handover-grid">

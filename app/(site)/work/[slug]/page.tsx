@@ -1,16 +1,21 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { JsonLd } from '@/components/json-ld';
 import { ProjectPreview } from '@/components/project-preview';
+import { brand } from '@/content/site';
 import { getProject, getProjects } from '@/lib/db';
+import { breadcrumb, orgId, pageMeta } from '@/lib/seo';
 import { withUtm } from '@/lib/utm';
+
+const pathOf = (slug: string) => `/work/${encodeURIComponent(slug)}`;
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProject((await params).slug);
   if (!project) return {};
-  return { title: project.name, description: project.summary, openGraph: project.cover ? { images: [project.cover] } : undefined };
+  return pageMeta({ title: `طراحی سایت ${project.name}`, description: project.summary, path: pathOf(project.slug), image: project.cover || undefined });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -21,9 +26,18 @@ export default async function ProjectPage({ params }: Props) {
   const previous = projects[index - 1];
   const next = projects[index + 1];
   const { name, cover, mobileCover, color } = project;
+  const path = pathOf(project.slug);
 
   return (
     <main id="main" className="shell page project">
+      <JsonLd graph={[
+        breadcrumb({ name: 'نمونه‌کارها', path: '/work' }, { name, path }),
+        {
+          '@type': 'CreativeWork', '@id': `${brand.url}${path}`, url: `${brand.url}${path}`, name: `طراحی سایت ${name}`, description: project.summary, inLanguage: 'fa-IR',
+          creator: { '@type': 'Organization', '@id': orgId, name: brand.name, url: brand.url },
+          ...(cover && { image: `${brand.url}${cover}` }),
+        },
+      ]} />
       <nav className="project-nav" aria-label="بین نمونه‌کارها">
         <Link href="/work">همه نمونه‌کارها</Link>
         <span>
@@ -31,7 +45,7 @@ export default async function ProjectPage({ params }: Props) {
           {next && <Link href={`/work/${next.slug}`} aria-label={`نمونه‌کار بعدی: ${next.name}`}>بعدی</Link>}
         </span>
       </nav>
-      <h1>{project.name}</h1>
+      <h1>طراحی سایت {project.name}</h1>
       <p className="lead">{project.summary}</p>
 
       <ProjectPreview key={project.slug} project={{ name, cover, mobileCover, color }} />
