@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { channels, type ChannelId } from '@/content/site';
@@ -85,6 +85,15 @@ function Screen({ id, story, photo }: { id: ChannelId } & Photos) {
   }
 }
 
+const icons: Record<ChannelId, ReactNode> = {
+  google: <><circle cx="11" cy="11" r="6.5" /><path d="M20 20l-4.2-4.2" /></>,
+  instagram: <><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.6" /><path d="M16.5 7.5h.01" /></>,
+  sms: <><path d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v9a1.5 1.5 0 0 1-1.5 1.5H11l-4.5 3.5V17h-1A1.5 1.5 0 0 1 4 15.5v-9A1.5 1.5 0 0 1 5.5 5z" /><path d="M8.5 9.5h7M11 13h4.5" /></>,
+  push: <><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5L19 18H5z" /><path d="M10.3 20.5h3.4" /></>,
+  torob: <><path d="M4 12.2V5.5A1.5 1.5 0 0 1 5.5 4h6.7L20 11.8a1.4 1.4 0 0 1 0 2L13.8 20a1.4 1.4 0 0 1-2 0z" /><path d="M8.3 8.3h.01" /></>,
+  installment: <><rect x="4" y="5.5" width="16" height="14.5" rx="2" /><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4M9 15.3l2 2 4-4" /></>,
+};
+
 const darkScreens: ChannelId[] = ['instagram', 'push'];
 
 export function Channels(photos: Photos) {
@@ -147,6 +156,9 @@ export function Channels(photos: Photos) {
             {channels.map((channel, index) => (
               <li key={channel.id} data-active={index === active || undefined}>
                 <button type="button" aria-expanded={index === active} onClick={() => choose(index)}>
+                  <span className="channel-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">{icons[channel.id]}</svg>
+                  </span>
                   {channel.title}{channel.enamad && <span className="tag">بعد از اینماد</span>}
                 </button>
                 <div className="channel-text" inert={index !== active}>
