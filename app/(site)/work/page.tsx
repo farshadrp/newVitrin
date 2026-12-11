@@ -11,6 +11,7 @@ import { withUtm } from '@/lib/utm';
 // صفحه‌های فیلتر صنف (?guild=) همین آدرس اصلی را دارند
 export const metadata = pageMeta({
   path: '/work',
+  image: '/og/work.jpg',
   title: 'نمونه‌کار طراحی سایت فروشگاهی',
   description: 'نمونه سایت‌های فروشگاهی که نیوویترین ساخته، به تفکیک صنف. برای هر فروشگاه ببینید مشکل چه بود و چه ساختیم.',
 });

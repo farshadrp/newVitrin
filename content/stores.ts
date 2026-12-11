@@ -1,4 +1,4 @@
-/** صفحه هر صنف در /online-store/[slug]. فقط چیزی نوشته شود که واقعاً ساخته شده؛ بقیه در extras می‌آید. */
+/** صفحه هر صنف در /online-store/[slug]. برای صنف تازه، تصویر اشتراک‌گذاری هم با scripts/og-images.mjs بسازید. فقط چیزی نوشته شود که واقعاً ساخته شده؛ بقیه در extras می‌آید. */
 export type Item = { title: string; text: string };
 export type Store = {
   slug: string;

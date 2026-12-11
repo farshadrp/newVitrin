@@ -16,7 +16,9 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProject((await params).slug);
   if (!project) return {};
-  return pageMeta({ title: `طراحی سایت ${project.name}`, description: project.summary, path: pathOf(project.slug), image: project.cover || undefined });
+  // v با عوض شدن عکس‌ها عوض می‌شود تا عکس قدیمی در پیام‌رسان‌ها نماند
+  const image = project.cover ? `/og${pathOf(project.slug)}?v=${[project.cover, project.mobileCover].map(item => item.split('/').pop()!.slice(0, 8)).join('-')}` : undefined;
+  return pageMeta({ title: `طراحی سایت ${project.name}`, description: project.summary, path: pathOf(project.slug), image });
 }
 
 export default async function ProjectPage({ params }: Props) {

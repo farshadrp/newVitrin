@@ -11,7 +11,7 @@ import './guide.css';
 const path = '/guide';
 const url = `${brand.url}${path}`;
 
-export const metadata = pageMeta({ title: `${guideTitle}، از قیمت تا سئو`, description: guideDescription, path });
+export const metadata = pageMeta({ title: `${guideTitle}، از قیمت تا سئو`, description: guideDescription, path, image: '/og/guide.jpg' });
 
 export default async function GuidePage() {
   const [settings, pricing] = await Promise.all([getSettings(), getPricing()]);

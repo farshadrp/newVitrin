@@ -2,16 +2,17 @@ import type { Metadata } from 'next';
 import type { Pricing } from '@/content/pricing';
 import { brand } from '@/content/site';
 
-const ogImage = { url: '/og.jpg', width: 1200, height: 630, alt: 'ویترین روشن یک مغازه در شب' };
+const defaultImage = '/og/home.jpg';
 
-/** عنوان، توضیح، آدرس اصلی و تصویر اشتراک‌گذاری یک صفحه. home یعنی نام برند دوباره به عنوان اضافه نشود. */
-export function pageMeta({ title, description, path, image, home }: { title: string; description: string; path: string; image?: string; home?: boolean }): Metadata {
+/** عنوان، توضیح، آدرس اصلی و تصویر اشتراک‌گذاری یک صفحه. تصویر 1200×630 است و از scripts/og-images.mjs می‌آید. home یعنی نام برند دوباره به عنوان اضافه نشود. */
+export function pageMeta({ title, description, path, image = defaultImage, home }: { title: string; description: string; path: string; image?: string; home?: boolean }): Metadata {
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
   return {
     title: home ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: 'website', locale: 'fa_IR', siteName: brand.name, title, description, url: path, images: [image || ogImage] },
-    twitter: { card: 'summary_large_image', title, description, images: [image || ogImage.url] },
+    openGraph: { type: 'website', locale: 'fa_IR', siteName: brand.name, title, description, url: path, images },
+    twitter: { card: 'summary_large_image', title, description, images },
   };
 }
 
@@ -26,7 +27,7 @@ export const organization = (phone: string) => ({
   url: brand.url,
   description: brand.description,
   logo: `${brand.url}/logo.png`,
-  image: `${brand.url}${ogImage.url}`,
+  image: `${brand.url}${defaultImage}`,
   areaServed: { '@type': 'Country', name: 'ایران' },
   knowsAbout: ['طراحی سایت فروشگاهی', 'فروش اینترنتی'],
   ...(phone && { contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: phone.replace(/^0/, '+98'), areaServed: 'IR', availableLanguage: 'fa' } }),

@@ -18,7 +18,7 @@ const find = (slug: string) => stores.find(store => store.slug === slug);
 
 export async function generateMetadata({ params }: Props) {
   const store = find((await params).slug);
-  return store ? pageMeta({ title: store.metaTitle, description: store.description, path: storePath(store.slug) }) : {};
+  return store ? pageMeta({ title: store.metaTitle, description: store.description, path: storePath(store.slug), image: `/og/${store.slug}.jpg` }) : {};
 }
 
 const List = ({ items }: { items: Item[] }) => (

@@ -9,7 +9,7 @@ import { media } from '@/lib/media';
 import { breadcrumb, organization, orgId, pageMeta } from '@/lib/seo';
 import './about.css';
 
-export const metadata = pageMeta({ title: about.metaTitle, description: about.metaDescription, path: '/about' });
+export const metadata = pageMeta({ title: about.metaTitle, description: about.metaDescription, path: '/about', image: '/og/about.jpg' });
 
 export default async function AboutPage() {
   const settings = await getSettings();

@@ -10,6 +10,7 @@ export async function generateMetadata() {
   const price = (await getPricing()).plans.find(plan => plan.id === 'shop')?.price;
   return pageMeta({
     path: '/pricing',
+    image: '/og/pricing.jpg',
     title: 'قیمت طراحی سایت فروشگاهی',
     description: `${price ? `قیمت طراحی سایت فروشگاهی از ${million(price)}. ` : ''}امکانات را انتخاب کنید و همان لحظه برآورد هزینه سایت خودتان را ببینید.`,
   });
