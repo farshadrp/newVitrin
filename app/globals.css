@@ -570,9 +570,10 @@ small { color: var(--muted); }
   .scene-map-figure { padding: 0; }
   .iran { max-height: 36svh; }
   .iran-label { font-size: 30px; }
-  .scene-phone { position: relative; inset: auto; width: min(19rem, 88%); height: 25rem; margin: -1rem auto -4rem; }
+  /* قد گوشی واقعی می‌ماند و پایینش از صحنه بیرون می‌زند */
+  .scene-phone { position: relative; inset: auto; width: min(19rem, 88%); height: auto; aspect-ratio: .485; margin: -1rem auto calc(21rem - min(19rem, 88%) / .485); }
   @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-    .scene .scene-phone { position: absolute; bottom: -1.5rem; left: 50%; margin: 0 0 0 calc(min(19rem, 88%) / -2); height: 46svh; }
+    .scene .scene-phone { position: absolute; top: calc(54svh + 1.5rem); left: 50%; margin: 0 0 0 calc(min(19rem, 88%) / -2); }
   }
   .orders { padding-top: .3rem; gap: .4rem; }
   .phone-note { padding-top: .5rem; }
