@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Estimator } from '@/components/estimator';
 import { JsonLd } from '@/components/json-ld';
+import { StoreLinks } from '@/components/store-links';
 import { getPricing, getSettings } from '@/lib/db';
 import { million } from '@/lib/estimate';
 import { breadcrumb, organization, pageMeta, shopService } from '@/lib/seo';
@@ -25,6 +26,7 @@ export default async function PricingPage() {
       <p className="lead">ویترینتان را خودتان بچینید و هرچه لازم دارید انتخاب کنید. پیش‌فاکتور همان لحظه حساب می‌شود.</p>
       <p className="pricing-honest">آماده فروش اینترنتی نیستید؟ فعلاً هزینه نکنید. <Link className="text-link" href="/#selling">اول این سه مورد را ببینید</Link></p>
       <Estimator pricing={pricing} phone={settings.phone} telegram={settings.telegram} />
+      <StoreLinks title="برای صنف شما چه امکاناتی لازم است؟" className="quote-block" />
     </main>
   );
 }

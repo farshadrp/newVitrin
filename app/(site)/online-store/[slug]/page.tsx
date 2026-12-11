@@ -6,6 +6,7 @@ import { Closing } from '@/components/closing';
 import { JsonLd } from '@/components/json-ld';
 import { Laptop } from '@/components/laptop';
 import { HandWriting } from '@/components/motion';
+import { StoreLinks } from '@/components/store-links';
 import { brand } from '@/content/site';
 import { storePath, stores, type Item } from '@/content/stores';
 import { getPricing, getProjects, getSettings } from '@/lib/db';
@@ -98,6 +99,8 @@ export default async function StorePage({ params }: Props) {
           <p className="faq-more"><Link className="text-link" href="/guide">راهنمای کامل طراحی سایت فروشگاهی</Link></p>
         </div>
       </section>
+
+      <StoreLinks title="سایت فروشگاهی برای صنف‌های دیگر" except={store.slug} className="shell section" />
 
       <Closing settings={settings} />
       <HandWriting />

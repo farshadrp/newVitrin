@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { compare, guide, guideFaq, guideLead, guideTitle } from '@/content/guide';
 import type { Pricing } from '@/content/pricing';
 import { trades } from '@/content/site';
+import { LinkedText } from './linked-text';
 
 const million = (price: number | null) => (price ? `از ${price.toLocaleString('fa-IR')} میلیون تومان` : 'در مشاوره');
 
@@ -90,13 +91,13 @@ export function Guide({ pricing }: { pricing: Pricing }) {
           return (
             <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
               <h2 id={`${section.id}-title`}>{section.title}</h2>
-              {section.text.map(text => <p key={text}>{text}</p>)}
+              {section.text.map(text => <p key={text}><LinkedText>{text}</LinkedText></p>)}
               {section.id === 'price' && <Prices pricing={pricing} />}
               {section.id === 'features' && <Features pricing={pricing} />}
               {section.id === 'compare' && <Compare />}
               {section.id === 'guilds' && <Guilds />}
-              {section.list && <List className="guide-list">{section.list.map(item => <li key={item.title}><h3>{item.title}</h3><p>{item.text}</p></li>)}</List>}
-              {section.after && <p>{section.after}</p>}
+              {section.list && <List className="guide-list">{section.list.map(item => <li key={item.title}><h3>{item.title}</h3><p><LinkedText>{item.text}</LinkedText></p></li>)}</List>}
+              {section.after && <p><LinkedText>{section.after}</LinkedText></p>}
             </section>
           );
         })}

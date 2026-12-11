@@ -486,6 +486,8 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .archive { margin-top: clamp(4rem, 7vw, 6rem); }
 .guild-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin-block: .8rem 1.4rem; }
 .guild-tabs a, .project-nav a { display: inline-flex; align-items: center; min-height: 2.9rem; padding: .3rem 1.1rem; border: 1px solid #11183866; border-radius: .7rem; }
+.store-links { margin-block: 0; }
+.quote-block .store-links { margin-top: 1rem; }
 .guild-tabs a:hover, .project-nav a:hover { border-color: var(--ink); }
 .guild-tabs [aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .work-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-top: clamp(3.5rem, 6vw, 5.5rem); padding: clamp(1.4rem, 3vw, 2.4rem) clamp(1.4rem, 4vw, 3rem); border-radius: 1.6rem; background: var(--paper-2); }
