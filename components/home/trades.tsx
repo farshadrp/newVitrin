@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { trades } from '@/content/site';
 
@@ -23,6 +24,7 @@ export function Trades() {
           <div key={trade.name} hidden={index !== active}>
             <h3>سایت فروشگاهی {trade.name}</h3>
             <dl>{trade.rows.map(row => <div key={row.problem}><dt><small>مشکل</small>{row.problem}</dt><dd><small>راه‌حل ما</small>{row.answer}</dd></div>)}</dl>
+            {trade.page && <p className="trade-more"><Link className="text-link" href={trade.page.href}>{trade.page.label}</Link></p>}
           </div>
         ))}
         {active < 0 && (

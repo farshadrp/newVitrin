@@ -297,6 +297,7 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .trade-picker [aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .trade-panel { margin-top: 1.4rem; min-height: 9rem; }
 .trade-panel h3 { margin-bottom: .7rem; }
+.trade-more { margin-top: 1.1rem; }
 .trade-panel dl { display: grid; gap: 1rem; }
 .trade-panel dl > div { display: grid; grid-template-columns: 2fr 3fr; animation: trade-in .35s both; }
 .trade-panel dl > div + div { animation-delay: .08s; }

@@ -40,9 +40,10 @@ export async function Footer() {
             <p>از جمله سایت‌هایی که برایتان می‌سازیم:</p>
             <ul>
               {footer.trades.map(trade => {
-                // صنفی که نمونه‌کار منتشرشده دارد به همان لینک می‌شود
+                // صنفی که صفحه یا نمونه‌کار منتشرشده دارد به همان لینک می‌شود
                 const project = 'guild' in trade && projects.find(item => item.guild === trade.guild);
-                return <li key={trade.label}>{project ? <Link href={`/work/${project.slug}`}>{trade.label}</Link> : trade.label}</li>;
+                const href = 'href' in trade ? trade.href : project ? `/work/${project.slug}` : undefined;
+                return <li key={trade.label}>{href ? <Link href={href}>{trade.label}</Link> : trade.label}</li>;
               })}
             </ul>
             <p>صنف شما در این فهرست نیست؟ باز هم می‌سازیم. <Link href="/work">نمونه‌کارهای طراحی سایت</Link> را ببینید و در <Link href="/#consultation">مشاوره رایگان</Link> از کارتان بگویید.</p>

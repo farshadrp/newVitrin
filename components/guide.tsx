@@ -63,6 +63,7 @@ function Guilds() {
         <li key={trade.name}>
           <h3>سایت فروشگاهی {trade.name}</h3>
           {trade.rows.map(row => <p key={row.problem}>{row.problem}: {row.answer}</p>)}
+          {trade.page && <p><Link className="text-link" href={trade.page.href}>{trade.page.label}</Link></p>}
         </li>
       ))}
     </ul>

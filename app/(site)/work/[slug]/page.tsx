@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { JsonLd } from '@/components/json-ld';
 import { ProjectPreview } from '@/components/project-preview';
 import { brand } from '@/content/site';
+import { storePath, stores } from '@/content/stores';
 import { getProject, getProjects } from '@/lib/db';
 import { breadcrumb, orgId, pageMeta } from '@/lib/seo';
 import { withUtm } from '@/lib/utm';
@@ -27,6 +28,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[index + 1];
   const { name, cover, mobileCover, color } = project;
   const path = pathOf(project.slug);
+  const store = stores.find(item => item.project === project.slug);
 
   return (
     <main id="main" className="shell page project">
@@ -67,6 +69,7 @@ export default async function ProjectPage({ params }: Props) {
             {project.url && <div><dt>سایت</dt><dd><a className="text-link" dir="ltr" href={withUtm(project.url)} target="_blank" rel="noreferrer">{project.url.replace(/^https?:\/\/(www\.)?|\/$/g, '')}</a></dd></div>}
           </dl>
           <Link className="button" href="/#consultation">سایتی مثل این می‌خواهم</Link>
+          {store && <p><Link className="text-link" href={storePath(store.slug)}>{store.title}</Link></p>}
         </aside>
       </div>
     </main>

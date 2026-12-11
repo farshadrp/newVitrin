@@ -126,8 +126,8 @@ export const orderDay = [
 ] as const;
 
 /** نمونه گیر و راه‌حل هر صنف */
-export const trades: { name: string; rows: { problem: string; answer: string }[] }[] = [
-  { name: 'لباس و کفش', rows: [
+export const trades: { name: string; /** صفحه همین صنف */ page?: { label: string; href: string }; rows: { problem: string; answer: string }[] }[] = [
+  { name: 'لباس و کفش', page: { label: 'طراحی سایت فروش پوشاک', href: '/online-store/clothing' }, rows: [
     { problem: 'مشتری نمی‌داند چه سایزی بردارد', answer: 'قد و وزنش را می‌زند، سایزش را می‌بیند.' },
     { problem: 'مدام در دایرکت قیمت می‌پرسند', answer: 'یک لینک می‌فرستید. قیمت و موجودی همان‌جاست.' },
   ] },
