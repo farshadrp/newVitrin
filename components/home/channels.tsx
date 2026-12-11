@@ -2,13 +2,11 @@
 
 import Image from 'next/image';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import type { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { channels, type ChannelId } from '@/content/site';
 import { Hand } from '@/components/hand';
+import { withGsap } from '@/components/with-gsap';
 import { Phone } from './phone';
-
-gsap.registerPlugin(ScrollTrigger);
 
 type Photos = { story?: string; photo?: string };
 
@@ -102,9 +100,9 @@ export function Channels(photos: Photos) {
   const trigger = useRef<ScrollTrigger | null>(null);
   const [active, setActive] = useState(0);
 
-  useLayoutEffect(() => {
+  useLayoutEffect(() => withGsap(({ gsap, ScrollTrigger }) => {
     const section = root.current;
-    if (!section) return;
+    if (!section) return () => {};
     const stage = section.querySelector<HTMLElement>('.channels-stage')!;
     const media = gsap.matchMedia();
     // چسبیدن بخش با position: sticky در globals.css است
@@ -118,7 +116,7 @@ export function Channels(photos: Photos) {
       return () => { trigger.current = null; };
     });
     return () => media.revert();
-  }, []);
+  }), []);
 
   // موبایل: گوشی‌ای که وسط ردیف است فعال می‌شود
   useEffect(() => {

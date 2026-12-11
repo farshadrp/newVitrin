@@ -2,17 +2,13 @@
 
 import { useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { withGsap } from './with-gsap';
 
 export function SmoothScroll() {
   const pathname = usePathname();
 
   // با هر صفحه از نو ساخته می‌شود تا حرکت نیمه‌کاره صفحه قبل، صفحه تازه را پایین نبرد
-  useLayoutEffect(() => {
+  useLayoutEffect(() => withGsap(({ gsap, ScrollTrigger, Lenis }) => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const lenis = new Lenis({ lerp: 0.1, anchors: true });
@@ -26,7 +22,7 @@ export function SmoothScroll() {
       };
     });
     return () => media.revert();
-  }, [pathname]);
+  }), [pathname]);
 
   // فونت بعد از پرش به #بخش می‌رسد و ارتفاع‌ها کمی عوض می‌شود؛ اگر کاربر هنوز همان‌جاست، دوباره دقیقش می‌کنیم
   useLayoutEffect(() => {
@@ -50,7 +46,7 @@ export function SmoothScroll() {
 
 /** دست‌نویس‌ها با اسکرول، از راست به چپ نوشته می‌شوند؛ چه دست‌خط عکسی (.ink) چه متن معمولی. */
 export function HandWriting() {
-  useLayoutEffect(() => {
+  useLayoutEffect(() => withGsap(({ gsap }) => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.utils.toArray<HTMLElement>('[data-write]').forEach(element => {
@@ -61,6 +57,6 @@ export function HandWriting() {
       });
     });
     return () => media.revert();
-  }, []);
+  }), []);
   return null;
 }

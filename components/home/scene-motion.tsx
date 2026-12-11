@@ -1,19 +1,16 @@
 'use client';
 
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { withGsap } from '@/components/with-gsap';
 
 /** مغازه با اسکرول کوچک می‌شود، روی تهران می‌نشیند و شهرها یکی‌یکی روشن می‌شوند.
  *  بدون جاوااسکریپت یا با «کاهش حرکت»، همان دو بخش زیر هم نمایش داده می‌شوند. */
 export function SceneMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLElement>(null);
 
-  useLayoutEffect(() => {
+  useLayoutEffect(() => withGsap(({ gsap }) => {
     const section = root.current;
-    if (!section) return;
+    if (!section) return () => {};
     const media = gsap.matchMedia(section);
 
     // چسبیدن صحنه با position: sticky در globals.css است
@@ -84,7 +81,7 @@ export function SceneMotion({ children }: { children: ReactNode }) {
     });
 
     return () => media.revert();
-  }, []);
+  }), []);
 
   return <section className="scene" ref={root}><div className="scene-stage">{children}</div></section>;
 }

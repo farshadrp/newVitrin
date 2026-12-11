@@ -1,20 +1,17 @@
 'use client';
 
 import { useLayoutEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { withGsap } from '@/components/with-gsap';
 import { steps } from '@/content/site';
-
-gsap.registerPlugin(ScrollTrigger);
 
 /** فلش با اسکرول از مرحله اول تا آخر می‌دود و هر مرحله را سر راهش روشن می‌کند.
  *  بدون جاوااسکریپت یا با «کاهش حرکت»، مسیر از اول کامل و همه مرحله‌ها روشن‌اند. */
 export function Steps() {
   const root = useRef<HTMLDivElement>(null);
 
-  useLayoutEffect(() => {
+  useLayoutEffect(() => withGsap(({ gsap, ScrollTrigger }) => {
     const run = root.current;
-    if (!run) return;
+    if (!run) return () => {};
     const track = run.querySelector<HTMLElement>('.steps-track')!;
     const items = gsap.utils.toArray<HTMLElement>('.steps li', run);
     const media = gsap.matchMedia();
@@ -71,7 +68,7 @@ export function Steps() {
       };
     });
     return () => media.revert();
-  }, []);
+  }), []);
 
   return (
     <div className="steps-run" ref={root}>

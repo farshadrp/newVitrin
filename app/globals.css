@@ -7,7 +7,7 @@
   --ink: #111838;
   --muted: #565c78;
   --light: #ffc83d;
-  --pen: #cf4f27;
+  --pen: #c44820;
   --line: #11183822;
   --t-hero: clamp(1.75rem, 3.2vw, 2.75rem);
   --t-page: clamp(1.5rem, 2.4vw, 2.1rem);
@@ -38,12 +38,15 @@ h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.7; }
 .page h1 { font-size: var(--t-page); margin-bottom: .6rem; }
 .lead { color: var(--muted); font-size: 1.1rem; max-width: 38rem; }
 .hand { font-family: var(--hand); font-weight: 700; color: var(--pen); line-height: 1.6; }
+/* دست‌خط عکسی است و متن زیرش دیده نمی‌شود؛ فونت دست‌نویس بی‌خود دانلود نشود */
+.hand:has(.ink) { font-family: inherit; }
 .hand-xl { font-size: var(--t-hand); }
 
 /* دست‌خط واقعی: عکس فقط ماسک است و رنگ از color می‌آید. --p یعنی چند درصدش نوشته شده */
 @property --p { syntax: '<number>'; inherits: false; initial-value: 100; }
 .ink { --edge: calc(var(--p) * 1.08%); display: inline-block; vertical-align: top; width: min(100%, calc(var(--w) * var(--ink-size, .09rem))); aspect-ratio: var(--w) / var(--h); overflow: hidden; background: currentColor; mask: var(--src) center / 100% 100% no-repeat, linear-gradient(to left, #000 calc(var(--edge) - 8%), transparent var(--edge)); mask-composite: intersect; }
-.ink > span { opacity: 0; white-space: nowrap; }
+.ink { position: relative; }
+.ink > span { position: absolute; opacity: 0; white-space: nowrap; }
 .selling .ink { margin-bottom: -.6rem; }
 .scene-hand .ink { --ink-size: max(.135svh, .07rem); width: calc(var(--w) * var(--ink-size)); animation: ink-write 1.8s .3s linear both; }
 .scene-map-copy .ink { --ink-size: .0626rem; margin-bottom: .7rem; }
