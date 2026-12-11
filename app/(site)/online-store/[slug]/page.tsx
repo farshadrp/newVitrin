@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { Fragment } from 'react';
 import { Closing } from '@/components/closing';
 import { JsonLd } from '@/components/json-ld';
 import { Laptop } from '@/components/laptop';
 import { HandWriting } from '@/components/motion';
 import { brand } from '@/content/site';
 import { storePath, stores, type Item } from '@/content/stores';
-import { getPricing, getProject, getSettings } from '@/lib/db';
+import { getPricing, getProjects, getSettings } from '@/lib/db';
 import { million } from '@/lib/estimate';
 import { breadcrumb, organization, orgId, pageMeta } from '@/lib/seo';
 import '../../guide/guide.css';
@@ -27,7 +28,9 @@ const List = ({ items }: { items: Item[] }) => (
 export default async function StorePage({ params }: Props) {
   const store = find((await params).slug);
   if (!store) notFound();
-  const [settings, pricing, project] = await Promise.all([getSettings(), getPricing(), getProject(store.project)]);
+  const [settings, pricing, all] = await Promise.all([getSettings(), getPricing(), getProjects()]);
+  const projects = store.projects.flatMap(item => all.find(project => project.slug === item) ?? []);
+  const project = projects[0];
   const price = pricing.plans.find(plan => plan.id === 'shop')?.price;
   const path = storePath(store.slug);
   const url = `${brand.url}${path}`;
@@ -57,7 +60,7 @@ export default async function StorePage({ params }: Props) {
         {project?.cover && (
           <figure>
             <Link href={`/work/${project.slug}`} tabIndex={-1} aria-hidden="true"><Laptop project={project} priority /></Link>
-            <figcaption>نمونه‌کار: <Link className="text-link" href={`/work/${project.slug}`}>{project.name}</Link>{project.status === 'building' && '، در حال راه‌اندازی'}</figcaption>
+            <figcaption>نمونه‌کار: {projects.map((item, index) => <Fragment key={item.slug}>{index > 0 && ' و '}<Link className="text-link" href={`/work/${item.slug}`}>{item.name}</Link>{item.status === 'building' && ' (در حال راه‌اندازی)'}</Fragment>)}</figcaption>
           </figure>
         )}
       </section>

@@ -28,7 +28,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[index + 1];
   const { name, cover, mobileCover, color } = project;
   const path = pathOf(project.slug);
-  const store = stores.find(item => item.project === project.slug);
+  const store = stores.find(item => item.projects.includes(project.slug));
 
   return (
     <main id="main" className="shell page project">

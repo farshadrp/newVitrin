@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { brand } from '@/content/site';
 import { footer } from '@/content/footer';
-import { getProjects, getSettings } from '@/lib/db';
+import { getSettings } from '@/lib/db';
 
 export async function Footer() {
-  const [{ phone, telegram }, projects] = await Promise.all([getSettings(), getProjects()]);
+  const { phone, telegram } = await getSettings();
 
   return (
     <footer className="site-footer">
@@ -39,12 +39,7 @@ export async function Footer() {
             <p>برای دیدن قیمت‌ها و امکانات، صفحه <Link href="/pricing">تعرفه طراحی سایت</Link> را ببینید.</p>
             <p>از جمله سایت‌هایی که برایتان می‌سازیم:</p>
             <ul>
-              {footer.trades.map(trade => {
-                // صنفی که صفحه یا نمونه‌کار منتشرشده دارد به همان لینک می‌شود
-                const project = 'guild' in trade && projects.find(item => item.guild === trade.guild);
-                const href = 'href' in trade ? trade.href : project ? `/work/${project.slug}` : undefined;
-                return <li key={trade.label}>{href ? <Link href={href}>{trade.label}</Link> : trade.label}</li>;
-              })}
+              {footer.trades.map(trade => <li key={trade.label}>{trade.href ? <Link href={trade.href}>{trade.label}</Link> : trade.label}</li>)}
             </ul>
             <p>صنف شما در این فهرست نیست؟ باز هم می‌سازیم. <Link href="/work">نمونه‌کارهای طراحی سایت</Link> را ببینید و در <Link href="/#consultation">مشاوره رایگان</Link> از کارتان بگویید.</p>
           </details>
