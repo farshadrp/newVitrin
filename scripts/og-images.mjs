@@ -28,6 +28,7 @@ const cards = [
   { name: 'clothing', title: 'طراحی سایت<br><b>فروش پوشاک</b>', text: 'با انتخاب رنگ و سایز', art: devices(jacob) },
   { name: 'watch', title: 'طراحی سایت<br><b>فروش ساعت</b>', text: 'ساعت مناسب بودجه، زود پیدا می‌شود', art: devices(sarkhani) },
   { name: 'perfume', title: 'طراحی سایت<br><b>فروش عطر</b>', text: 'عطر درست برای سلیقه مشتری', art: devices(rayeheh) },
+  { name: 'nuts', title: 'طراحی سایت<br><b>فروش آجیل</b>', text: 'با هر وزن و بسته‌بندی، آماده فروش عید', art: photo('card-support-nuts', '50% 5%') },
   { name: 'home-appliances', title: 'طراحی سایت<br><b>فروش لوازم خانگی</b>', text: 'با فروش قسطی و قیمت روز در ترب', art: photo('card-sale-kitchenware', '50% 8%') },
 ];
 
