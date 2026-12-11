@@ -18,7 +18,7 @@ export function OrderDay() {
   return (
     <section className="shell section order-day" aria-labelledby="order-day-title">
       <h2 id="order-day-title">سایت وقت مغازه را نمی‌گیرد</h2>
-      <p className="lead">مسیر یک سفارش را ببینید. فقط بستن و فرستادن بسته با شماست و بقیه روز به مشتری حضوری می‌رسید.</p>
+      <p className="lead">از هر ۴ کار یک سفارش، <strong>فقط یکی با شماست:</strong> بستن و فرستادن بسته. بقیه روز به مشتری حضوری می‌رسید.</p>
       <ol>
         {orderDay.map(step => (
           <li key={step.id} data-step={step.id}>
