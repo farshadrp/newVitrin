@@ -1,9 +1,11 @@
 'use server';
 
+import { after } from 'next/server';
 import type { PlanId } from '@/content/pricing';
 import { tooMany } from './auth';
 import { addLead, getPricing } from './db';
 import { estimate, fa, million, type Selection } from './estimate';
+import { mailLead } from './mail';
 import { checks, toMobile } from './validate';
 
 export type LeadState = { ok?: boolean; error?: string; field?: string };
@@ -39,6 +41,8 @@ export async function submitLead(_previous: LeadState, form: FormData): Promise<
       `جمع: ${result.total === null ? 'پس از بررسی' : million(result.total)}${result.hasUnpriced ? ' + موارد بدون قیمت' : ''}`,
     ].join('\n');
   }
-  await addLead({ name, mobile, message: shop, estimate: summary });
+  const lead = { name, mobile, message: shop, estimate: summary };
+  await addLead(lead);
+  after(() => mailLead(lead)); // مشتری منتظر ایمیل نمی‌ماند
   return { ok: true };
 }
