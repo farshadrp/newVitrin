@@ -32,7 +32,7 @@ export default async function StorePage({ params }: Props) {
   const path = storePath(store.slug);
   const url = `${brand.url}${path}`;
   const faq = [
-    ...(price ? [{ q: `قیمت ${store.title} چقدر است؟`, a: `از ${million(price)}. امکانات اضافه، هاست و پیامک جدا حساب می‌شود.` }] : []),
+    ...(price ? [{ q: `قیمت ${store.title} چقدر است؟`, a: `از ${million(price)}. امکانات اضافه، هاست و پیامک جدا حساب می‌شود.${store.priceNote ? ` ${store.priceNote}` : ''}` }] : []),
     ...store.faq,
   ];
 
