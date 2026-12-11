@@ -32,6 +32,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(brand.url),
   title: { default: brand.title, template: `%s | ${brand.name}` },
   description: brand.description,
+  applicationName: brand.name,
+  appleWebApp: { title: brand.name, capable: false },
   openGraph: { type: 'website', locale: 'fa_IR', siteName: brand.name, title: brand.title, description: brand.description },
 };
 
