@@ -80,6 +80,7 @@ export default async function Home() {
             ))}
           </dl>
         </div>
+        {/* فعلاً مخفی: سابقه همکاری با برندها
         <div className="shell">
           {settings.experience.length > 0 && (
             <dl className="experience">
@@ -87,6 +88,7 @@ export default async function Home() {
             </dl>
           )}
         </div>
+        */}
       </section>
 
       <Handover />
