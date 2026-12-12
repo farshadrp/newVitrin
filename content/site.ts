@@ -30,7 +30,7 @@ export type Settings = {
 /** تا وقتی در /admin/texts ذخیره نشده، همین‌ها نمایش داده می‌شوند. */
 export const defaultSettings: Settings = {
   phone: '09125156211',
-  telegram: 'farshad_rezapour',
+  telegram: 'new_vitrin',
   heroTitleA: 'ویترین مغازه‌تان،',
   heroTitleB: 'به وسعت ایران',
   heroLead: 'تخصص ما طراحی سایت فروشگاهی است. هرچه می‌فروشید، سایتی می‌سازیم که بفروشد. اگر سایت به کارتان نیاید، همان اول می‌گوییم.',
