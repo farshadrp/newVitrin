@@ -1,6 +1,7 @@
 .pricing-page { padding-bottom: 8rem; }
 .quote { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; gap: clamp(2rem, 4vw, 4rem); align-items: start; margin-top: 2.5rem; }
 .pricing-honest { margin-top: .8rem; }
+.pricing-bale { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); max-width: 60ch; }
 .quote-block { margin-top: 3rem; }
 .quote-block h2 { font-size: var(--t-section); }
 .quote-hint { margin-top: .4rem; color: var(--muted); }
