@@ -15,7 +15,7 @@ export function Handover() {
 
         <div className="handover-grid">
           <article className="own-cost">
-            <div><h3>{cost.title}</h3><p>{cost.text}</p></div>
+            <div><h3>{cost.title}</h3><p>{cost.text}</p><p className="cost-note">{cost.note}</p></div>
             <div className="cost-chart" aria-hidden="true">
               <div className="cost-bars"><i className="is-build" />{Array.from({ length: 11 }, (_, index) => <i key={index} />)}</div>
               <div className="cost-labels"><span>ساخت سایت</span><span>ماه‌های بعد</span></div>
