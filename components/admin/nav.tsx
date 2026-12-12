@@ -8,6 +8,7 @@ const links = [
   { href: '/admin/projects', label: 'نمونه‌کارها' },
   { href: '/admin/pricing', label: 'تعرفه' },
   { href: '/admin/texts', label: 'متن‌ها و تماس' },
+  { href: '/admin/bale', label: 'بله' },
 ];
 
 export function AdminNav({ fresh }: { fresh: number }) {

@@ -5,6 +5,7 @@ import type { PlanId } from '@/content/pricing';
 import { tooMany } from './auth';
 import { addLead, getPricing } from './db';
 import { estimate, fa, million, type Selection } from './estimate';
+import { notifyLead } from './hub/notify';
 import { mailLead } from './mail';
 import { checks, toMobile } from './validate';
 
@@ -43,6 +44,9 @@ export async function submitLead(_previous: LeadState, form: FormData): Promise<
   }
   const lead = { name, mobile, message: shop, estimate: summary };
   await addLead(lead);
-  after(() => mailLead(lead)); // مشتری منتظر ایمیل نمی‌ماند
+  // اول بله؛ ایمیل فقط وقتی پیام بله به هیچ‌کس نرسید (پشتیبان). مشتری منتظر هیچ‌کدام نمی‌ماند.
+  after(async () => {
+    if (!(await notifyLead(lead))) await mailLead(lead);
+  });
   return { ok: true };
 }

@@ -118,3 +118,24 @@
   .project-list li { flex-wrap: wrap; gap: .6rem; }
   .project-name { flex-basis: 50%; }
 }
+
+/* بله */
+.hub-box { display: grid; gap: .9rem; margin-bottom: 1.2rem; padding: 1.4rem; border-radius: 1rem; background: #fff; }
+.hub-box .hint { margin: 0; }
+.hub-box code { padding: .05rem .35rem; border-radius: .35rem; background: #f4f5fa; font-size: .88rem; }
+.admin [data-error] { color: #a5280a; }
+.hub-facts { display: grid; gap: .3rem; }
+.hub-link { padding: .9rem 1.1rem; border-radius: .8rem; background: #d8f0e3; overflow-wrap: anywhere; }
+.hub-link a { font-weight: 750; }
+.hub-list { display: grid; gap: .4rem; }
+.hub-list li { display: flex; align-items: center; gap: .6rem; padding: .5rem .8rem; border-radius: .7rem; background: #f4f5fa; }
+.hub-list li > span { flex: 1; }
+.text-button { border: 0; background: none; color: var(--ink); padding: .4rem .6rem; border-radius: .5rem; }
+.text-button:hover { background: #11183812; }
+.hub-stores { display: grid; gap: .8rem; }
+.hub-stores article { display: grid; gap: .7rem; padding: 1rem; border: 1px solid var(--line); border-radius: .9rem; }
+.hub-stores header { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.hub-stores h3 { font-size: 1.05rem; }
+.hub-stores .form > .form-save { position: static; padding: 0; background: none; }
+.hub-secret { display: block; margin-block: .5rem; overflow-wrap: anywhere; user-select: all; }
+.hub-remove { justify-self: end; }
