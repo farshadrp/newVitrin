@@ -38,7 +38,7 @@ export async function submitLead(_previous: LeadState, form: FormData): Promise<
     const result = estimate(pricing, plan as PlanId, selection);
     summary = [
       result.plan?.title,
-      ...result.lines.map(line => `+ ${line.title}${line.count > 1 ? ` × ${fa(line.count)}` : ''} (${line.price === null ? 'قیمت در مشاوره' : million(line.price)})`),
+      ...result.lines.map(line => `+ ${line.title}${line.count > 1 ? ` × ${fa(line.count)}` : ''} (${line.price === null ? 'قیمت در مشاوره' : line.price === 0 ? 'رایگان' : million(line.price)})`),
       `جمع: ${result.total === null ? 'پس از بررسی' : million(result.total)}${result.hasUnpriced ? ' + موارد بدون قیمت' : ''}`,
     ].join('\n');
   }

@@ -64,7 +64,7 @@ export function Estimator({ pricing, phone, telegram }: { pricing: Pricing; phon
                         <span><b>{item.title}{!item.ready && <>{' '}<em>سفارشی</em></>}</b><small>{item.text}</small></span>
                       </label>
                       <div className="addon-price">
-                        <span>{item.price === null ? 'قیمت در مشاوره' : `${fa(item.price)} میلیون`}</span>
+                        <span>{item.price === null ? 'قیمت در مشاوره' : item.price === 0 ? 'رایگان' : `${fa(item.price)} میلیون`}</span>
                         {item.max > 1 && count > 0 && (
                           <span className="stepper">
                             <button type="button" aria-label={`یکی بیشتر: ${item.title}`} disabled={count >= item.max} onClick={() => set(item.id, count + 1)}>+</button>
@@ -97,7 +97,7 @@ export function Estimator({ pricing, phone, telegram }: { pricing: Pricing; phon
             {lines.map(line => (
               <li key={line.id}>
                 <span>{line.title}{line.count > 1 && ` × ${fa(line.count)}`}</span>
-                <b>{line.price === null ? 'در مشاوره' : `${fa(line.price)} میلیون`}</b>
+                <b>{line.price === null ? 'در مشاوره' : line.price === 0 ? 'رایگان' : `${fa(line.price)} میلیون`}</b>
                 <button type="button" aria-label={`حذف ${line.title}`} onClick={() => set(line.id, 0)}>×</button>
               </li>
             ))}
