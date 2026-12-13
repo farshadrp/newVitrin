@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { inks } from '@/content/inks';
 
-/** متن دست‌نویس: اگر دست‌خط واقعی داشته باشیم همان می‌آید، وگرنه فونت دست‌نویس. خود متن برای گوگل و صفحه‌خوان می‌ماند. */
+/** متن دست‌نویس: اگر دست‌خط واقعی داشته باشیم همان می‌آید، وگرنه همان متن با فونت سایت. خود متن برای گوگل و صفحه‌خوان می‌ماند. */
 export function Hand({ children }: { children: string }) {
   const ink = inks[children];
   if (!ink) return <>{children}</>;

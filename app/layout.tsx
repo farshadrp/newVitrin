@@ -1,7 +1,6 @@
 ﻿import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import localFont from 'next/font/local';
-import '@fontsource/aref-ruqaa/arabic-700.css';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import { brand } from '@/content/site';

@@ -1,4 +1,4 @@
-/** ساخته‌شده با scripts/import-handwriting.mjs. کلید، خود متن است؛ متن دیگر با فونت دست‌نویس می‌آید. */
+/** ساخته‌شده با scripts/import-handwriting.mjs. کلید، خود متن است؛ متن دیگر با فونت سایت می‌آید. */
 export const inks: Record<string, { src: string; width: number; height: number }> = {
   'مشتری‌ات فقط اهل محل نیست': { src: '/media/hand/mahal.webp', width: 352.75, height: 43.75 },
   'ویترین بعدی مال شماست': { src: '/media/hand/closing.webp', width: 275.5, height: 44.25 },
