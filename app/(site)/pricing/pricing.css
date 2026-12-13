@@ -46,7 +46,8 @@
 .stepper output { min-width: 1.4rem; text-align: center; }
 
 .receipt { position: sticky; top: 6.5rem; filter: drop-shadow(0 1.2rem 2rem #11183826); }
-.receipt-paper { max-height: calc(100svh - 8rem); overflow-y: auto; padding: 1.6rem 1.5rem 2.2rem; background: #fff; --tooth: .55rem; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) 51% repeat-x; }
+.receipt-paper { max-height: calc(100svh - 8rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 1.6rem 1.5rem 2.2rem; background: #fff; --tooth: .55rem; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) 51% repeat-x, conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) 51% repeat-x; }
+.receipt-paper::-webkit-scrollbar { display: none; }
 .receipt h2 { font-size: 1.15rem; text-align: center; padding-bottom: .9rem; border-bottom: 2px dashed var(--line); }
 .receipt ul { padding-block: .6rem; }
 .receipt li { display: flex; align-items: baseline; gap: .6rem; padding-block: .3rem; font-size: .92rem; }

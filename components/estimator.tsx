@@ -90,7 +90,7 @@ export function Estimator({ pricing, phone, telegram }: { pricing: Pricing; phon
       </div>
 
       <aside className="receipt" id="receipt" aria-label="پیش‌فاکتور">
-        <div className="receipt-paper">
+        <div className="receipt-paper" data-lenis-prevent="">
           <h2>پیش‌فاکتور</h2>
           <ul>
             <li><span>{plan?.title}</span><b>{plan?.price == null ? 'توافقی' : `${fa(plan.price)} میلیون`}</b></li>
