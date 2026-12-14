@@ -57,7 +57,11 @@ export default async function ProjectPage({ params }: Props) {
       <div className="project-body">
         <div className="project-story">
           {project.problem && <section><h2>مشکل چه بود؟</h2><p>{project.problem}</p></section>}
-          {project.solution.length > 0 && <section><h2>چه ساختیم؟</h2><ul>{project.solution.map(item => <li key={item}>{item}</li>)}</ul></section>}
+          {project.solution.length > 0 && <section><h2>چه ساختیم؟</h2><ul>{project.solution.map(item => {
+            // «عنوان: توضیح» ← عنوان پررنگ
+            const [, title, text] = item.match(/^([^:]{2,60}):\s+(.+)$/) ?? [];
+            return <li key={item}>{title ? <><strong>{title}</strong>: {text}</> : item}</li>;
+          })}</ul></section>}
           {project.result && <section><h2>نتیجه چه شد؟</h2><p>{project.result}</p></section>}
           {project.video && <video src={project.video} poster={project.cover || undefined} controls playsInline preload="metadata" />}
           {project.quote && <blockquote><p>«{project.quote}»</p>{project.quoteBy && <cite>{project.quoteBy}</cite>}</blockquote>}

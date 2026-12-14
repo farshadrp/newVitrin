@@ -4,14 +4,14 @@ import { DatabaseSync } from 'node:sqlite';
 import { connection } from 'next/server';
 import { defaultPricing, type Pricing } from '@/content/pricing';
 import { defaultFaq, defaultSettings, type FaqItem, type Settings } from '@/content/site';
-import { seedProjects, type Project } from '@/content/work';
+import { jacobOld, jacobProblem, jacobSolution, seedProjects, type Project } from '@/content/work';
 
 /** همه محتوای پنل اینجاست: data/newvitrin.db و data/uploads. روی سرور این پوشه باید volume باشد. */
 export const dataDir = process.env.DATA_DIR || join(/* turbopackIgnore: true */ process.cwd(), 'data');
 export const uploadsDir = join(dataDir, 'uploads');
 
 /** با عوض شدن جدول‌ها این عدد را بالا ببرید تا dev server بدون راه‌اندازی دوباره، دیتابیس را از نو باز کند. */
-const schema = 6;
+const schema = 7;
 const store = globalThis as unknown as { newvitrin?: { schema: number; database: DatabaseSync } };
 
 async function db() {
@@ -74,6 +74,17 @@ async function db() {
     database.exec(`UPDATE project SET data = json_set(data, '$.status', 'live', '$.url', 'https://jacobbotik.ir')
       WHERE slug = 'jacob-botik' AND COALESCE(data ->> '$.url', '') = ''`);
     database.exec("INSERT OR REPLACE INTO doc VALUES ('jacobLive', '1')");
+  }
+  // یک بار: متن کامل‌تر Jacob (۲۰۲۶-۱۲-۱۴)؛ هر بخشی که از پنل عوض شده دست نمی‌خورد
+  if (!database.prepare("SELECT 1 FROM doc WHERE key = 'jacobStory'").get()) {
+    const row = database.prepare("SELECT data FROM project WHERE slug = 'jacob-botik'").get();
+    if (row) {
+      const data = JSON.parse(String(row.data)) as Partial<Project>;
+      if (data.problem === jacobOld.problem) data.problem = jacobProblem;
+      if (JSON.stringify(data.solution) === JSON.stringify(jacobOld.solution)) data.solution = jacobSolution;
+      database.prepare("UPDATE project SET data = ? WHERE slug = 'jacob-botik'").run(JSON.stringify(data));
+    }
+    database.exec("INSERT OR REPLACE INTO doc VALUES ('jacobStory', '1')");
   }
   // نمونه‌کار پیش‌فرض صفحه اول؛ بعد از آن از پنل انتخاب می‌شود
   database.exec("INSERT OR IGNORE INTO doc SELECT 'homeProject', id FROM project WHERE slug = 'jacob-botik'");

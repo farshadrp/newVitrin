@@ -48,7 +48,7 @@ export default async function ProjectEditor({ params }: { params: Promise<{ id: 
         <section>
           <h2>داستان کار</h2>
           <label>مشکل مشتری چه بود؟<textarea name="problem" rows={3} maxLength={1500} defaultValue={project.problem} /></label>
-          <label>چه ساختیم؟ (هر خط یک مورد)<textarea name="solution" rows={5} maxLength={3000} defaultValue={project.solution.join('\n')} /></label>
+          <label>چه ساختیم؟ (هر خط یک مورد؛ «عنوان: توضیح» عنوان را پررنگ می‌کند)<textarea name="solution" rows={5} maxLength={3000} defaultValue={project.solution.join('\n')} /></label>
           <label>نتیجه (فقط عدد واقعی)<textarea name="result" rows={2} maxLength={1000} defaultValue={project.result} /></label>
           <div className="cols">
             <label>حرف مشتری<textarea name="quote" rows={2} maxLength={1000} defaultValue={project.quote} /></label>
