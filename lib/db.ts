@@ -11,7 +11,7 @@ export const dataDir = process.env.DATA_DIR || join(/* turbopackIgnore: true */ 
 export const uploadsDir = join(dataDir, 'uploads');
 
 /** با عوض شدن جدول‌ها این عدد را بالا ببرید تا dev server بدون راه‌اندازی دوباره، دیتابیس را از نو باز کند. */
-const schema = 7;
+const schema = 8;
 const store = globalThis as unknown as { newvitrin?: { schema: number; database: DatabaseSync } };
 
 async function db() {
@@ -85,6 +85,19 @@ async function db() {
       database.prepare("UPDATE project SET data = ? WHERE slug = 'jacob-botik'").run(JSON.stringify(data));
     }
     database.exec("INSERT OR REPLACE INTO doc VALUES ('jacobStory', '1')");
+  }
+  // یک بار: لوکس لاین (۲۰۲۶-۱۲-۱۴) بعد از ساعت سرخانی می‌آید، نه آخر فهرست
+  if (!database.prepare("SELECT 1 FROM doc WHERE key = 'seedLuxeline'").get()) {
+    const { slug, published, ...data } = seedProjects.find(project => project.slug === 'luxeline')!;
+    if (!database.prepare('SELECT 1 FROM project WHERE slug = ?').get(slug)) {
+      const after = database.prepare("SELECT sort FROM project WHERE slug = 'sarkhani-watch'").get()
+        ?? database.prepare('SELECT MIN(sort) AS sort FROM project').get();
+      const sort = after?.sort == null ? 0 : Number(after.sort) + 1;
+      database.prepare('UPDATE project SET sort = sort + 1 WHERE sort >= ?').run(sort);
+      database.prepare('INSERT INTO project (slug, sort, published, data) VALUES (?, ?, ?, ?)')
+        .run(slug, sort, Number(published), JSON.stringify(data));
+    }
+    database.exec("INSERT OR REPLACE INTO doc VALUES ('seedLuxeline', '1')");
   }
   // نمونه‌کار پیش‌فرض صفحه اول؛ بعد از آن از پنل انتخاب می‌شود
   database.exec("INSERT OR IGNORE INTO doc SELECT 'homeProject', id FROM project WHERE slug = 'jacob-botik'");
