@@ -11,7 +11,7 @@ export const dataDir = process.env.DATA_DIR || join(/* turbopackIgnore: true */ 
 export const uploadsDir = join(dataDir, 'uploads');
 
 /** با عوض شدن جدول‌ها این عدد را بالا ببرید تا dev server بدون راه‌اندازی دوباره، دیتابیس را از نو باز کند. */
-const schema = 5;
+const schema = 6;
 const store = globalThis as unknown as { newvitrin?: { schema: number; database: DatabaseSync } };
 
 async function db() {
@@ -68,6 +68,12 @@ async function db() {
     database.prepare('INSERT OR IGNORE INTO project (slug, sort, published, data) SELECT ?, COALESCE(MAX(sort), -1) + 1, ?, ? FROM project')
       .run(slug, Number(published), JSON.stringify(data));
     database.exec("INSERT OR REPLACE INTO doc VALUES ('seedMehrdaro', '1')");
+  }
+  // یک بار: Jacob روی jacobbotik.ir بالا آمد (۲۰۲۶-۱۲-۱۴)؛ اگر از پنل نشانی‌ای گذاشته شده، دست نمی‌خورد
+  if (!database.prepare("SELECT 1 FROM doc WHERE key = 'jacobLive'").get()) {
+    database.exec(`UPDATE project SET data = json_set(data, '$.status', 'live', '$.url', 'https://jacobbotik.ir')
+      WHERE slug = 'jacob-botik' AND COALESCE(data ->> '$.url', '') = ''`);
+    database.exec("INSERT OR REPLACE INTO doc VALUES ('jacobLive', '1')");
   }
   // نمونه‌کار پیش‌فرض صفحه اول؛ بعد از آن از پنل انتخاب می‌شود
   database.exec("INSERT OR IGNORE INTO doc SELECT 'homeProject', id FROM project WHERE slug = 'jacob-botik'");

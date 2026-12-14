@@ -183,7 +183,7 @@ export default async function BaleAdmin({ searchParams }: { searchParams: Promis
             <div className="cols">
               <label>شناسه (لاتین)<input name="id" required maxLength={30} dir="ltr" placeholder="jacob" /></label>
               <label>نام<input name="name" required maxLength={60} placeholder="ژاکوب بوتیک" /></label>
-              <label className="wide">نشانی وردپرس<input name="cmsUrl" required maxLength={200} dir="ltr" placeholder="https://wp.jacob-botik.ir" /></label>
+              <label className="wide">نشانی وردپرس<input name="cmsUrl" required maxLength={200} dir="ltr" placeholder="https://wp.jacobbotik.ir" /></label>
               <label className="switch wide"><input type="checkbox" name="local" defaultChecked /> روی همین سرور Coolify است</label>
             </div>
           </AdminForm>

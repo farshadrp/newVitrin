@@ -19,7 +19,7 @@ export async function saveHubStore(_previous: FormState, form: FormData): Promis
   const cmsUrl = text(form, 'cmsUrl', 200).replace(/\/+$/, '');
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) || id === hub.SELF) return { field: 'id', error: 'شناسه فقط حروف کوچک انگلیسی، عدد و خط تیره. مثل jacob.' };
   if (!name) return { field: 'name', error: 'نام فروشگاه را بنویسید.' };
-  if (!URL.canParse(cmsUrl) || !/^https?:$/.test(new URL(cmsUrl).protocol)) return { field: 'cmsUrl', error: 'نشانی وردپرس را کامل بنویسید. مثل https://wp.jacob-botik.ir' };
+  if (!URL.canParse(cmsUrl) || !/^https?:$/.test(new URL(cmsUrl).protocol)) return { field: 'cmsUrl', error: 'نشانی وردپرس را کامل بنویسید. مثل https://wp.jacobbotik.ir' };
   hub.saveStore({ id, name, cmsUrl, local: form.get('local') === 'on' });
   refresh();
   return { ok: 'ذخیره شد.' };

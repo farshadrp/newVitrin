@@ -35,7 +35,7 @@ export const seedProjects: Omit<Project, 'id'>[] = [
     name: 'پوشاک Jacob',
     guild: 'پوشاک',
     summary: 'فروشگاه اینترنتی پوشاک زنانه، طراحی‌شده برای خریداری که با موبایل از اینستاگرام می‌آید.',
-    status: 'building',
+    url: 'https://jacobbotik.ir',
     color: '#912253',
     cover: '/uploads/28e47328-d847-4ebf-9570-400e21548d2c.webp',
     mobileCover: '/uploads/f40751a1-9a2f-418e-bbbc-861614b804e5.webp',
